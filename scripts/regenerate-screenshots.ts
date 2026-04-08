@@ -2,7 +2,6 @@ import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import readline from 'node:readline';
-import { glob } from 'glob';
 
 const LIB_DIR = './lib';
 const SCREENSHOT_PATTERN = '**/__screenshots__/**/*.png';
@@ -11,10 +10,7 @@ async function findAllBaselineScreenshots(): Promise<string[]> {
   console.log('Finding all baseline screenshots...');
 
   const pattern = path.join(LIB_DIR, SCREENSHOT_PATTERN);
-  const files = await glob(pattern, {
-    absolute: false,
-    nodir: true,
-  });
+  const files = fs.globSync(pattern);
 
   return files;
 }
