@@ -52,7 +52,7 @@ export const DialogContact = ({
       {helpLink && (
         <Typography size="sm">
           <Link as={helpLink.as} href={helpLink.href} onClick={helpLink.onClick}>
-            <QuestionmarkCircleFillIcon className={styles.helpIcon} />
+            <QuestionmarkCircleFillIcon aria-hidden="true" className={styles.helpIcon} />
             {helpLink.children}
           </Link>
         </Typography>

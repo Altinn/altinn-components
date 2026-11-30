@@ -14,6 +14,10 @@ export interface ContextMenuProps extends MenuProps {
   /** What the menu belongs to, added to the button name: «Åpne meny: Skattemelding 2024». */
   label?: string;
   placement?: DropdownProps['placement'];
+  /**
+   * Replaces the whole name of the button, so «Åpne meny», the text in the tooltip, is not part of it.
+   * @deprecated Use `label`, which keeps «Åpne meny» in the name: «Åpne meny: <label>».
+   */
   'aria-label'?: string;
   color?: MenuItemColor;
 }
@@ -31,7 +35,7 @@ export const ContextMenu = ({
   const ctrl = useDropdownMenuController({ id, popup: 'menu' });
   const { languageCode } = useRootContext();
   const triggerName = title || getTexts(languageCode).title;
-  /** The tooltip sets aria-label, so the full name is given with aria-labelledby. */
+  /** The tooltip script rewrites aria-label unless it equals the tooltip, so the full name uses aria-labelledby. */
   const fullName = ariaLabel ?? (label ? `${triggerName}: ${label}` : undefined);
   const nameId = useId();
 
@@ -70,7 +74,7 @@ export const ContextMenu = ({
             variant="ghost"
             rounded
             size="xs"
-            aria-label={ctrl.open && !fullName ? triggerName : undefined}
+            aria-label={triggerName}
             aria-labelledby={fullName ? nameId : undefined}
             onClick={() => ctrl.toggleMenu()}
             {...ctrl.triggerProps}
@@ -95,8 +99,10 @@ export const ContextMenu = ({
         items={itemsWithToggle}
         maxLevels={1}
         keyboardEvents={ctrl.open}
+        open={ctrl.open}
         a11yMode="menu"
         {...ctrl.listProps}
+        aria-labelledby={fullName ? nameId : ctrl.triggerId}
       />
     </Dropdown>
   );

@@ -6,10 +6,7 @@ const ITEM_SELECTOR = '[role="menuitem"], [role="menuitemcheckbox"], [role="menu
 /** Frames to wait for a row a virtualized list has not rendered yet. */
 const MAX_FRAMES = 30;
 
-/**
- * Moves real focus to the active item, like the proposed `focusgroup`. Hover moves focus only while
- * focus is already in the list. Not used with a search field, which keeps `aria-activedescendant`.
- */
+/** Moves real focus to the active item. Hover moves focus only while focus is already in the list. */
 export const useRovingFocus = ({
   enabled,
   listRef,

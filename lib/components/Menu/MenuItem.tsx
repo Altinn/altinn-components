@@ -218,7 +218,8 @@ export const MenuItem = ({
   const applicableLinkIcon = linkIcon && ChevronRightIcon;
   const isPlainList = a11yMode === 'navigation' || a11yMode === 'list';
   const resolvedRole = isPlainList ? undefined : role === 'menuItem' ? 'menuitem' : role;
-  const ariaCurrent = role !== 'option' && selected ? (a11yMode === 'list' ? 'true' : 'page') : undefined;
+  const ariaCurrent =
+    role !== 'option' && a11yMode !== 'menu' && selected ? (a11yMode === 'list' ? 'true' : 'page') : undefined;
 
   const itemLabel = (
     <ItemLabel

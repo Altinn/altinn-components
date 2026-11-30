@@ -232,6 +232,7 @@ export const useMenuSearch = ({
     results,
     resultCount: resultsCount,
     statusText,
+    query: q,
     hasQuery,
     items: displayItems,
     groups: searchGroups,

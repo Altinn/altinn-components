@@ -117,7 +117,6 @@ export const Dropdown = ({
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
 
-  /** First focusable element next to the panel. */
   const getTrigger = useCallback(() => {
     const container = containerRef.current;
     if (!container) return null;

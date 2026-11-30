@@ -1,6 +1,8 @@
 import { XMarkIcon } from '@navikt/aksel-icons';
-import { type ReactNode, useMemo, useState } from 'react';
+import { type ReactNode, useEffect, useId, useMemo, useState } from 'react';
 import { Button } from '../Button';
+import { useRootContext } from '../RootProvider';
+import { getCommonTexts } from '../RootProvider/commonTexts.ts';
 import { ToolbarControls } from './ToolbarControls.tsx';
 import { ToolbarFilterAddMenu } from './ToolbarFilterAddMenu.tsx';
 import { ToolbarFilterMenu } from './ToolbarFilterMenu.tsx';
@@ -54,6 +56,41 @@ export const ToolbarFilter = ({
     Object.values(filterState)?.some((values) => values && values?.length > 0);
   const [openId, setOpenId] = useState<string | undefined>(undefined);
 
+  /**
+   * Focus moves to the next filter, else the one before, else the add button, and its name says what was removed
+   * until it leaves. Not a live region, since VoiceOver skips those during focus changes.
+   */
+  const texts = getCommonTexts(useRootContext().languageCode);
+  const removalId = useId();
+  const [removal, setRemoval] = useState<{ message: string; targets: string[] } | null>(null);
+
+  useEffect(() => {
+    if (!removal) return;
+    const target =
+      removal.targets
+        .map((name) => document.querySelector<HTMLElement>(`[data-id="filter-button-${name}"]`))
+        .find(Boolean) ?? document.getElementById('tool-filter-add-trigger');
+    if (!target?.id) return;
+    const ownLabel = target.getAttribute('aria-labelledby');
+    target.setAttribute('aria-labelledby', `${removalId} ${ownLabel ?? target.id}`);
+    const restore = () => {
+      if (ownLabel) target.setAttribute('aria-labelledby', ownLabel);
+      else target.removeAttribute('aria-labelledby');
+    };
+    target.addEventListener('blur', restore, { once: true });
+    target.focus();
+  }, [removal, removalId]);
+
+  const removeFilter = (name: string, label?: string) => {
+    const index = visibleFilters.findIndex((filter) => filter.name === name);
+    const others = visibleFilters.filter((filter) => filter.name !== name).map((filter) => filter.name);
+    onFilterRemove(name);
+    setRemoval({
+      message: texts.filterRemoved(label || name),
+      targets: [...others.slice(index), ...others.slice(0, index).reverse()],
+    });
+  };
+
   const notifyOpenChange = (id: string | undefined, open: boolean) => {
     filters.find((filter) => filter.name === id)?.onOpenChange?.(open);
   };
@@ -77,6 +114,10 @@ export const ToolbarFilter = ({
       onFilterRemove(name);
     }
     onFilterStateChange?.({});
+    setRemoval({
+      message: texts.filtersRemoved,
+      targets: visibleFilters.filter((filter) => !filter.removable).map((filter) => filter.name),
+    });
   };
 
   return (
@@ -85,15 +126,15 @@ export const ToolbarFilter = ({
         const label = getFilterLabel?.(filter?.name, filterState?.[filter?.id]) ?? filter?.label;
         return (
           <ToolbarFilterMenu
+            key={index}
             {...filter}
             disabled={disabled}
             submitLabel={submitLabel}
-            key={index}
             onToggle={() => onToggle(filter.name)}
             onClose={onClose}
             open={openId === filter.name}
             label={label}
-            onRemove={() => onFilterRemove(filter.name)}
+            onRemove={() => removeFilter(filter.name, label)}
             removeLabel={removeLabel}
             onFilterChange={onFilterChange}
             onFilterStateChange={onFilterStateChange}
@@ -125,6 +166,9 @@ export const ToolbarFilter = ({
           {controls}
         </ToolbarControls>
       )}
+      <span id={removalId} hidden>
+        {removal?.message ? `${removal.message}.` : ''}
+      </span>
     </>
   );
 };

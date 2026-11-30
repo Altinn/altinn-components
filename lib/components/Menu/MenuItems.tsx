@@ -5,7 +5,7 @@ import type { MenuItemProps } from '../';
 import { useMenu } from '../../hooks';
 import { MenuItemsLoading } from './MenuItemsLoading.tsx';
 import { MenuListSearch, type MenuListSearchProps } from './MenuListSearch.tsx';
-import { findListTitleIndex, isMultiSelectable } from './aria.ts';
+import { findListTitleIndex, isMultiSelectable, toMenuItemRole } from './aria.ts';
 import { useRovingFocus } from './useRovingFocus.ts';
 
 export interface MenuGroupProps {
@@ -177,6 +177,7 @@ export const MenuItems = ({
     <MenuListSearch
       {...search}
       combobox={isCombobox}
+      expanded={open !== false}
       inList={false}
       listId={listId}
       aria-activedescendant={isCombobox && isListNavigationActive ? activeItem?.id : undefined}
@@ -210,14 +211,7 @@ export const MenuItems = ({
     const { expanded } = itemProps;
     const hasSubmenu = Array.isArray(itemProps?.items) && itemProps.items.length > 0;
     const isCheckable = itemProps.role === 'checkbox' || itemProps.role === 'radio';
-    const menuCheckableRole = itemProps.role === 'radio' ? 'menuitemradio' : 'menuitemcheckbox';
-    const resolvedRole = isNavigation
-      ? undefined
-      : hasOptions
-        ? 'option'
-        : isCheckable
-          ? menuCheckableRole
-          : itemProps.role;
+    const resolvedRole = isNavigation ? undefined : hasOptions ? 'option' : toMenuItemRole(itemProps.role);
     /** Only a button that shows and hides sub-items has an expanded state, not a link. */
     const togglesSubmenu = hasSubmenu && (!isNavigation || (!itemProps.href && !itemProps.as));
     return (
@@ -263,7 +257,6 @@ export const MenuItems = ({
     );
   };
 
-  /** Plain list: each group is its own list, with its title as a heading. */
   if (isNavigation) {
     const Heading = `h${Math.min(6, headingLevel + level)}` as ElementType;
     return (

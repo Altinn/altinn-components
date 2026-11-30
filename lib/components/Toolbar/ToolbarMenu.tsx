@@ -62,9 +62,12 @@ export const ToolbarMenu = memo(
       [items, handleSelect],
     );
 
+    const purpose = title && title !== label && <span className="ds-sr-only">{title}: </span>;
+
     if (disabled) {
       return (
         <Button className={styles.button} variant={variant} title={htmlTitle} disabled>
+          {purpose}
           <span className={styles.label}>{label}</span>
           <ChevronUpDownIcon aria-hidden="true" focusable="false" />
         </Button>
@@ -86,7 +89,7 @@ export const ToolbarMenu = memo(
               {...ctrl.triggerProps}
               ref={ctrl.triggerRef as React.Ref<HTMLButtonElement>}
             >
-              {title && title !== label && <span className="ds-sr-only">{title}: </span>}
+              {purpose}
               <span className={styles.label}>{label}</span>
               <ChevronUpDownIcon aria-hidden="true" focusable="false" />
             </Button>

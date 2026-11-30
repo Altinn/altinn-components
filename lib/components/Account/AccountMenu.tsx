@@ -1,6 +1,7 @@
 'use client';
 import { type CSSProperties, useEffect, useMemo, useState } from 'react';
 import { Menu, type MenuItemProps, type MenuListSearchProps, type MenuProps, useRootContext } from '../';
+import { useStatusMessage } from '../../hooks/useStatusMessage.ts';
 import { getCommonTexts } from '../RootProvider/commonTexts.ts';
 
 export interface AccountSearchProps extends MenuListSearchProps {
@@ -93,6 +94,8 @@ export const AccountMenu = ({
     ? (search?.getResultsLabel?.(filteredAccountMenu.length) ?? texts.hits(filteredAccountMenu.length))
     : '';
 
+  const statusMessage = useStatusMessage(resultsLabel, filterString.trim());
+
   const filterAccountGroups = filterString
     ? {
         search: {
@@ -116,8 +119,15 @@ export const AccountMenu = ({
 
   return (
     <>
-      {/* In the page from the start, so the first change is announced */}
-      <output className="ds-sr-only">{resultsLabel}</output>
+      <output
+        className="ds-sr-only"
+        // biome-ignore lint/a11y/noRedundantRoles: VoiceOver does not announce <output> reliably without the role
+        // biome-ignore lint/a11y/useSemanticElements: same reason
+        role="status"
+        aria-live="polite"
+      >
+        {statusMessage}
+      </output>
       <Menu
         variant="default"
         size="md"

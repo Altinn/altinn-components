@@ -46,7 +46,9 @@ export const SearchField = ({
   const autoId = useId();
   const [menuOpen, setMenuOpen] = useState(false);
   const inputId = rest.id || `search-field-${autoId}`;
-  const listId = `${inputId}-listbox`;
+  /** Menu adds `-listbox` to its id in combobox mode, so the list id is derived from the menu id. */
+  const menuId = `${inputId}-menu`;
+  const listId = `${menuId}-listbox`;
   const [activeDescendantId, setActiveDescendantId] = useState<string | undefined>(undefined);
   const clearButtonId = 'searchfield-clear-button-' + useId();
   const showMenu = useMemo(() => {
@@ -190,7 +192,8 @@ export const SearchField = ({
         <div className={styles.autocomplete} aria-hidden={!showMenu} onMouseDown={handleMenuPointerDown}>
           <Menu
             {...menu}
-            id={listId}
+            id={menuId}
+            aria-label={menu?.['aria-label'] ?? (menu?.['aria-labelledby'] ? undefined : texts.suggestions)}
             items={menuItemsWithToggle}
             groups={menu?.groups}
             keyboardEvents

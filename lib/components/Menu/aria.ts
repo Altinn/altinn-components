@@ -6,6 +6,13 @@ export function pickAriaProps(obj: Record<string, unknown>) {
   return out;
 }
 
+/** The menu role of an item. Checkboxes and radios keep their kind, anything else, like `datepicker`, is a `menuitem`. */
+export const toMenuItemRole = (role?: string) => {
+  if (role === 'checkbox' || role === 'menuitemcheckbox') return 'menuitemcheckbox';
+  if (role === 'radio' || role === 'menuitemradio') return 'menuitemradio';
+  return 'menuitem';
+};
+
 /** More than one option can be selected as soon as one is a checkbox, also when mixed with radios. */
 export const isMultiSelectable = (items: { role?: string }[]) => items.some((item) => item.role === 'checkbox');
 

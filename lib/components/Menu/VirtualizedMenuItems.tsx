@@ -10,7 +10,7 @@ import { useMenu } from '../../hooks';
 import type { MenuGroupProps, MenuItemsProps } from './MenuItems';
 import { MenuItemsLoading } from './MenuItemsLoading.tsx';
 import { MenuListSearch } from './MenuListSearch.tsx';
-import { isMultiSelectable } from './aria.ts';
+import { isMultiSelectable, toMenuItemRole } from './aria.ts';
 import { useMenuVirtualization } from './useMenuVirtualization';
 import { useRovingFocus } from './useRovingFocus.ts';
 
@@ -211,6 +211,7 @@ export const VirtualizedMenuItems = (props: MenuItemsProps) => {
     <MenuListSearch
       {...search}
       combobox={isCombobox}
+      expanded={open !== false}
       inList={false}
       listId={listId}
       aria-activedescendant={isCombobox && isListNavigationActive ? activeItem?.id : undefined}
@@ -277,14 +278,7 @@ export const VirtualizedMenuItems = (props: MenuItemsProps) => {
 
       default: {
         const isCheckable = entry.itemProps?.role === 'checkbox' || entry.itemProps?.role === 'radio';
-        const menuCheckableRole = entry.itemProps?.role === 'radio' ? 'menuitemradio' : 'menuitemcheckbox';
-        const resolvedRole = isNavigation
-          ? undefined
-          : hasOptions
-            ? 'option'
-            : isCheckable
-              ? menuCheckableRole
-              : entry.itemProps?.role;
+        const resolvedRole = isNavigation ? undefined : hasOptions ? 'option' : toMenuItemRole(entry.itemProps?.role);
         return (
           <MenuListItem
             key={virtualRow.key}
@@ -320,7 +314,6 @@ export const VirtualizedMenuItems = (props: MenuItemsProps) => {
     }
   };
 
-  /** Rows of a group are wrapped together: a named group in a menu or listbox, its own list in a plain list. */
   type VirtualRow = ReturnType<typeof virtualizer.getVirtualItems>[number];
   const segments: { key: string; grouped: boolean; title?: string; isText?: boolean; rows: VirtualRow[] }[] = [];
   for (const virtualRow of virtualizer.getVirtualItems()) {

@@ -283,7 +283,6 @@ ControlledState.play = async ({ canvasElement }: { canvasElement: HTMLElement })
   // Prefer asserting ARIA state over visibility
   await waitFor(() => expect(input).toHaveAttribute('aria-expanded', 'true'));
 
-  // The suggestions are options in a listbox that the search field controls.
   const list = canvas.getByRole('listbox');
   expect(input).toHaveAttribute('aria-controls', list.id);
   const items = within(list).getAllByRole('option');
@@ -304,7 +303,6 @@ ControlledState.play = async ({ canvasElement }: { canvasElement: HTMLElement })
 
   await user.keyboard('{ArrowDown}{ArrowDown}');
 
-  // Focus stays in the field, which points out the active suggestion.
   await waitFor(() => {
     const active = canvasElement.querySelector('[data-active="true"]');
     expect(active).toBeTruthy();

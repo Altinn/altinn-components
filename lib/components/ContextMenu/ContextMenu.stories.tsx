@@ -66,11 +66,9 @@ export const Default: Story = {
     const getButton = () => canvas.getByRole('button');
     await userEvent.click(getButton());
 
-    // one menu, named by its button, and nothing around it claims to be a menu or a dialog
     const menu = await body.findByRole('menu');
     await expect(document.querySelectorAll('[role="menu"]')).toHaveLength(1);
     await expect(menu.closest('[role="dialog"]')).toBeNull();
-    // The panel around it is a native popover in the top layer, not a modal: the page stays usable.
     const panel = menu.closest('[popover]') as HTMLElement;
     await expect(panel.matches(':popover-open')).toBe(true);
     await expect(panel.matches(':modal')).toBe(false);
@@ -79,14 +77,12 @@ export const Default: Story = {
     await expect(getButton()).toHaveAttribute('aria-controls', menu.id);
     await expect(menu).toHaveAttribute('aria-labelledby', getButton().id);
 
-    // focus moves to the active item itself, and follows it
     const activeItem = () => document.activeElement as HTMLElement;
     await waitFor(() => expect(menu.contains(document.activeElement)).toBe(true));
     await expect(menu).not.toHaveAttribute('aria-activedescendant');
     await waitFor(() => expect(activeItem()).toHaveTextContent('Del og gi tilgang'));
     await expect(activeItem()).toHaveAttribute('role', 'menuitem');
 
-    // arrow keys, End, Home and type-ahead move the active item
     await userEvent.keyboard('{ArrowDown}');
     await waitFor(() => expect(activeItem()).toHaveTextContent('Marker som ny'));
     await userEvent.keyboard('{End}');
@@ -98,19 +94,16 @@ export const Default: Story = {
     await userEvent.keyboard('f');
     await waitFor(() => expect(activeItem()).toHaveTextContent('Flytt til papirkurv'));
 
-    // Tab closes the menu and puts focus back on the button
     await userEvent.tab();
     await waitFor(() => expect(body.queryByRole('menu')).not.toBeInTheDocument());
     await waitFor(() => expect(getButton()).toHaveFocus());
 
-    // Escape does the same
     await userEvent.click(getButton());
     await body.findByRole('menu');
     await userEvent.keyboard('{Escape}');
     await waitFor(() => expect(body.queryByRole('menu')).not.toBeInTheDocument());
     await waitFor(() => expect(getButton()).toHaveFocus());
 
-    // Space runs the active item and closes the menu
     await userEvent.click(getButton());
     await waitFor(() => expect(body.getByRole('menu').contains(document.activeElement)).toBe(true));
     await userEvent.keyboard(' ');
@@ -137,16 +130,26 @@ export const NamedAfterItem: Story = {
       <ContextMenu {...args} id="cm-a" label="Skattemelding 2024" />
       <ContextMenu {...args} id="cm-b" label="Søknad om barnehageplass" />
       <ContextMenu {...args} id="cm-c" aria-label="Handlinger for kladden" />
+      <ContextMenu {...args} id="cm-d" />
     </>
   ),
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole('button', { name: 'Åpne meny: Skattemelding 2024' })).toBeInTheDocument();
-    await expect(canvas.getByRole('button', { name: 'Åpne meny: Søknad om barnehageplass' })).toBeInTheDocument();
-    // An aria-label from the app wins, and is no longer replaced by the tooltip.
+    // Let the tooltip script react to the new buttons.
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+
+    for (const label of ['Skattemelding 2024', 'Søknad om barnehageplass']) {
+      const button = canvas.getByRole('button', { name: `Åpne meny: ${label}` });
+      await expect(button).not.toHaveAttribute('aria-description');
+      await expect(button).toHaveAccessibleDescription('');
+      await expect(button).toHaveAttribute('data-tooltip', 'Åpne meny');
+    }
+    const plain = canvas.getByRole('button', { name: 'Åpne meny' });
+    await expect(plain).not.toHaveAttribute('aria-description');
+    await expect(plain).toHaveAttribute('data-tooltip', 'Åpne meny');
+
     await userEvent.click(canvas.getByRole('button', { name: 'Handlinger for kladden' }));
 
-    // The name stays the same while the menu is open, and names the menu.
     const menu = await within(document.body).findByRole('menu');
     await expect(canvas.getByRole('button', { name: 'Handlinger for kladden' })).toHaveAttribute(
       'aria-expanded',

@@ -15,6 +15,8 @@ export const getCommonTexts = (languageCode: LanguageCode | string | undefined) 
         menu: 'Meny',
         back: 'Tilbake',
         selectLanguage: 'Vel språk',
+        filterRemoved: (filter: string) => `Filter fjerna: ${filter}`,
+        filtersRemoved: 'Alle filter er fjerna',
       };
     case 'en':
       return {
@@ -28,6 +30,8 @@ export const getCommonTexts = (languageCode: LanguageCode | string | undefined) 
         menu: 'Menu',
         back: 'Back',
         selectLanguage: 'Select language',
+        filterRemoved: (filter: string) => `Filter removed: ${filter}`,
+        filtersRemoved: 'All filters removed',
       };
     default:
       return {
@@ -41,6 +45,8 @@ export const getCommonTexts = (languageCode: LanguageCode | string | undefined) 
         menu: 'Meny',
         back: 'Tilbake',
         selectLanguage: 'Velg språk',
+        filterRemoved: (filter: string) => `Filter fjernet: ${filter}`,
+        filtersRemoved: 'Alle filtre er fjernet',
       };
   }
 };

@@ -1,5 +1,5 @@
 import type { Meta } from '@storybook/react-vite';
-import { expect, userEvent, waitFor } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { Menu } from './Menu';
 
 const meta = { title: 'Menu/Combobox', component: Menu } satisfies Meta<typeof Menu>;
@@ -38,7 +38,6 @@ export const StructureAndNavigation = {
 
     // Valid combobox-with-listbox: combobox role on the input, controlling the listbox.
     expect(input.getAttribute('role')).toBe('combobox');
-    // The field has a real name, not only a placeholder.
     expect(input).toHaveAccessibleName('Søk');
     expect(input.getAttribute('aria-controls')).toBe(listbox.id);
     // The search input is NOT inside the listbox.
@@ -64,9 +63,8 @@ export const StructureAndNavigation = {
   },
 };
 
-/** The number of hits is announced politely while typing, from a status that is in the page from the start. */
+/** The number of hits is announced politely when typing pauses, from a status that is in the page from the start. */
 export const AnnouncesHits = {
-  // Behaviour only, the look is covered by StructureAndNavigation.
   parameters: { screenshot: { skip: true } },
   render: () => (
     <Menu
@@ -84,18 +82,26 @@ export const AnnouncesHits = {
     const doc = canvasElement.ownerDocument;
     const input = doc.querySelector('input') as HTMLInputElement;
 
-    // One polite status, present and empty before the user types.
     const statuses = canvasElement.querySelectorAll('output, [role="status"]');
     expect(statuses).toHaveLength(1);
     const status = statuses[0] as HTMLElement;
     expect(status).toBeEmptyDOMElement();
+    expect(status).toHaveAttribute('role', 'status');
+    expect(status).toHaveAttribute('aria-live', 'polite');
 
     await userEvent.type(input, 'na');
-    await waitFor(() => expect(status).toHaveTextContent('1 treff'));
+    expect(status).toBeEmptyDOMElement();
+    await waitFor(() => expect(within(canvasElement).getByRole('status')).toHaveTextContent(/^1 treff\s?$/), {
+      timeout: 2500,
+    });
+
+    const before = status.textContent;
+    await userEvent.type(input, 'v');
+    await waitFor(() => expect(status.textContent).not.toBe(before), { timeout: 2500 });
+    expect(status).toHaveTextContent('1 treff');
 
     await userEvent.type(input, 'zzz');
-    await waitFor(() => expect(status).toHaveTextContent('Ingen treff'));
-    // Announced once, by the status. The field does not also point to the no-hits row.
+    await waitFor(() => expect(status).toHaveTextContent('Ingen treff'), { timeout: 2500 });
     expect(input).not.toHaveAttribute('aria-activedescendant');
 
     await userEvent.clear(input);

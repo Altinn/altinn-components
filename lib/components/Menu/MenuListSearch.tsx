@@ -14,6 +14,8 @@ export interface MenuListSearchProps extends React.ComponentProps<'input'> {
   onClear?: () => void;
   onNavigate?: () => void;
   combobox?: boolean;
+  /** Whether the list the combobox controls is shown. Default `true`. */
+  expanded?: boolean;
   /** Render as a list item. Only valid in a plain list. */
   inList?: boolean;
   listId?: string;
@@ -32,6 +34,7 @@ export const MenuListSearch = ({
   onClear,
   onNavigate,
   combobox = false,
+  expanded = true,
   inList = !combobox,
   listId,
   'aria-activedescendant': activeDescendantId,
@@ -73,10 +76,10 @@ export const MenuListSearch = ({
         ? {
             role: 'combobox',
             'aria-autocomplete': 'list',
-            'aria-expanded': true,
+            'aria-expanded': expanded,
             'aria-haspopup': 'listbox',
-            'aria-controls': listId,
-            'aria-activedescendant': activeDescendantId,
+            'aria-controls': expanded ? listId : undefined,
+            'aria-activedescendant': expanded ? activeDescendantId : undefined,
           }
         : {})}
       {...(props as SearchFieldProps)}

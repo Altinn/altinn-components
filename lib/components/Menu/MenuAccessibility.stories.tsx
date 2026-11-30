@@ -63,7 +63,6 @@ export const GroupHeading: Story = {
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const listbox = within(canvasElement).getByRole('listbox', { name: 'Status' });
 
-    // A group title is the name of its group. It is not an item, and it is not read on its own.
     const group = within(listbox).getByRole('group', { name: 'Velg status' });
     expect(within(group).getAllByRole('option')).toHaveLength(2);
     expect(within(listbox).getByRole('group', { name: 'Annet' })).toBeInTheDocument();
@@ -74,12 +73,8 @@ export const GroupHeading: Story = {
   },
 };
 
-/**
- * Groups are often used only to draw dividers, with one title on the first group that is really the title
- * of the whole list. That title names the list. It is not a group of its own around the first options.
- */
+/** A single title on the first group names the whole list, not a group around the first options. */
 export const ListTitle: Story = {
-  // Behaviour only, the look is covered by the other Menu stories.
   parameters: { screenshot: { skip: true } },
   args: {
     a11yMode: 'listbox',
@@ -95,7 +90,6 @@ export const ListTitle: Story = {
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
-    // The visible title is the name of the list, and every option belongs directly to the list.
     const listbox = canvas.getByRole('listbox', { name: 'Velg status' });
     expect(within(listbox).queryAllByRole('group')).toHaveLength(0);
     expect(within(listbox).getAllByRole('option')).toHaveLength(4);
@@ -121,7 +115,6 @@ export const ListTitleVirtualized: Story = {
 
 /** The title is the name of an item. Count, description and badge are read after it, as its description. */
 export const ItemDescription: Story = {
-  // Behaviour only, the look is covered by the other Menu stories.
   parameters: { screenshot: { skip: true } },
   args: {
     a11yMode: 'listbox',
@@ -141,7 +134,6 @@ export const ItemDescription: Story = {
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const options = within(canvasElement).getAllByRole('option');
 
-    // Two accounts with the same name can be told apart, and the name itself stays just the title.
     expect(options[0]).toHaveAccessibleName('Alfa Bar & Brød');
     expect(options[0]).toHaveAccessibleDescription('Org.nr. 551 415 161, hovedenhet Slettet');
     expect(options[1]).toHaveAccessibleName('Alfa Bar & Brød');
@@ -184,23 +176,19 @@ export const NavigationHeadings: Story = {
   play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement);
 
-    // The title can be reached with heading navigation, and names the list that follows it.
     const heading = canvas.getByRole('heading', { name: 'Snarveier', level: 2 });
     const shortcuts = canvas.getByRole('list', { name: 'Snarveier' });
     expect(heading.nextElementSibling).toBe(shortcuts);
     expect(within(shortcuts).getAllByRole('listitem')).toHaveLength(2);
 
-    // Nothing in a plain list is a menu.
     expect(canvasElement.querySelectorAll('[role="menu"], [role="menuitem"], [aria-haspopup]')).toHaveLength(0);
 
-    // A link with sub-items takes the user somewhere. It does not open and close them, so it has no expanded state.
     const inbox = canvas.getByRole('link', { name: 'Innboks' });
     expect(inbox).not.toHaveAttribute('aria-expanded');
     expect(inbox).not.toHaveAttribute('aria-controls');
     expect(inbox).toHaveAttribute('aria-current', 'page');
     expect(canvas.getByRole('link', { name: 'Utkast' })).toBeInTheDocument();
 
-    // A button that shows and hides its sub-items does.
     expect(canvas.getByRole('button', { name: 'Mer' })).toHaveAttribute('aria-expanded', 'false');
   },
 };
