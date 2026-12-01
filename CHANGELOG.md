@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.81.2](https://github.com/Altinn/altinn-components/compare/v0.81.1...v0.81.2) (2026-12-01)
+
+
+### Bug Fixes
+
+* **menu:** improved semantics ([#1480](https://github.com/Altinn/altinn-components/issues/1480)) ([67331e0](https://github.com/Altinn/altinn-components/commit/67331e08f0e5b452288c179a0889cf544dd43404))
+
 ## [0.81.1](https://github.com/Altinn/altinn-components/compare/v0.81.0...v0.81.1) (2026-12-01)
 
 
