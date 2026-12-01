@@ -1,5 +1,40 @@
 # Changelog
 
+## [0.81.1](https://github.com/Altinn/altinn-components/compare/v0.81.0...v0.81.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* **DialogList:** render title as h2 instead of h1 ([#1497](https://github.com/Altinn/altinn-components/issues/1497)) ([73926b7](https://github.com/Altinn/altinn-components/commit/73926b7b943f3207689d67df869b2f82b06b93e9))
+
+## [0.81.0](https://github.com/Altinn/altinn-components/compare/v0.80.1...v0.81.0) (2026-11-27)
+
+
+### Features
+
+* **inbox:** show attachments and transmissions hidden from the user ([#1492](https://github.com/Altinn/altinn-components/issues/1492)) ([d487e7b](https://github.com/Altinn/altinn-components/commit/d487e7bac5026203b295a1fd1443c6c92fd26988))
+
+
+### Bug Fixes
+
+* add aria-hidden to some button child svg elements ([#1493](https://github.com/Altinn/altinn-components/issues/1493)) ([310ac44](https://github.com/Altinn/altinn-components/commit/310ac44c4599cb6e67ab4997ba31d50b7d1cafa6))
+* do not set aria-label to the same value as name prop in UserListItem ([#1494](https://github.com/Altinn/altinn-components/issues/1494)) ([b99db9f](https://github.com/Altinn/altinn-components/commit/b99db9fadd0b040f030f6505b4e567aaf1719759))
+
+## [0.80.1](https://github.com/Altinn/altinn-components/compare/v0.80.0...v0.80.1) (2026-11-26)
+
+
+### Bug Fixes
+
+* **Bulk:** single tab stop and item focus ring for checkboxes ([#1487](https://github.com/Altinn/altinn-components/issues/1487)) ([335e01e](https://github.com/Altinn/altinn-components/commit/335e01e4468ed6aff93e18115130d0ef36f11145))
+* **DialogListItem:** render title and summary as text instead of headings ([#1488](https://github.com/Altinn/altinn-components/issues/1488)) ([3feefdc](https://github.com/Altinn/altinn-components/commit/3feefdc192938a41e6d8b9c8aee43b75a3f8c715))
+* **GlobalMenu:** only reset scroll position when menu opens ([#1490](https://github.com/Altinn/altinn-components/issues/1490)) ([2e7b222](https://github.com/Altinn/altinn-components/commit/2e7b222ed464e59bd275bdb98af626bff8ca9f23))
+* **useAccountSelector:** change bokmål spelling of 'favoritter' in account selector ([#1484](https://github.com/Altinn/altinn-components/issues/1484)) ([e2b02cf](https://github.com/Altinn/altinn-components/commit/e2b02cff199804057ddd0aa4ce2daf010caa1aa4))
+
+
+### Miscellaneous Chores
+
+* remove unused description prop, dead ListItemHeader class and unused examples ([#1489](https://github.com/Altinn/altinn-components/issues/1489)) ([fdb0178](https://github.com/Altinn/altinn-components/commit/fdb017863005f0995ab5fbb76a5727e0f130b140))
+
 ## [0.80.0](https://github.com/Altinn/altinn-components/compare/v0.79.2...v0.80.0) (2026-11-16)
 
 
