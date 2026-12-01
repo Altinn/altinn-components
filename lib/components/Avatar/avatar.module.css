@@ -13,7 +13,7 @@
 }
 
 .avatar {
-  outline: 1px solid #ffffff;
+  outline: 2px solid #ffffff;
   box-sizing: border-box;
 }
 
@@ -29,7 +29,7 @@
 }
 
 .shape[data-variant="outline"] {
-  border: 1px solid;
+  border: 2px solid;
 }
 
 .label {
