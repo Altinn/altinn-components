@@ -4,6 +4,8 @@ import { useId, useMemo, useState } from 'react';
 import { Button, FieldBase, type FieldBaseProps, Input, type InputProps, type MenuItemProps } from '..';
 import { TypingIcon } from '../Icon/TypingIcon';
 import { Menu, type MenuProps } from '../Menu';
+import { useRootContext } from '../RootProvider';
+import { getCommonTexts } from '../RootProvider/commonTexts.ts';
 import styles from './searchField.module.css';
 
 export interface SearchFieldMenuProps extends MenuProps {
@@ -28,22 +30,25 @@ export const SearchField = ({
   className,
   collapsible,
   loading,
-  loadingLabel = 'Loading ...',
+  loadingLabel,
   size,
   color = 'neutral',
   label,
   hideLabel,
   value,
   onClear,
-  clearButtonAltText = 'Clear search',
+  clearButtonAltText,
   menu,
   minLength,
   ...rest
 }: SearchFieldProps) => {
+  const texts = getCommonTexts(useRootContext().languageCode);
   const autoId = useId();
   const [menuOpen, setMenuOpen] = useState(false);
   const inputId = rest.id || `search-field-${autoId}`;
-  const listId = `${inputId}-listbox`;
+  /** Menu adds `-listbox` to its id in combobox mode, so the list id is derived from the menu id. */
+  const menuId = `${inputId}-menu`;
+  const listId = `${menuId}-listbox`;
   const [activeDescendantId, setActiveDescendantId] = useState<string | undefined>(undefined);
   const clearButtonId = 'searchfield-clear-button-' + useId();
   const showMenu = useMemo(() => {
@@ -165,7 +170,7 @@ export const SearchField = ({
               onClear?.();
               document.getElementById(inputId)?.focus();
             }}
-            aria-label={clearButtonAltText}
+            aria-label={clearButtonAltText ?? texts.clearSearch}
             data-action="clear-input"
           >
             <XMarkIcon aria-hidden />
@@ -187,7 +192,8 @@ export const SearchField = ({
         <div className={styles.autocomplete} aria-hidden={!showMenu} onMouseDown={handleMenuPointerDown}>
           <Menu
             {...menu}
-            id={listId}
+            id={menuId}
+            aria-label={menu?.['aria-label'] ?? (menu?.['aria-labelledby'] ? undefined : texts.suggestions)}
             items={menuItemsWithToggle}
             groups={menu?.groups}
             keyboardEvents

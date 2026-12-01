@@ -53,7 +53,7 @@ export const AccountListItemControls = ({
           aria-label={favouriteLabel || 'Toggle favourite'}
           onClick={() => onToggleFavourite?.(id)}
         >
-          {favourite ? <HeartFillIcon /> : <HeartIcon />}
+          {favourite ? <HeartFillIcon aria-hidden="true" /> : <HeartIcon aria-hidden="true" />}
         </Button>
       )}
       {contextMenu && <ContextMenu {...contextMenu} />}
