@@ -33,7 +33,7 @@ export const DialogList = memo(
         {title || description ? (
           <header className={styles.header}>
             {title && (
-              <Heading as="h1" size="lg">
+              <Heading as="h2" size="lg">
                 {title}
               </Heading>
             )}
