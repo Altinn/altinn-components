@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.81.1](https://github.com/Altinn/altinn-components/compare/v0.81.0...v0.81.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* **DialogList:** render title as h2 instead of h1 ([#1497](https://github.com/Altinn/altinn-components/issues/1497)) ([73926b7](https://github.com/Altinn/altinn-components/commit/73926b7b943f3207689d67df869b2f82b06b93e9))
+
 ## [0.81.0](https://github.com/Altinn/altinn-components/compare/v0.80.1...v0.81.0) (2026-11-27)
 
 
