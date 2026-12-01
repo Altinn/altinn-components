@@ -285,6 +285,9 @@ export const Search = ({
         />
       ) : (
         <PageBase>
+          <Heading as="h1" size="xl">
+            Innboks
+          </Heading>
           {toolbar && (
             <Toolbar {...toolbar}>
               <Controls />
