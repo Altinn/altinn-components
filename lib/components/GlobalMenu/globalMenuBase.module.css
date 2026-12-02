@@ -43,9 +43,8 @@
 
 /* Combine with the focus ring, which also uses box-shadow */
 .nav [aria-current="page"]:focus-visible {
-  box-shadow:
-    var(--dsc-focus-boxShadow-inset),
-    inset calc(var(--ds-border-width-focus) * 2 + 4px) 0 0 var(--ds-color-border-strong);
+  box-shadow: var(--dsc-focus-boxShadow-inset), inset calc(var(--ds-border-width-focus) * 2 + 4px) 0 0
+    var(--ds-color-border-strong);
 }
 
 .nav [aria-current="page"] [data-weight="medium"] {
