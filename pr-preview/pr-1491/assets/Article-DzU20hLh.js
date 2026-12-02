@@ -1,0 +1,1 @@
+var o=Object.defineProperty;var s=(r,t)=>o(r,"name",{value:t,configurable:!0});import{a7 as a}from"./iframe-CegX3IH4.js";import{S as i}from"./Section-BaIFrA_2.js";const n=s(({color:r,children:t})=>a.jsx(i,{as:"article",color:r,spacing:6,children:t}),"Article");export{n as A};
