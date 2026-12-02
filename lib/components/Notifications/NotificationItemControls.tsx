@@ -28,7 +28,7 @@ export const NotificationItemControls = ({
       {contextMenu && <ContextMenu {...contextMenu} />}
       {dismissable && (
         <Button variant="ghost" aria-label={dismissLabel || 'Dismiss'} onClick={onDismiss} size="xs">
-          <XMarkIcon style={{ fontSize: '1.5em' }} />
+          <XMarkIcon aria-hidden="true" style={{ fontSize: '1.5em' }} />
         </Button>
       )}
     </ListItemControls>

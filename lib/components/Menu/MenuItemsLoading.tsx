@@ -47,7 +47,17 @@ export interface MenuLoadingStatusProps {
   label: string;
 }
 
-/** Visually hidden status announced to screen readers while menu items are being fetched. */
+/** Visually hidden status, e.g. while items are being fetched or the number of hits. */
 export const MenuLoadingStatus = ({ label }: MenuLoadingStatusProps) => {
-  return <output className={styles.status}>{label}</output>;
+  return (
+    <output
+      className={styles.status}
+      // biome-ignore lint/a11y/noRedundantRoles: VoiceOver does not announce <output> reliably without the role
+      // biome-ignore lint/a11y/useSemanticElements: same reason
+      role="status"
+      aria-live="polite"
+    >
+      {label}
+    </output>
+  );
 };

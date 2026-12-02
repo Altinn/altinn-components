@@ -1,4 +1,5 @@
 'use client';
+import { useStatusMessage } from '../../hooks/useStatusMessage.ts';
 import type { MenuItemProps } from './MenuItem';
 import { MenuItems, type MenuItemsProps } from './MenuItems';
 import { MenuLoadingStatus } from './MenuItemsLoading';
@@ -11,7 +12,10 @@ export interface MenuProps extends MenuItemsProps {
   id?: string;
 }
 
-export const Menu = ({
+/** Renders nothing with `open={false}`, so a closed panel does not compute its items. */
+export const Menu = (props: MenuProps) => (props.open === false ? null : <MenuContent {...props} />);
+
+const MenuContent = ({
   searchable,
   search,
   items = [],
@@ -25,6 +29,10 @@ export const Menu = ({
   scrollRefStyles = {},
   onActiveItemIdChange,
   a11yMode = 'menu',
+  keyboardScope,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledby,
+  headingLevel,
   open,
   scrollToTopOnOpen,
   autoFocusList,
@@ -43,6 +51,9 @@ export const Menu = ({
   const applicableGroups = searchable ? { ...groups, ...autoSearch.groups } : groups;
   const autoActivateFirstItem = a11yMode !== 'combobox';
 
+  const statusMessage = useStatusMessage(loading ? '' : autoSearch.statusText, autoSearch.query);
+  /** In the page from the start, so the first change is announced. */
+  const searchStatus = searchable && <MenuLoadingStatus label={statusMessage} />;
   const loadingStatus = loading && <MenuLoadingStatus label={loadingLabel} />;
 
   if (virtualized) {
@@ -62,6 +73,10 @@ export const Menu = ({
           scrollRefStyles={scrollRefStyles}
           onActiveItemIdChange={onActiveItemIdChange}
           a11yMode={a11yMode}
+          keyboardScope={keyboardScope}
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledby}
+          headingLevel={headingLevel}
           open={open}
           scrollToTopOnOpen={scrollToTopOnOpen}
           autoActivateFirstItem={autoActivateFirstItem}
@@ -70,6 +85,7 @@ export const Menu = ({
           loadingCount={loadingCount}
           loadingTitle={loadingTitle}
         />
+        {searchStatus}
         {loadingStatus}
       </>
     );
@@ -91,6 +107,10 @@ export const Menu = ({
         scrollRefStyles={scrollRefStyles}
         onActiveItemIdChange={onActiveItemIdChange}
         a11yMode={a11yMode}
+        keyboardScope={keyboardScope}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledby}
+        headingLevel={headingLevel}
         open={open}
         scrollToTopOnOpen={scrollToTopOnOpen}
         autoActivateFirstItem={autoActivateFirstItem}
@@ -99,6 +119,7 @@ export const Menu = ({
         loadingCount={loadingCount}
         loadingTitle={loadingTitle}
       />
+      {searchStatus}
       {loadingStatus}
     </>
   );
