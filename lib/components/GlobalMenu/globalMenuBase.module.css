@@ -36,10 +36,16 @@
   background-color: var(--dsc-item-background--hover);
 }
 
-/* Current page: indicator bar on the left and bold title.
-   aria-current is only set on navigation items, so checked options (e.g. in the locale switcher) are not affected. */
+/* Current page: bar on the left and bold title */
 .nav [aria-current="page"] {
   box-shadow: inset 4px 0 0 var(--ds-color-border-strong);
+}
+
+/* Combine with the focus ring, which also uses box-shadow */
+.nav [aria-current="page"]:focus-visible {
+  box-shadow:
+    var(--dsc-focus-boxShadow-inset),
+    inset calc(var(--ds-border-width-focus) * 2 + 4px) 0 0 var(--ds-color-border-strong);
 }
 
 .nav [aria-current="page"] [data-weight="medium"] {

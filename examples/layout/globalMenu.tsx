@@ -1,6 +1,7 @@
 import {
   ArchiveIcon,
   BellIcon,
+  BookmarkIcon,
   Buildings2Icon,
   ChatExclamationmarkIcon,
   DocPencilIcon,
@@ -79,7 +80,7 @@ export const desktopMenuItems: MenuProps['items'] = [
     id: 'bookmarks',
     groupId: 'profile',
     size: 'sm',
-    icon: MagnifyingGlassIcon,
+    icon: BookmarkIcon,
     title: 'Lagrede søk',
     href: '#saved-searches',
   },

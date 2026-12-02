@@ -16,6 +16,7 @@ const meta = {
   },
   args: {
     ...globalMenu,
+    localeSwitcher,
   },
 } satisfies Meta<typeof GlobalMenu>;
 
@@ -37,7 +38,6 @@ const selectItem = (menu: MenuProps, id: string): MenuProps => {
 export const Desktop: Story = {
   args: {
     menu: desktopMenu,
-    localeSwitcher,
   },
 };
 
@@ -45,7 +45,6 @@ export const Desktop: Story = {
 export const Mobile: Story = {
   args: {
     menu: selectItem(mobileMenu, 'sent'),
-    localeSwitcher,
   },
 };
 
@@ -55,6 +54,5 @@ export const LoggedOut: Story = {
   args: {
     menu: selectItem(loggedOutMenu, 'forms'),
     logoutButton: undefined,
-    localeSwitcher,
   },
 };

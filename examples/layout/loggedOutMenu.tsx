@@ -28,7 +28,7 @@ export const loggedOutMenu: MenuProps = {
       href: '#access',
     },
     { id: 'forms', groupId: 'apps', size: 'lg', icon: MenuGridIcon, title: 'Alle skjema og tjenester', href: '#forms' },
-    { id: 'search', groupId: 'apps', size: 'lg', icon: MagnifyingGlassIcon, title: 'Søk i innhold', href: '#search' },
+    { id: 'search', groupId: 'apps', size: 'lg', icon: MagnifyingGlassIcon, title: 'Søk på altinn.no', href: '#search' },
     {
       id: 'startup',
       groupId: 'help',
