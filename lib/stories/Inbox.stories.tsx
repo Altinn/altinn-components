@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useActivityLog, useInbox } from '../../examples';
 import {
   ActivityLog,
+  Alert,
   Dialog,
   DialogList,
   Heading,
@@ -44,6 +45,52 @@ export const InboxPage = () => {
         <Dialog {...dialog} />
       ) : (
         <PageBase>
+          <Heading size="xl" as="h1">
+            Innboks
+          </Heading>
+          <Toolbar {...toolbar} />
+          {results && <DialogList items={results.items} groups={results?.groups} />}
+        </PageBase>
+      )}
+
+      {modal && (
+        <ModalBase open={true} onClose={closeModal!} variant="content">
+          <ModalHeader title={modal?.title} onClose={closeModal} />
+          <ModalBody>
+            {modal?.type === 'seen-by-log' ? (
+              <SeenByLog {...(modal?.seenByLog as SeenByLogProps)} title={undefined} collapsible={false} />
+            ) : (
+              activityLog && <ActivityLog {...activityLog} />
+            )}
+          </ModalBody>
+        </ModalBase>
+      )}
+    </Layout>
+  );
+};
+
+export const InboxServiceAlert = () => {
+  const { layout, toolbar, results, dialog, modal, closeModal } = useInbox({});
+
+  const activityLog = useActivityLog();
+
+  return (
+    <Layout {...layout}>
+      {dialog ? (
+        <Dialog {...dialog} />
+      ) : (
+        <PageBase>
+          <Alert variant="warning" heading="I dag tester vi deaktivering av Altinn-rollene">
+            <Typography>
+              <p>
+                Det kan føre til at du mangler tilgang til meldinger, skjema eller tjenester. Hvis du mangler tilgang,
+                må du be om nye fullmakter.{' '}
+                <a href="https://info.altinn.no/hjelp/tilgang-og-fullmakt/">
+                  Les hvordan du ber om fullmakt til tilgangspakker eller enkelttjenester
+                </a>
+              </p>
+            </Typography>
+          </Alert>
           <Heading size="xl" as="h1">
             Innboks
           </Heading>
