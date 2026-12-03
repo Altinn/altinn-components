@@ -1,6 +1,6 @@
 import { XMarkIcon } from '@navikt/aksel-icons';
 import cx from 'classnames';
-import { type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { type ReactNode, useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import type { Color } from '..';
 import { useIsDesktop } from '../../hooks/useIsDesktop.ts';
 import { Button } from '../Button';
@@ -79,6 +79,19 @@ const getFocusable = (root: HTMLElement) => {
 const supportsTopLayer = () =>
   typeof HTMLElement !== 'undefined' && typeof HTMLElement.prototype.showPopover === 'function';
 
+const supportsAnchorPositioning = () => typeof CSS !== 'undefined' && CSS.supports?.('anchor-name', '--a') === true;
+
+/** In a fixed or sticky container. */
+const isPinned = (el: Element) => {
+  for (let node: Element | null = el; node && node !== document.body; node = node.parentElement) {
+    const { position } = getComputedStyle(node);
+    if (position === 'fixed' || position === 'sticky') return true;
+  }
+  return false;
+};
+
+type TriggerRect = Pick<DOMRect, 'top' | 'bottom' | 'left' | 'right'>;
+
 export const Dropdown = ({
   id = 'dropdown',
   size = 'sm',
@@ -111,6 +124,9 @@ export const Dropdown = ({
   /** Modal: native `<dialog>` with `showModal()`. Otherwise a `popover`. */
   const [topLayer] = useState(supportsTopLayer);
   const fixedPosition = topLayer;
+  /** Pinned triggers get a fixed panel, anchored where supported. Others get a panel absolute to the page. */
+  const [anchorSupported] = useState(() => topLayer && supportsAnchorPositioning());
+  const anchorName = `--dropdown-${useId().replace(/[^\w-]/g, '')}`;
 
   const containerRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLElement>(null);
@@ -126,95 +142,7 @@ export const Dropdown = ({
     return Array.from(candidates).find((el) => !dropdownRef.current?.contains(el)) ?? null;
   }, []);
 
-  const [coords, setCoords] = useState<{
-    yDir: string;
-    xDir: string;
-    maxHeight: number;
-    triggerRect?: DOMRect;
-  }>({
-    yDir: placement.includes('top') ? 'top' : 'bottom',
-    xDir: placement.includes('right') ? 'right' : 'left',
-    maxHeight: 300,
-  });
-
-  const updatePosition = useCallback(() => {
-    if (open && containerRef.current && dropdownRef.current) {
-      const referenceRect = containerRef.current.getBoundingClientRect();
-      const dropdownRect = dropdownRef.current.getBoundingClientRect();
-      const viewportHeight = window.innerHeight;
-      const viewportWidth = window.innerWidth;
-      const BUFFER = 16;
-
-      const spaceBelow = viewportHeight - referenceRect.bottom;
-      const spaceAbove = referenceRect.top;
-      const spaceRight = viewportWidth - referenceRect.right - dropdownRect.width;
-
-      const shouldFlipY = spaceBelow < 250 && spaceAbove > spaceBelow;
-      const finalYDir = shouldFlipY ? 'top' : 'bottom';
-      const finalMaxHeight = (shouldFlipY ? spaceAbove : spaceBelow) - BUFFER;
-
-      const shouldFlipX = spaceRight < BUFFER;
-      const finalXDir = shouldFlipX ? 'right' : 'left';
-
-      const triggerRect = fixedPosition ? referenceRect : undefined;
-      setCoords((prev) => {
-        const same =
-          prev.yDir === finalYDir &&
-          prev.xDir === finalXDir &&
-          prev.maxHeight === finalMaxHeight &&
-          prev.triggerRect?.top === triggerRect?.top &&
-          prev.triggerRect?.left === triggerRect?.left &&
-          prev.triggerRect?.right === triggerRect?.right &&
-          prev.triggerRect?.bottom === triggerRect?.bottom;
-        return same ? prev : { ...prev, yDir: finalYDir, maxHeight: finalMaxHeight, xDir: finalXDir, triggerRect };
-      });
-    }
-  }, [open, fixedPosition]);
-
-  useLayoutEffect(() => {
-    updatePosition();
-    window.addEventListener('resize', updatePosition);
-    return () => window.removeEventListener('resize', updatePosition);
-  }, [updatePosition]);
-
-  /** Follow the trigger on scroll and resize. */
-  useEffect(() => {
-    if (!open || !fixedPosition || isModal) return;
-
-    let frame = 0;
-    const schedule = () => {
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        updatePosition();
-      });
-    };
-
-    // Capture, to see scrolling in any container.
-    const onScroll = (event: Event) => {
-      if (event.target instanceof Node && dropdownRef.current?.contains(event.target)) return;
-      schedule();
-    };
-    document.addEventListener('scroll', onScroll, { capture: true, passive: true });
-    const resizeObserver = new ResizeObserver(schedule);
-    resizeObserver.observe(document.body);
-    if (containerRef.current) resizeObserver.observe(containerRef.current);
-
-    return () => {
-      cancelAnimationFrame(frame);
-      document.removeEventListener('scroll', onScroll, { capture: true });
-      resizeObserver.disconnect();
-    };
-  }, [open, fixedPosition, isModal, updatePosition]);
-
-  /** The panel stays mounted, so reset its scroll on open. */
-  useLayoutEffect(() => {
-    if (open && dropdownRef.current) {
-      dropdownRef.current.scrollTop = 0;
-    }
-  }, [open]);
-
-  /** Open and close in the top layer, and return focus to the trigger if it was inside. */
+  /** Open and close in the top layer before measuring, and return focus to the trigger if it was inside. */
   const wasOpenRef = useRef(false);
   // biome-ignore lint/correctness/useExhaustiveDependencies: isModal swaps the element
   useLayoutEffect(() => {
@@ -246,6 +174,111 @@ export const Dropdown = ({
       getTrigger()?.focus({ preventScroll: true });
     }
   }, [open, isModal, topLayer, getTrigger]);
+
+  const [coords, setCoords] = useState<{
+    yDir: string;
+    xDir: string;
+    maxHeight: number;
+    pinned: boolean;
+    triggerRect?: TriggerRect;
+  }>({
+    yDir: placement.includes('top') ? 'top' : 'bottom',
+    xDir: placement.includes('right') ? 'right' : 'left',
+    maxHeight: 300,
+    pinned: false,
+  });
+  const anchored = anchorSupported && coords.pinned;
+
+  const updatePosition = useCallback(() => {
+    if (open && containerRef.current && dropdownRef.current) {
+      const referenceRect = containerRef.current.getBoundingClientRect();
+      const dropdownRect = dropdownRef.current.getBoundingClientRect();
+      const viewportHeight = window.innerHeight;
+      const viewportWidth = window.innerWidth;
+      const BUFFER = 16;
+
+      const spaceBelow = viewportHeight - referenceRect.bottom;
+      const spaceAbove = referenceRect.top;
+      const spaceRight = viewportWidth - referenceRect.right - dropdownRect.width;
+
+      const shouldFlipY = spaceBelow < 250 && spaceAbove > spaceBelow;
+      const finalYDir = shouldFlipY ? 'top' : 'bottom';
+      const finalMaxHeight = (shouldFlipY ? spaceAbove : spaceBelow) - BUFFER;
+
+      const shouldFlipX = spaceRight < BUFFER;
+      const finalXDir = shouldFlipX ? 'right' : 'left';
+
+      const pinned = fixedPosition && isPinned(containerRef.current);
+      let triggerRect: TriggerRect | undefined;
+      if (fixedPosition && !(anchorSupported && pinned)) {
+        const dx = pinned ? 0 : window.scrollX;
+        const dy = pinned ? 0 : window.scrollY;
+        triggerRect = {
+          top: referenceRect.top + dy,
+          bottom: referenceRect.bottom + dy,
+          left: referenceRect.left + dx,
+          right: referenceRect.right + dx,
+        };
+      }
+      setCoords((prev) => {
+        const same =
+          prev.yDir === finalYDir &&
+          prev.xDir === finalXDir &&
+          prev.maxHeight === finalMaxHeight &&
+          prev.pinned === pinned &&
+          prev.triggerRect?.top === triggerRect?.top &&
+          prev.triggerRect?.left === triggerRect?.left &&
+          prev.triggerRect?.right === triggerRect?.right &&
+          prev.triggerRect?.bottom === triggerRect?.bottom;
+        return same
+          ? prev
+          : { ...prev, yDir: finalYDir, maxHeight: finalMaxHeight, xDir: finalXDir, pinned, triggerRect };
+      });
+    }
+  }, [open, fixedPosition, anchorSupported]);
+
+  useLayoutEffect(() => {
+    updatePosition();
+    window.addEventListener('resize', updatePosition);
+    return () => window.removeEventListener('resize', updatePosition);
+  }, [updatePosition]);
+
+  /** Follow the trigger on scroll and resize. */
+  useEffect(() => {
+    if (!open || !fixedPosition || isModal || anchored) return;
+
+    let frame = 0;
+    const schedule = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        updatePosition();
+      });
+    };
+
+    // Capture, to see scrolling in any container.
+    const onScroll = (event: Event) => {
+      if (event.target instanceof Node && dropdownRef.current?.contains(event.target)) return;
+      schedule();
+    };
+    document.addEventListener('scroll', onScroll, { capture: true, passive: true });
+    const resizeObserver = new ResizeObserver(schedule);
+    resizeObserver.observe(document.body);
+    if (containerRef.current) resizeObserver.observe(containerRef.current);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener('scroll', onScroll, { capture: true });
+      resizeObserver.disconnect();
+    };
+  }, [open, fixedPosition, isModal, anchored, updatePosition]);
+
+  /** The panel stays mounted, so reset its scroll on open. */
+  useLayoutEffect(() => {
+    if (open && dropdownRef.current) {
+      dropdownRef.current.scrollTop = 0;
+    }
+  }, [open]);
 
   useEffect(() => {
     if (!open || !autoFocus) return;
@@ -334,30 +367,46 @@ export const Dropdown = ({
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [open, isModal, getTrigger]);
 
+  /** Only left and top, as Safari 26 can misplace right and bottom. -1rem undoes the margin and keeps a gap. */
+  const alignRight = coords.xDir !== 'left';
+  const above = coords.yDir !== 'bottom';
+  const panelShift =
+    alignRight || above ? `translate(${alignRight ? '-100%' : '0'}, ${above ? 'calc(-100% - 1rem)' : '0'})` : undefined;
+
   const dropdownStyles: React.CSSProperties =
     isModal && topLayer
       ? {}
-      : fixedPosition && coords.triggerRect
-        ? {
+      : anchored
+        ? ({
             position: 'fixed',
+            positionAnchor: anchorName,
             zIndex: 1000,
             width: 'max-content',
             maxHeight: `${coords.maxHeight}px`,
             overflowY: 'auto',
-            [coords.xDir === 'left' ? 'left' : 'right']:
-              coords.xDir === 'left' ? coords.triggerRect.left : window.innerWidth - coords.triggerRect.right,
-            [coords.yDir === 'bottom' ? 'top' : 'bottom']:
-              coords.yDir === 'bottom' ? coords.triggerRect.bottom : window.innerHeight - coords.triggerRect.top,
-          }
-        : {
-            position: 'absolute',
-            zIndex: 50,
-            width: 'max-content',
-            maxHeight: `${coords.maxHeight}px`,
-            overflowY: 'auto',
-            [coords.xDir]: 0,
-            [coords.yDir === 'bottom' ? 'top' : 'bottom']: '100%',
-          };
+            [coords.xDir]: `anchor(${coords.xDir})`,
+            [coords.yDir === 'bottom' ? 'top' : 'bottom']: coords.yDir === 'bottom' ? 'anchor(bottom)' : 'anchor(top)',
+          } as React.CSSProperties)
+        : fixedPosition && coords.triggerRect
+          ? {
+              position: coords.pinned ? 'fixed' : 'absolute',
+              zIndex: 1000,
+              width: 'max-content',
+              maxHeight: `${coords.maxHeight}px`,
+              overflowY: 'auto',
+              left: alignRight ? coords.triggerRect.right : coords.triggerRect.left,
+              top: above ? coords.triggerRect.top : coords.triggerRect.bottom,
+              transform: panelShift,
+            }
+          : {
+              position: 'absolute',
+              zIndex: 50,
+              width: 'max-content',
+              maxHeight: `${coords.maxHeight}px`,
+              overflowY: 'auto',
+              [coords.xDir]: 0,
+              [coords.yDir === 'bottom' ? 'top' : 'bottom']: '100%',
+            };
 
   const Panel = isModal && topLayer ? 'dialog' : 'div';
 
@@ -409,7 +458,17 @@ export const Dropdown = ({
   return (
     <>
       {backdrop && <div className={styles.backdrop} aria-hidden={!open} />}
-      <div id={id + '-root'} ref={containerRef} style={{ position: 'relative', display: 'inline-block' }}>
+      <div
+        id={id + '-root'}
+        ref={containerRef}
+        style={
+          {
+            position: 'relative',
+            display: 'inline-block',
+            anchorName: anchored ? anchorName : undefined,
+          } as React.CSSProperties
+        }
+      >
         {trigger}
         {dropdownEl}
       </div>
