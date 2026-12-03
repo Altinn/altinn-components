@@ -5,13 +5,9 @@
   --dsc-menu-inline-padding: 0.75rem;
 }
 
-/* Primary (lg) items are shown as tinted cards. Nested items (e.g. inbox folders) share the parent's card. */
 .nav li:has(> [data-size="lg"]) {
   padding: 0;
   margin-block: 0.25rem;
-  border-radius: var(--ds-border-radius-md);
-  background-color: var(--ds-color-background-tinted);
-  overflow: hidden;
 }
 
 /* Space between the last primary item and the content below */
@@ -19,10 +15,8 @@
   margin-bottom: 1rem;
 }
 
-/* Sub-items in a card are separated by a thin line in the page background color */
 .nav li:has(> [data-size="lg"]) li {
-  padding-block: 0;
-  border-top: 1px solid var(--ds-color-background-default);
+  padding-block: 0.25rem 0;
 }
 
 /* Items inside a card (the primary item and its sub-items) */
@@ -32,19 +26,34 @@
   --dsc-icon-background: var(--ds-color-background-default);
 }
 
+.nav li:has(> [data-size="lg"]) [data-id] {
+  background-color: var(--ds-color-background-tinted);
+}
+
+.nav li:has(> [data-size="lg"]) [data-id]:hover {
+  background-color: var(--dsc-item-background--hover);
+}
+
+.nav li:has(> [data-size="lg"]) [data-id][data-selected="true"] {
+  background-color: var(--dsc-item-background--active);
+}
+
 .nav li:has(> [data-size="lg"]) [aria-current="page"]:hover {
   background-color: var(--dsc-item-background--hover);
 }
 
-/* Current page: bar on the left and bold title */
-.nav [aria-current="page"] {
-  box-shadow: inset 4px 0 0 var(--ds-color-border-strong);
+.nav [data-id]:focus-visible {
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 0 0 1px var(--ds-color-focus-inner);
+  outline-offset: 1px;
 }
 
-/* Combine with the focus ring, which also uses box-shadow */
-.nav [aria-current="page"]:focus-visible {
-  box-shadow: var(--dsc-focus-boxShadow-inset), inset calc(var(--ds-border-width-focus) * 2 + 4px) 0 0
-    var(--ds-color-border-strong);
+/* Current page: bar on the left and bold title */
+.nav [aria-current="page"] {
+  background-image: linear-gradient(var(--ds-color-border-strong), var(--ds-color-border-strong));
+  background-size: 4px 100%;
+  background-repeat: no-repeat;
 }
 
 .nav [aria-current="page"] [data-weight="medium"] {
