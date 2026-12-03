@@ -18,6 +18,7 @@ export interface ModalBaseProps {
   padding?: SectionProps['padding'];
   spacing?: SectionProps['spacing'];
   title?: string;
+  'aria-label'?: string;
 }
 
 export const ModalBase = ({
@@ -33,6 +34,7 @@ export const ModalBase = ({
   height = 'auto',
   variant = 'default',
   title,
+  'aria-label': ariaLabel,
 }: ModalBaseProps) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
@@ -90,6 +92,7 @@ export const ModalBase = ({
       ref={dialogRef}
       aria-modal="true"
       aria-labelledby={title ? titleId : undefined}
+      aria-label={title ? undefined : ariaLabel}
       onCancel={handleCancel}
       data-backdrop-color={backdropColor}
       className={styles.modal}
@@ -102,14 +105,7 @@ export const ModalBase = ({
           {title}
         </h2>
       )}
-      <Section
-        className={styles.content}
-        aria-label="modal content"
-        size={size}
-        color={color}
-        padding={padding}
-        spacing={spacing}
-      >
+      <Section as="div" className={styles.content} size={size} color={color} padding={padding} spacing={spacing}>
         {children}
       </Section>
     </dialog>

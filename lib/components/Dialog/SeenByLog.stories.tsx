@@ -86,7 +86,7 @@ export const SeenByLogModal = (args: SeenByLogProps) => {
   return (
     <>
       <Button onClick={() => setOpen(true)}>Open Modal</Button>
-      <ModalBase open={open} onClose={onClose} variant="content">
+      <ModalBase aria-label="Hvem har sett dialogen?" open={open} onClose={onClose} variant="content">
         <ModalHeader title="Hvem har sett dialogen?" onClose={onClose} />
         <ModalBody>
           <SeenByLog items={args.items} size="md" />
