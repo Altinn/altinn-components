@@ -101,7 +101,7 @@ export const MenuIsNavigation = {
     ).toHaveLength(0);
 
     expect(within(nav).getByRole('link', { name: 'Innboks' })).toHaveAttribute('href');
-    expect(within(nav).getByRole('link', { name: 'Min profil' })).toBeInTheDocument();
+    expect(within(nav).getByRole('link', { name: 'Din profil' })).toBeInTheDocument();
     expect(within(nav).queryByRole('link', { name: 'Språk/language' })).toBeNull();
     expect(within(nav).getByRole('button', { name: 'Språk/language' })).toBeInTheDocument();
 

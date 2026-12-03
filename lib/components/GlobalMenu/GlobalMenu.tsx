@@ -92,6 +92,8 @@ export const GlobalMenu = ({
     if (!localeSwitcher) return baseItems;
 
     const localeItem: MenuItemProps = {
+      // With this groupId, the item joins the last group to avoid an extra divider
+      groupId: baseItems[baseItems.length - 1]?.groupId,
       title: 'Språk/language',
       icon: GlobeIcon,
       size: 'sm',
