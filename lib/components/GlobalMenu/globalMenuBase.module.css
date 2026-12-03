@@ -7,7 +7,7 @@
 
 .nav li:has(> [data-size="lg"]) {
   padding: 0;
-  margin-block: 0.25rem;
+  margin-block: 0.375rem;
 }
 
 /* Space between the last primary item and the content below */
@@ -16,7 +16,7 @@
 }
 
 .nav li:has(> [data-size="lg"]) li {
-  padding-block: 0.25rem 0;
+  padding-block: 0.375rem 0;
 }
 
 /* Items inside a card (the primary item and its sub-items) */
@@ -45,8 +45,8 @@
 .nav [data-id]:focus-visible {
   position: relative;
   z-index: 1;
-  box-shadow: 0 0 0 1px var(--ds-color-focus-inner);
-  outline-offset: 1px;
+  box-shadow: 0 0 0 2px var(--ds-color-focus-inner);
+  outline-offset: 2px;
 }
 
 /* Current page: bar on the left and bold title */
