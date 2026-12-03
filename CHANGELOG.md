@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.81.4](https://github.com/Altinn/altinn-components/compare/v0.81.3...v0.81.4) (2026-12-03)
+
+
+### Bug Fixes
+
+* **ContextMenu:** stop tooltip flash on tap and menu lag on scroll ([#1511](https://github.com/Altinn/altinn-components/issues/1511)) ([5afa2e7](https://github.com/Altinn/altinn-components/commit/5afa2e77c2a26fd65358034719dd568063e60845))
+
 ## [0.81.3](https://github.com/Altinn/altinn-components/compare/v0.81.2...v0.81.3) (2026-12-01)
 
 
