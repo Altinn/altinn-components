@@ -52,6 +52,20 @@ export const ContextMenu = ({
     return () => cancelAnimationFrame(raf);
   }, [ctrl.open, ctrl.triggerRef]);
 
+  /** Hide the tooltip on tap, so it doesn't flash before the menu opens. */
+  const tapTooltipRef = useRef<string | null>(null);
+  const onTriggerPointerDown = (event: React.PointerEvent<HTMLElement>) => {
+    tapTooltipRef.current = null;
+    if (event.pointerType === 'mouse') return;
+    tapTooltipRef.current = event.currentTarget.getAttribute('data-tooltip');
+    event.currentTarget.removeAttribute('data-tooltip');
+  };
+  const onTriggerPointerCancel = (event: React.PointerEvent<HTMLElement>) => {
+    if (tapTooltipRef.current == null) return;
+    event.currentTarget.setAttribute('data-tooltip', tapTooltipRef.current);
+    tapTooltipRef.current = null;
+  };
+
   const itemsWithToggle = useMemo(() => {
     return items.map((item) => ({
       ...item,
@@ -77,6 +91,8 @@ export const ContextMenu = ({
             aria-label={triggerName}
             aria-labelledby={fullName ? nameId : undefined}
             onClick={() => ctrl.toggleMenu()}
+            onPointerDown={onTriggerPointerDown}
+            onPointerCancel={onTriggerPointerCancel}
             {...ctrl.triggerProps}
             color={color}
           >
