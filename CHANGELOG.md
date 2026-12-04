@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.81.6](https://github.com/Altinn/altinn-components/compare/v0.81.5...v0.81.6) (2026-12-04)
+
+
+### Bug Fixes
+
+* **Modal:** give dialogs an accessible name ([#1513](https://github.com/Altinn/altinn-components/issues/1513)) ([18de060](https://github.com/Altinn/altinn-components/commit/18de060f4022b8554ad7d9af28f656e97c2f46d4))
+
 ## [0.81.5](https://github.com/Altinn/altinn-components/compare/v0.81.4...v0.81.5) (2026-12-04)
 
 
