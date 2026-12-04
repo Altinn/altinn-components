@@ -1,0 +1,1 @@
+var e=Object.defineProperty;var s=(r,o)=>e(r,"name",{value:o,configurable:!0});import{a7 as t,a as n}from"./iframe-D8hOO0dM.js";import{H as p}from"./Heading-DSlenZS3.js";import{T as l}from"./Typography-ShrJiowu.js";const h=s(({variant:r,heading:o,message:a,children:i})=>t.jsxs(n,{"data-color":r,children:[t.jsx(p,{children:o}),a&&t.jsx(l,{children:a}),i]}),"Alert");export{h as A};
