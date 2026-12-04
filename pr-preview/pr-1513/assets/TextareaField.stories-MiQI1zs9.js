@@ -1,3 +1,0 @@
-import{T as r}from"./TextareaField-BpabE-Mw.js";import"./iframe-DIxE6sJN.js";import"./preload-helper-Cc2_yIPf.js";import"./FieldBase-CiIjOp4M.js";import"./Typography-noJrwSoq.js";import"./useHighlightedText-CHerhJRE.js";import"./Field-DniVPZ1n.js";import"./Label-CbZA5dIm.js";const i={title:"Forms/TextAreaField",component:r,tags:["autodocs"],parameters:{},args:{name:"text",label:"Label",placeholder:"Placeholder"}},e={args:{}},d=["Default"];e.parameters={...e.parameters,docs:{...e.parameters?.docs,source:{originalSource:`{
-  args: {}
-}`,...e.parameters?.docs?.source}}};export{e as Default,d as __namedExportsOrder,i as default};
