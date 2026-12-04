@@ -11,7 +11,7 @@ import {
   type TypographyProps,
 } from '..';
 
-export interface TimelineActivityProps extends TimelineBaseProps {
+export interface TimelineActivityProps extends Omit<TimelineBaseProps, 'variant'> {
   loading?: boolean;
   icon?: SvgElement;
   datetime?: string;

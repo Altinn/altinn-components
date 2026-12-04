@@ -23,6 +23,7 @@ export interface TimelineIconProps {
   size?: TimelineIconSize;
   icon?: AvatarProps | AvatarGroupProps | IconProps | SvgElement | ReactNode;
   color?: Color;
+  variant?: 'tinted' | 'base';
   theme?: Theme;
 }
 
@@ -36,7 +37,7 @@ function isReactNode(value: unknown): value is ReactNode {
   );
 }
 
-export const TimelineIcon = ({ loading, size, color, theme, icon }: TimelineIconProps) => {
+export const TimelineIcon = ({ loading, size, color, variant = 'tinted', theme, icon }: TimelineIconProps) => {
   if (!icon) {
     return null;
   }
@@ -46,7 +47,7 @@ export const TimelineIcon = ({ loading, size, color, theme, icon }: TimelineIcon
   }
 
   return (
-    <div className={styles.icon} data-color={color} data-size={size}>
+    <div className={styles.icon} data-color={color} data-variant={variant} data-size={size}>
       {(isAvatarProps(icon) && <Avatar {...icon} />) ||
         (isAvatarGroupProps(icon) && <AvatarGroup {...icon} className={styles.avatarGroup} />) ||
         (isIconProps(icon) && <Icon {...(icon as IconProps)} theme={theme} />) ||

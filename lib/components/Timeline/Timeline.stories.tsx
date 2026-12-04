@@ -103,6 +103,27 @@ export const UsingAvatars = () => {
   );
 };
 
+export const BaseVariant = () => {
+  return (
+    <div data-color="company" style={{ backgroundColor: 'var(--ds-color-surface-tinted)', padding: '1rem' }}>
+      <Timeline>
+        <TimelineSegment unread color="info" variant="base">
+          <TimelineActivity byline="Today, 14:10">Access granted.</TimelineActivity>
+        </TimelineSegment>
+        <TimelineSegment unread color="danger" variant="base">
+          <TimelineActivity byline="Yesterday, 12:00">Access removed.</TimelineActivity>
+        </TimelineSegment>
+        <TimelineSegment unread color="info">
+          <TimelineActivity byline="Last week">Tinted (default) for comparison.</TimelineActivity>
+        </TimelineSegment>
+        <TimelineFooter color="info" variant="base">
+          Created
+        </TimelineFooter>
+      </Timeline>
+    </div>
+  );
+};
+
 export const CollapsingElements = () => {
   return (
     <Timeline>
