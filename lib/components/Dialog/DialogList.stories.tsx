@@ -99,7 +99,7 @@ export const WithContextMenu = () => {
   return (
     <>
       <DialogList items={items} />
-      <Modal padding={0} spacing={0} open={open} onClose={() => setOpen(false)} variant="content">
+      <Modal aria-label="Del" padding={0} spacing={0} open={open} onClose={() => setOpen(false)} variant="content">
         <ModalHeader title="Del" onClose={() => setOpen(false)} closeTitle="Lukk" />
         <ModalBody>
           <p>Innhold i modal</p>
