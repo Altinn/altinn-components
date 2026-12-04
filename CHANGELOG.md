@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.81.5](https://github.com/Altinn/altinn-components/compare/v0.81.4...v0.81.5) (2026-12-04)
+
+
+### Bug Fixes
+
+* **DialogActions:** let long action labels wrap on narrow screens ([#1516](https://github.com/Altinn/altinn-components/issues/1516)) ([1d5aabf](https://github.com/Altinn/altinn-components/commit/1d5aabf06f2ec50a03db8405945744bde2a3f287))
+
 ## [0.81.4](https://github.com/Altinn/altinn-components/compare/v0.81.3...v0.81.4) (2026-12-03)
 
 
