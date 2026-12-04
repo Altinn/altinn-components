@@ -101,6 +101,19 @@ export const NarrowContainer: Story = {
   ],
 };
 
+export const LongLabel: Story = {
+  args: {
+    items: [{ ...primary, label: 'Les mer på siden for aksjonærregisteroppgaven' }, secondary],
+  },
+  decorators: [
+    (Story) => (
+      <div style={{ maxWidth: '20rem' }}>
+        <Story />
+      </div>
+    ),
+  ],
+};
+
 export const ActionAddedAtRuntime: Story = {
   render: function Render(args) {
     const [inBin, setInBin] = useState(false);
