@@ -1,3 +1,4 @@
+import cx from 'classnames';
 import type { ReactNode } from 'react';
 import { Button, type ButtonProps, HiddenItems } from '..';
 import styles from './dialogAction.module.css';
@@ -31,8 +32,14 @@ export const DialogActions = ({ items, hiddenItemsLabel, hiddenItemsTooltip }: D
 
   return (
     <section className={styles.action}>
-      {visibleItems.map(({ id, priority, label, ...props }) => (
-        <Button key={id} variant={priority === 'primary' ? 'solid' : 'outline'} size="md" {...props}>
+      {visibleItems.map(({ id, priority, label, className, ...props }) => (
+        <Button
+          key={id}
+          variant={priority === 'primary' ? 'solid' : 'outline'}
+          size="md"
+          className={cx(styles.button, className)}
+          {...props}
+        >
           {label}
         </Button>
       ))}
