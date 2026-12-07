@@ -565,7 +565,13 @@ export const SingleServiceSettingsModal = ({
   const filteredServices = servicesList?.filter((item) => item.title.toLowerCase().includes(q.toLowerCase()));
 
   return (
-    <ModalBase variant="content" open={open} onClose={onClose} height="full">
+    <ModalBase
+      aria-label={typeof title === 'string' ? title : undefined}
+      variant="content"
+      open={open}
+      onClose={onClose}
+      height="full"
+    >
       <ModalHeader title={title} description={description} icon={icon} onClose={onClose} sticky={false} />
       <ModalBody>
         <Heading size="md">Varsling for enkelttjenester</Heading>

@@ -54,7 +54,7 @@ export const InboxPage = () => {
       )}
 
       {modal && (
-        <ModalBase open={true} onClose={closeModal!} variant="content">
+        <ModalBase aria-label={modal?.title} open={true} onClose={closeModal!} variant="content">
           <ModalHeader title={modal?.title} onClose={closeModal} />
           <ModalBody>
             {modal?.type === 'seen-by-log' ? (
@@ -100,7 +100,7 @@ export const InboxServiceAlert = () => {
       )}
 
       {modal && (
-        <ModalBase open={true} onClose={closeModal!} variant="content">
+        <ModalBase aria-label={modal?.title} open={true} onClose={closeModal!} variant="content">
           <ModalHeader title={modal?.title} onClose={closeModal} />
           <ModalBody>
             {modal?.type === 'seen-by-log' ? (

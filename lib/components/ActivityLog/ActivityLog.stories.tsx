@@ -65,7 +65,7 @@ export const ActivityLogModal = () => {
   return (
     <>
       <Button onClick={() => setOpen(true)}>Open Modal</Button>
-      <ModalBase open={open} onClose={onClose} variant="content">
+      <ModalBase aria-label="Aktivitetslogg for dialog" open={open} onClose={onClose} variant="content">
         <ModalHeader title="Aktivitetslogg for dialog" onClose={onClose} />
         <ModalBody>
           <ActivityLog items={items} />
@@ -87,7 +87,7 @@ export const ActivityLogModalAdvanced = () => {
   return (
     <>
       <Button onClick={() => setOpen(true)}>Open Modal</Button>
-      <ModalBase open={open} onClose={onClose} variant="content">
+      <ModalBase aria-label="Aktivitetslogg for dialog" open={open} onClose={onClose} variant="content">
         <ModalHeader title="Aktivitetslogg for dialog" onClose={onClose} sticky={false} />
         <ModalBody>
           <div style={{ position: 'sticky', top: '1.5em', zIndex: 2 }}>

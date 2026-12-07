@@ -70,7 +70,7 @@ export const AccountNotificationsModal = ({ title = 'Aktør' }) => {
   return (
     <>
       <Button onClick={onToggle}>Åpne modal</Button>
-      <ModalBase open={open} onClose={onToggle}>
+      <ModalBase aria-label={title} open={open} onClose={onToggle}>
         <ModalHeader title={title}>
           <List>
             <SettingsItem

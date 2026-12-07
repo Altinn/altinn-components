@@ -27,6 +27,11 @@
   inset: auto;
 }
 
+/* Hidden until open, since display above overrides the browser default */
+.dropdown[popover]:not(:popover-open) {
+  display: none;
+}
+
 .dropdown::backdrop {
   background: transparent;
 }

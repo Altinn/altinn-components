@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.81.6](https://github.com/Altinn/altinn-components/compare/v0.81.5...v0.81.6) (2026-12-04)
+
+
+### Bug Fixes
+
+* **Modal:** give dialogs an accessible name ([#1513](https://github.com/Altinn/altinn-components/issues/1513)) ([18de060](https://github.com/Altinn/altinn-components/commit/18de060f4022b8554ad7d9af28f656e97c2f46d4))
+
+## [0.81.5](https://github.com/Altinn/altinn-components/compare/v0.81.4...v0.81.5) (2026-12-04)
+
+
+### Bug Fixes
+
+* **DialogActions:** let long action labels wrap on narrow screens ([#1516](https://github.com/Altinn/altinn-components/issues/1516)) ([1d5aabf](https://github.com/Altinn/altinn-components/commit/1d5aabf06f2ec50a03db8405945744bde2a3f287))
+
+## [0.81.4](https://github.com/Altinn/altinn-components/compare/v0.81.3...v0.81.4) (2026-12-03)
+
+
+### Bug Fixes
+
+* **ContextMenu:** stop tooltip flash on tap and menu lag on scroll ([#1511](https://github.com/Altinn/altinn-components/issues/1511)) ([5afa2e7](https://github.com/Altinn/altinn-components/commit/5afa2e77c2a26fd65358034719dd568063e60845))
+
 ## [0.81.3](https://github.com/Altinn/altinn-components/compare/v0.81.2...v0.81.3) (2026-12-01)
 
 
