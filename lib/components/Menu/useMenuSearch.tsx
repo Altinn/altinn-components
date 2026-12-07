@@ -5,6 +5,7 @@ import * as React from 'react';
 import { useRootContext } from '../RootProvider';
 import type { MenuProps } from './Menu';
 import type { MenuListSearchProps } from './MenuListSearch';
+import { createSearchMatcher, normalizeSearchQuery, prepareSearchWords } from './searchMatcher';
 
 type SearchProps = Omit<MenuListSearchProps, 'name'> & { name?: string };
 
@@ -93,9 +94,9 @@ export const useMenuSearch = ({
     onClear?.();
   }, [onClear]);
 
-  const q = React.useMemo(() => qRaw.trim().replace(/\s+/g, ' '), [qRaw]);
+  const q = React.useMemo(() => normalizeSearchQuery(qRaw), [qRaw]);
   const hasQuery = q.length > 0;
-  const qLower = React.useMemo(() => q.toLowerCase(), [q]);
+  const matchesQuery = React.useMemo(() => createSearchMatcher(q), [q]);
   const highlightWords = React.useMemo(() => (q ? q.split(' ') : []), [q]);
 
   const search = React.useMemo(
@@ -121,6 +122,11 @@ export const useMenuSearch = ({
         };
       }),
     [items],
+  );
+
+  const preparedWords = React.useMemo(
+    () => (hasQuery ? searchItems.map((item) => prepareSearchWords(item.searchWords)) : []),
+    [hasQuery, searchItems],
   );
 
   const defaultNoHitsItems = React.useMemo(
@@ -150,13 +156,12 @@ export const useMenuSearch = ({
     const selected: typeof searchItems = [];
     const result: typeof searchItems = [];
 
-    for (const item of searchItems) {
+    for (const [index, item] of searchItems.entries()) {
       if (item.checked === true) {
         selected.push({ ...item, groupId: 'selected' });
       }
 
-      const words = item.searchWords ?? [];
-      const hit = words.some((w) => String(w).toLowerCase().includes(qLower));
+      const hit = matchesQuery(preparedWords[index]);
 
       if (hit) {
         result.push({
@@ -168,7 +173,7 @@ export const useMenuSearch = ({
     }
 
     return { selectedItems: selected, results: result };
-  }, [hasQuery, searchItems, qLower, highlightWords]);
+  }, [hasQuery, searchItems, preparedWords, matchesQuery, highlightWords]);
 
   const resultsCount = results.length;
   const selectedCount = selectedItems.length;
