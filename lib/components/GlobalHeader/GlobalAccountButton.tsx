@@ -64,6 +64,8 @@ export const GlobalAccountButton = ({
       description = `${orgNo}, ${suffix}`;
     }
 
+    const ariaLabel = `${currentAccount.name}${description ? `, ${description}` : ''}`;
+
     return (
       <Button
         {...buttonProps}
@@ -73,7 +75,7 @@ export const GlobalAccountButton = ({
         variant="ghost"
         color="company"
         className={cx(styles.accountButton, className)}
-        aria-label={disableAccountSelection ? currentAccount.name : `${texts.change}: ${currentAccount.name}`}
+        aria-label={disableAccountSelection ? ariaLabel : `${texts.change}: ${ariaLabel}`}
         aria-haspopup={disableAccountSelection ? undefined : 'dialog'}
         aria-expanded={disableAccountSelection ? undefined : expanded}
       >
