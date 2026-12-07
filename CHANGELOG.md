@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.82.0](https://github.com/Altinn/altinn-components/compare/v0.81.7...v0.82.0) (2026-12-07)
+
+
+### Features
+
+* **GlobalMenu:** improve visual hierarchy of the main menu ([#1491](https://github.com/Altinn/altinn-components/issues/1491)) ([670c20a](https://github.com/Altinn/altinn-components/commit/670c20aa8e578982b7c44648883e0bd8b9d30651))
+
 ## [0.81.7](https://github.com/Altinn/altinn-components/compare/v0.81.6...v0.81.7) (2026-12-07)
 
 
