@@ -2,6 +2,7 @@
 import { type CSSProperties, useEffect, useMemo, useState } from 'react';
 import { Menu, type MenuItemProps, type MenuListSearchProps, type MenuProps, useRootContext } from '../';
 import { useStatusMessage } from '../../hooks/useStatusMessage.ts';
+import { createSearchMatcher, prepareSearchWords } from '../Menu/searchMatcher.ts';
 import { getCommonTexts } from '../RootProvider/commonTexts.ts';
 
 export interface AccountSearchProps extends MenuListSearchProps {
@@ -59,35 +60,38 @@ export const AccountMenu = ({
     }
   }, [search?.value]);
 
-  const defaultFilterAccount = (item: AccountMenuItemProps, q: string) => {
-    return (
-      item?.name?.toLowerCase().includes(q.toLowerCase()) ||
-      item?.description?.toString()?.toLowerCase().includes(q.toLowerCase()) ||
-      item?.searchWords?.some((word) => word.toLowerCase().includes(q.toLowerCase()))
-    );
-  };
-
-  const applicableFilterAccount = filterAccount || defaultFilterAccount;
+  const isFiltering = filterString !== '';
+  const preparedWords = useMemo(
+    () =>
+      isFiltering
+        ? items.map((item) =>
+            prepareSearchWords([item.name, item.description?.toString(), ...(item.searchWords ?? [])]),
+          )
+        : [],
+    [isFiltering, items],
+  );
 
   const filteredAccountMenu = useMemo(() => {
     if (!filterString) return accountMenu;
 
+    const matchesQuery = createSearchMatcher(filterString);
+    const isMatch = (item: AccountMenuItemProps, index: number) =>
+      filterAccount ? filterAccount(item, filterString) : matchesQuery(preparedWords[index]);
+
     return Array.from(
       new Map(
-        accountMenu
-          .filter((item) => applicableFilterAccount(item, filterString))
-          .map((item) => [
-            item.id,
-            {
-              ...item,
-              groupId: 'search',
-              title: item?.title || item.name,
-              highlightWords: [filterString],
-            },
-          ]),
+        accountMenu.filter(isMatch).map((item) => [
+          item.id,
+          {
+            ...item,
+            groupId: 'search',
+            title: item?.title || item.name,
+            highlightWords: [filterString],
+          },
+        ]),
       ).values(),
     );
-  }, [accountMenu, filterString, applicableFilterAccount]);
+  }, [accountMenu, filterString, filterAccount, preparedWords]);
 
   const texts = getCommonTexts(useRootContext().languageCode);
   const resultsLabel = filterString
