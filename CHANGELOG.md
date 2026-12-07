@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.81.7](https://github.com/Altinn/altinn-components/compare/v0.81.6...v0.81.7) (2026-12-07)
+
+
+### Bug Fixes
+
+* **GlobalAccountButton:** also include description in aria-label ([#1519](https://github.com/Altinn/altinn-components/issues/1519)) ([be6bfc5](https://github.com/Altinn/altinn-components/commit/be6bfc5da72e2fa23a72d8f2af78a343f1b61147))
+* **menu:** match organisation numbers regardless of spacing ([#1520](https://github.com/Altinn/altinn-components/issues/1520)) ([fe12d56](https://github.com/Altinn/altinn-components/commit/fe12d56fdd9fa72ebbb166a7f6a36bd3a80ca88a))
+
 ## [0.81.6](https://github.com/Altinn/altinn-components/compare/v0.81.5...v0.81.6) (2026-12-04)
 
 
