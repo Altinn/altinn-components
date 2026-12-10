@@ -835,6 +835,10 @@ export const AccountSettings = ({ virtualized }: { virtualized: boolean }) => {
   );
 };
 
+// Show the story source: turning these large props into a JSX snippet freezes the browser
+ControlledSettings.parameters = { docs: { source: { type: 'code' } } };
+AccountSettings.parameters = { docs: { source: { type: 'code' } } };
+
 export const AccountSettingsVirtualized = () => {
   return <AccountSettings virtualized />;
 };
