@@ -1,1 +1,0 @@
-var a=Object.defineProperty;var t=(r,s)=>a(r,"name",{value:s,configurable:!0});import{a8 as o}from"./iframe-CKI-OX2s.js";import{F as p}from"./FieldBase-DyV6g92Z.js";import{I as x}from"./Input-DHbXH0x7.js";const l=t(({size:r,color:s,label:e,helperText:i,...m})=>o.jsx(p,{size:r,color:s,label:e,helperText:i,children:o.jsx(x,{...m})}),"TextField");export{l as T};
