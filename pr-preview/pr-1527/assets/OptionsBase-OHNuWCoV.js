@@ -1,0 +1,10 @@
+var i=Object.defineProperty;var n=(e,a)=>i(e,"name",{value:a,configurable:!0});import{a8 as t}from"./iframe-DVBLGhVg.js";const s=n(({size:e,color:a,inline:l,children:r})=>t.jsx("div",{"data-color":a,"data-size":e,style:{display:"flex",flexDirection:l?"row":"column",rowGap:"1rem",columnGap:"1rem"},children:r}),"OptionsBase");s.__docgenInfo={description:"",methods:[],displayName:"OptionsBase",props:{children:{required:!1,tsType:{name:"ReactNode"},description:""},size:{required:!1,tsType:{name:"union",raw:"'xs' | 'sm' | 'md' | 'lg'",elements:[{name:"literal",value:"'xs'"},{name:"literal",value:"'sm'"},{name:"literal",value:"'md'"},{name:"literal",value:"'lg'"}]},description:""},color:{required:!1,tsType:{name:"union",raw:`| 'inherit'
+| 'company'
+| 'person'
+| 'neutral'
+| 'success'
+| 'warning'
+| 'error'
+| 'danger'
+| 'info'
+| 'alert'`,elements:[{name:"literal",value:"'inherit'"},{name:"literal",value:"'company'"},{name:"literal",value:"'person'"},{name:"literal",value:"'neutral'"},{name:"literal",value:"'success'"},{name:"literal",value:"'warning'"},{name:"literal",value:"'error'"},{name:"literal",value:"'danger'"},{name:"literal",value:"'info'"},{name:"literal",value:"'alert'"}]},description:""},inline:{required:!1,tsType:{name:"boolean"},description:""}}};export{s as O};

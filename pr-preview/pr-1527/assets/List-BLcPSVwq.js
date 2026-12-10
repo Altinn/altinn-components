@@ -1,0 +1,10 @@
+var m=Object.defineProperty;var n=(e,a)=>m(e,"name",{value:a,configurable:!0});import{a8 as u,ab as o,a3 as p}from"./iframe-DVBLGhVg.js";import{F as d}from"./Flex-CfIMh9Fh.js";import{L as c}from"./ListItem-DMOfbwus.js";const v="_list_14rag_1",g={list:v},f=n(({children:e,className:a,spacing:r,items:t=[],...s})=>u.jsx(d,{direction:"col",as:"ul",spacing:r,className:p(g.list,a),...s,children:e||t.map((l,i)=>o.createElement(c,{...l,key:`item-${l.id??i}`}))}),"List");f.__docgenInfo={description:"",methods:[],displayName:"List",props:{className:{required:!1,tsType:{name:"string"},description:""},color:{required:!1,tsType:{name:"union",raw:`| 'inherit'
+| 'company'
+| 'person'
+| 'neutral'
+| 'success'
+| 'warning'
+| 'error'
+| 'danger'
+| 'info'
+| 'alert'`,elements:[{name:"literal",value:"'inherit'"},{name:"literal",value:"'company'"},{name:"literal",value:"'person'"},{name:"literal",value:"'neutral'"},{name:"literal",value:"'success'"},{name:"literal",value:"'warning'"},{name:"literal",value:"'error'"},{name:"literal",value:"'danger'"},{name:"literal",value:"'info'"},{name:"literal",value:"'alert'"}]},description:""},size:{required:!1,tsType:{name:"union",raw:"'xs' | 'sm' | 'md' | 'lg' | 'xl'",elements:[{name:"literal",value:"'xs'"},{name:"literal",value:"'sm'"},{name:"literal",value:"'md'"},{name:"literal",value:"'lg'"},{name:"literal",value:"'xl'"}]},description:""},spacing:{required:!1,tsType:{name:"union",raw:"'page' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | Range<11>",elements:[{name:"literal",value:"'page'"},{name:"literal",value:"'xs'"},{name:"literal",value:"'sm'"},{name:"literal",value:"'md'"},{name:"literal",value:"'lg'"},{name:"literal",value:"'xl'"},{name:"unknown"}]},description:""},padding:{required:!1,tsType:{name:"union",raw:"'page' | Range<11>",elements:[{name:"literal",value:"'page'"},{name:"unknown"}]},description:""},children:{required:!1,tsType:{name:"ReactNode"},description:""},items:{required:!1,tsType:{name:"Array",elements:[{name:"ListItemProps"}],raw:"ListItemProps[]"},description:"",defaultValue:{value:"[]",computed:!1}}}};export{f as L};
