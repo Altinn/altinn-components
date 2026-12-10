@@ -1,0 +1,10 @@
+var t=Object.defineProperty;var n=(e,a)=>t(e,"name",{value:a,configurable:!0});import{a8 as s,p as u}from"./iframe-DVBLGhVg.js";const o=n(({inputSize:e,size:a,color:r,ref:l,...i})=>s.jsx(u,{ref:l,size:e,"data-color":r,"data-size":a,...i}),"Input");o.__docgenInfo={description:"",methods:[],displayName:"Input",props:{inputSize:{required:!1,tsType:{name:"DsInputProps['size']",raw:"DsInputProps['size']"},description:"Width of input in count of characters"},size:{required:!1,tsType:{name:"union",raw:"'xs' | 'sm' | 'md' | 'lg'",elements:[{name:"literal",value:"'xs'"},{name:"literal",value:"'sm'"},{name:"literal",value:"'md'"},{name:"literal",value:"'lg'"}]},description:"Change size of input, according to predefined field sizes"},color:{required:!1,tsType:{name:"union",raw:`| 'inherit'
+| 'company'
+| 'person'
+| 'neutral'
+| 'success'
+| 'warning'
+| 'error'
+| 'danger'
+| 'info'
+| 'alert'`,elements:[{name:"literal",value:"'inherit'"},{name:"literal",value:"'company'"},{name:"literal",value:"'person'"},{name:"literal",value:"'neutral'"},{name:"literal",value:"'success'"},{name:"literal",value:"'warning'"},{name:"literal",value:"'error'"},{name:"literal",value:"'danger'"},{name:"literal",value:"'info'"},{name:"literal",value:"'alert'"}]},description:""},ref:{required:!1,tsType:{name:"Ref",elements:[{name:"HTMLInputElement"}],raw:"Ref<HTMLInputElement>"},description:""}}};export{o as I};

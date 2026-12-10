@@ -1,0 +1,10 @@
+var s=Object.defineProperty;var n=(e,a)=>s(e,"name",{value:a,configurable:!0});import{a8 as r}from"./iframe-DVBLGhVg.js";import{F as o}from"./FieldBase-oBa-b773.js";import{I as m}from"./Input-B8Ap1BuG.js";const p=n(({size:e,color:a,label:l,helperText:i,...t})=>r.jsx(o,{size:e,color:a,label:l,helperText:i,children:r.jsx(m,{...t})}),"TextField");p.__docgenInfo={description:"",methods:[],displayName:"TextField",props:{inputSize:{required:!1,tsType:{name:"DsInputProps['size']",raw:"DsInputProps['size']"},description:"Width of input in count of characters"},size:{required:!1,tsType:{name:"union",raw:"'xs' | 'sm' | 'md' | 'lg'",elements:[{name:"literal",value:"'xs'"},{name:"literal",value:"'sm'"},{name:"literal",value:"'md'"},{name:"literal",value:"'lg'"}]},description:"Change size of input, according to predefined field sizes"},color:{required:!1,tsType:{name:"union",raw:`| 'inherit'
+| 'company'
+| 'person'
+| 'neutral'
+| 'success'
+| 'warning'
+| 'error'
+| 'danger'
+| 'info'
+| 'alert'`,elements:[{name:"literal",value:"'inherit'"},{name:"literal",value:"'company'"},{name:"literal",value:"'person'"},{name:"literal",value:"'neutral'"},{name:"literal",value:"'success'"},{name:"literal",value:"'warning'"},{name:"literal",value:"'error'"},{name:"literal",value:"'danger'"},{name:"literal",value:"'info'"},{name:"literal",value:"'alert'"}]},description:""},ref:{required:!1,tsType:{name:"Ref",elements:[{name:"HTMLInputElement"}],raw:"Ref<HTMLInputElement>"},description:""},label:{required:!1,tsType:{name:"intersection['label']",raw:"FieldBaseProps['label']"},description:""},helperText:{required:!1,tsType:{name:"intersection['helperText']",raw:"FieldBaseProps['helperText']"},description:""}}};export{p as T};

@@ -1,0 +1,10 @@
+var i=Object.defineProperty;var l=(e,a)=>i(e,"name",{value:a,configurable:!0});import{a8 as r}from"./iframe-DVBLGhVg.js";import{S as s}from"./Select-CFYbiv12.js";import{F as m}from"./FieldBase-oBa-b773.js";const o=l(({size:e="md",label:a,children:n,...t})=>r.jsx(m,{label:a,size:e,children:r.jsx(s,{...t,size:e,children:n})}),"SelectField");o.__docgenInfo={description:"",methods:[],displayName:"SelectField",props:{size:{required:!1,tsType:{name:"union",raw:"'xs' | 'sm' | 'md' | 'lg'",elements:[{name:"literal",value:"'xs'"},{name:"literal",value:"'sm'"},{name:"literal",value:"'md'"},{name:"literal",value:"'lg'"}]},description:"",defaultValue:{value:"'md'",computed:!1}},color:{required:!1,tsType:{name:"union",raw:`| 'inherit'
+| 'company'
+| 'person'
+| 'neutral'
+| 'success'
+| 'warning'
+| 'error'
+| 'danger'
+| 'info'
+| 'alert'`,elements:[{name:"literal",value:"'inherit'"},{name:"literal",value:"'company'"},{name:"literal",value:"'person'"},{name:"literal",value:"'neutral'"},{name:"literal",value:"'success'"},{name:"literal",value:"'warning'"},{name:"literal",value:"'error'"},{name:"literal",value:"'danger'"},{name:"literal",value:"'info'"},{name:"literal",value:"'alert'"}]},description:""},children:{required:!1,tsType:{name:"ReactReactNode",raw:"React.ReactNode"},description:""},label:{required:!1,tsType:{name:"string"},description:""}}};export{o as S};
