@@ -1,0 +1,1 @@
+var m=Object.defineProperty;var s=(o,r)=>m(o,"name",{value:r,configurable:!0});import{a8 as p}from"./iframe-4-R9Uchc.js";import{F as x}from"./Flex-DGtox-id.js";const f=s(({children:o,as:r="div",direction:a="col",spacing:e="page",...t})=>p.jsx(x,{as:r,spacing:e,direction:a,...t,children:o}),"PageBase");export{f as P};
