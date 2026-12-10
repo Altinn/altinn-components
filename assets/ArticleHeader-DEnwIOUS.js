@@ -1,0 +1,1 @@
+var i=Object.defineProperty;var e=(r,s)=>i(r,"name",{value:s,configurable:!0});import{a8 as a}from"./iframe-CKI-OX2s.js";import{S as o}from"./Section-D9xhBcz7.js";import{H as n}from"./Heading-V6MiKGZq.js";const x=e(({title:r,children:s})=>a.jsxs(o,{as:"header",spacing:2,children:[r&&a.jsx(n,{size:"xl",children:r}),s]}),"ArticleHeader");export{x as A};
