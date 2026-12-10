@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.82.2](https://github.com/Altinn/altinn-components/compare/v0.82.1...v0.82.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* **Avatar:** increase border-width of sub-entities ([#1504](https://github.com/Altinn/altinn-components/issues/1504)) ([b836636](https://github.com/Altinn/altinn-components/commit/b836636290002cf9db6c6c7da286735886bdc09b))
+* **storybook:** show JSX snippets and props tables in docs ([#1527](https://github.com/Altinn/altinn-components/issues/1527)) ([d38dfbc](https://github.com/Altinn/altinn-components/commit/d38dfbc2d5abf9d458e65c900dcc0dec6e662f43))
+
 ## [0.82.1](https://github.com/Altinn/altinn-components/compare/v0.82.0...v0.82.1) (2026-12-10)
 
 
