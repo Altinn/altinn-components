@@ -6,12 +6,12 @@ import {
   ChatExclamationmarkIcon,
   DocPencilIcon,
   FileCheckmarkIcon,
+  HeartIcon,
   InboxFillIcon,
   MagnifyingGlassIcon,
   MenuGridIcon,
   PadlockLockedFillIcon,
   PersonCircleIcon,
-  PersonGroupIcon,
   TrashIcon,
 } from '@navikt/aksel-icons';
 import { accountMenu } from '../';
@@ -64,7 +64,7 @@ export const desktopMenuItems: MenuProps['items'] = [
     id: 'actors',
     groupId: 'profile',
     size: 'sm',
-    icon: PersonGroupIcon,
+    icon: HeartIcon,
     title: 'Aktører og favoritter',
     href: '#actors',
   },
@@ -153,7 +153,7 @@ const mobileMenuItems = desktopMenu.items?.map((item): MenuItemProps => {
           groupId: 'inbox',
           size: 'md',
           icon: ArchiveIcon,
-          title: 'Arkivert',
+          title: 'Arkiv',
           href: '#archive',
         },
         {
