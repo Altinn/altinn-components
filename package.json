@@ -1,6 +1,6 @@
 {
   "name": "@altinn/altinn-components",
-  "version": "0.82.0",
+  "version": "0.82.1",
   "main": "dist/index.js",
   "files": [
     "dist/",

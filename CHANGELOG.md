@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.82.1](https://github.com/Altinn/altinn-components/compare/v0.82.0...v0.82.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **Dropdown:** match server-rendered HTML and keep mobile panel on screen ([#1525](https://github.com/Altinn/altinn-components/issues/1525)) ([2693765](https://github.com/Altinn/altinn-components/commit/26937657b75154e5365096417cd702b6bcd25ea0))
+
+
+### Miscellaneous Chores
+
+* **GlobalMenu:** use heart icon for actors and rename archive item in stories ([#1523](https://github.com/Altinn/altinn-components/issues/1523)) ([86f0ccd](https://github.com/Altinn/altinn-components/commit/86f0ccdafaee526d269dd6207b76210e36ea3558))
+
 ## [0.82.0](https://github.com/Altinn/altinn-components/compare/v0.81.7...v0.82.0) (2026-12-07)
 
 
