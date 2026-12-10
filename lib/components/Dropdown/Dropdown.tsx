@@ -1,6 +1,15 @@
 import { XMarkIcon } from '@navikt/aksel-icons';
 import cx from 'classnames';
-import { type ReactNode, useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import {
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 import type { Color } from '..';
 import { useIsDesktop } from '../../hooks/useIsDesktop.ts';
 import { Button } from '../Button';
@@ -81,6 +90,13 @@ const supportsTopLayer = () =>
 
 const supportsAnchorPositioning = () => typeof CSS !== 'undefined' && CSS.supports?.('anchor-name', '--a') === true;
 
+const subscribeToNothing = () => () => {};
+const unsupportedOnServer = () => false;
+
+/** `false` on the server and while hydrating, so the HTML matches. The browser's answer after that. */
+const useBrowserSupports = (check: () => boolean) =>
+  useSyncExternalStore(subscribeToNothing, check, unsupportedOnServer);
+
 /** In a fixed or sticky container. */
 const isPinned = (el: Element) => {
   for (let node: Element | null = el; node && node !== document.body; node = node.parentElement) {
@@ -115,17 +131,17 @@ export const Dropdown = ({
 }: DropdownProps) => {
   const { languageCode } = useRootContext();
   const isDesktop = useIsDesktop();
-  const fullscreen = variant === 'drawer' || (variant === 'drawer-dropdown' && !isDesktop);
-  const isModal = fullscreen && modal;
-  const isDialog = isModal || popup === 'dialog';
+  const isFullscreen = variant === 'drawer' || (variant === 'drawer-dropdown' && !isDesktop);
+  const isModal = isFullscreen && modal;
+  const hasDialogRole = isModal || popup === 'dialog';
   const panelId = `${id}-panel`;
   const titleId = `${id}-title`;
 
+  const canUseTopLayer = useBrowserSupports(supportsTopLayer);
   /** Modal: native `<dialog>` with `showModal()`. Otherwise a `popover`. */
-  const [topLayer] = useState(supportsTopLayer);
-  const fixedPosition = topLayer;
+  const isNativeDialog = isModal && canUseTopLayer;
   /** Pinned triggers get a fixed panel, anchored where supported. Others get a panel absolute to the page. */
-  const [anchorSupported] = useState(() => topLayer && supportsAnchorPositioning());
+  const canAnchor = useBrowserSupports(supportsAnchorPositioning) && canUseTopLayer;
   const anchorName = `--dropdown-${useId().replace(/[^\w-]/g, '')}`;
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -144,7 +160,7 @@ export const Dropdown = ({
 
   /** Open and close in the top layer before measuring, and return focus to the trigger if it was inside. */
   const wasOpenRef = useRef(false);
-  // biome-ignore lint/correctness/useExhaustiveDependencies: isModal swaps the element
+  // biome-ignore lint/correctness/useExhaustiveDependencies: isNativeDialog swaps the element
   useLayoutEffect(() => {
     const panel = dropdownRef.current;
     const wasOpen = wasOpenRef.current;
@@ -152,7 +168,7 @@ export const Dropdown = ({
     if (!panel) return;
 
     if (open) {
-      if (!topLayer) return;
+      if (!canUseTopLayer) return;
       if (panel instanceof HTMLDialogElement) {
         if (!panel.open) panel.showModal();
       } else if (!panel.matches(':popover-open')) {
@@ -163,7 +179,7 @@ export const Dropdown = ({
 
     const active = document.activeElement;
     const focusWasInPanel = Boolean(active && panel.contains(active));
-    if (topLayer) {
+    if (canUseTopLayer) {
       if (panel instanceof HTMLDialogElement) {
         if (panel.open) panel.close();
       } else if (panel.matches(':popover-open')) {
@@ -173,7 +189,7 @@ export const Dropdown = ({
     if (wasOpen && focusWasInPanel) {
       getTrigger()?.focus({ preventScroll: true });
     }
-  }, [open, isModal, topLayer, getTrigger]);
+  }, [open, isNativeDialog, canUseTopLayer, getTrigger]);
 
   const [coords, setCoords] = useState<{
     yDir: string;
@@ -187,7 +203,7 @@ export const Dropdown = ({
     maxHeight: 300,
     pinned: false,
   });
-  const anchored = anchorSupported && coords.pinned;
+  const isAnchored = canAnchor && coords.pinned;
 
   const updatePosition = useCallback(() => {
     if (open && containerRef.current && dropdownRef.current) {
@@ -208,9 +224,9 @@ export const Dropdown = ({
       const shouldFlipX = spaceRight < BUFFER;
       const finalXDir = shouldFlipX ? 'right' : 'left';
 
-      const pinned = fixedPosition && isPinned(containerRef.current);
+      const pinned = canUseTopLayer && isPinned(containerRef.current);
       let triggerRect: TriggerRect | undefined;
-      if (fixedPosition && !(anchorSupported && pinned)) {
+      if (canUseTopLayer && !(canAnchor && pinned)) {
         const dx = pinned ? 0 : window.scrollX;
         const dy = pinned ? 0 : window.scrollY;
         triggerRect = {
@@ -235,7 +251,7 @@ export const Dropdown = ({
           : { ...prev, yDir: finalYDir, maxHeight: finalMaxHeight, xDir: finalXDir, pinned, triggerRect };
       });
     }
-  }, [open, fixedPosition, anchorSupported]);
+  }, [open, canUseTopLayer, canAnchor]);
 
   useLayoutEffect(() => {
     updatePosition();
@@ -245,7 +261,7 @@ export const Dropdown = ({
 
   /** Follow the trigger on scroll and resize. */
   useEffect(() => {
-    if (!open || !fixedPosition || isModal || anchored) return;
+    if (!open || !canUseTopLayer || isFullscreen || isAnchored) return;
 
     let frame = 0;
     const schedule = () => {
@@ -271,7 +287,7 @@ export const Dropdown = ({
       document.removeEventListener('scroll', onScroll, { capture: true });
       resizeObserver.disconnect();
     };
-  }, [open, fixedPosition, isModal, anchored, updatePosition]);
+  }, [open, canUseTopLayer, isFullscreen, isAnchored, updatePosition]);
 
   /** The panel stays mounted, so reset its scroll on open. */
   useLayoutEffect(() => {
@@ -373,10 +389,11 @@ export const Dropdown = ({
   const panelShift =
     alignRight || above ? `translate(${alignRight ? '-100%' : '0'}, ${above ? 'calc(-100% - 1rem)' : '0'})` : undefined;
 
+  /** Full screen panels are placed by CSS alone, not from the trigger. */
   const dropdownStyles: React.CSSProperties =
-    isModal && topLayer
+    isFullscreen && canUseTopLayer
       ? {}
-      : anchored
+      : isAnchored
         ? ({
             position: 'fixed',
             positionAnchor: anchorName,
@@ -387,7 +404,7 @@ export const Dropdown = ({
             [coords.xDir]: `anchor(${coords.xDir})`,
             [coords.yDir === 'bottom' ? 'top' : 'bottom']: coords.yDir === 'bottom' ? 'anchor(bottom)' : 'anchor(top)',
           } as React.CSSProperties)
-        : fixedPosition && coords.triggerRect
+        : canUseTopLayer && coords.triggerRect
           ? {
               position: coords.pinned ? 'fixed' : 'absolute',
               zIndex: 1000,
@@ -408,15 +425,15 @@ export const Dropdown = ({
               [coords.yDir === 'bottom' ? 'top' : 'bottom']: '100%',
             };
 
-  const Panel = isModal && topLayer ? 'dialog' : 'div';
+  const Panel = isNativeDialog ? 'dialog' : 'div';
 
   const dropdownEl = (
     <Panel
       ref={dropdownRef as React.Ref<HTMLDivElement & HTMLDialogElement>}
       id={panelId}
-      popover={Panel === 'div' && topLayer ? 'manual' : undefined}
+      popover={!isNativeDialog && canUseTopLayer ? 'manual' : undefined}
       // Escape is handled through `open`.
-      onCancel={Panel === 'dialog' ? (e: React.SyntheticEvent) => e.preventDefault() : undefined}
+      onCancel={isNativeDialog ? (e: React.SyntheticEvent) => e.preventDefault() : undefined}
       className={cx(styles.dropdown, className)}
       style={dropdownStyles}
       aria-hidden={!open}
@@ -426,9 +443,9 @@ export const Dropdown = ({
       data-size={size}
       data-menu-scope
       tabIndex={-1}
-      role={open && isDialog && Panel !== 'dialog' ? 'dialog' : undefined}
-      aria-modal={open && isModal && Panel !== 'dialog' ? true : undefined}
-      aria-labelledby={open && isDialog && title ? titleId : undefined}
+      role={open && hasDialogRole && !isNativeDialog ? 'dialog' : undefined}
+      aria-modal={open && isModal && !isNativeDialog ? true : undefined}
+      aria-labelledby={open && hasDialogRole && title ? titleId : undefined}
     >
       <header className={styles.header}>
         {title ? (
@@ -465,7 +482,7 @@ export const Dropdown = ({
           {
             position: 'relative',
             display: 'inline-block',
-            anchorName: anchored ? anchorName : undefined,
+            anchorName: isAnchored ? anchorName : undefined,
           } as React.CSSProperties
         }
       >
