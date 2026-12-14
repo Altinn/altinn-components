@@ -2,9 +2,10 @@ import { Button as DsButton, type ButtonProps as DsButtonProps } from '@digdir/d
 import * as React from 'react';
 import type { ButtonIconProps } from './ButtonIcon';
 import styles from './button.module.css';
+import cx from 'classnames';
 
 export type ButtonColor = DsButtonProps['data-color'] | undefined;
-export type ButtonVariant = 'solid' | 'outline' | 'tinted' | 'ghost' | 'custom' | DsButtonProps['variant'];
+export type ButtonVariant = 'solid' | 'outline' | 'tinted' | 'ghost' | 'subtle' | 'custom' | DsButtonProps['variant'];
 export type ButtonSize = 'xs' | 'mini' | DsButtonProps['data-size'];
 
 export type ButtonProps = {
@@ -20,12 +21,14 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
   { as: Component = 'button', children, size, icon, variant, color, rounded, loading, ...rest },
   ref,
 ) {
-  const finalVariant = variant === 'outline' ? 'secondary' : variant === 'ghost' ? 'tertiary' : variant;
+  const finalVariant = variant === 'outline' ? 'secondary' : variant === 'ghost' || variant === 'subtle' ? 'tertiary' : variant;
   const disabled = rest?.disabled || rest?.['aria-disabled'] || loading;
 
   return (
     <DsButton
-      className={styles.button}
+      className={cx(styles.button, {
+        [styles.subtle]: variant === 'subtle',
+      })}
       data-variant={finalVariant}
       data-size={size as DsButtonProps['data-size']}
       data-color={color as ButtonColor}
