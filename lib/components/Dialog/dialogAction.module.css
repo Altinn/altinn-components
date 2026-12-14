@@ -5,6 +5,10 @@
   gap: 0.5rem;
 }
 
+.action > .button {
+  white-space: normal;
+}
+
 .hiddenItems {
   flex-basis: 100%;
 }

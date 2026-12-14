@@ -21,6 +21,8 @@ export interface BookmarkModalProps {
   titleField?: TextFieldProps;
   /** Buttons */
   buttons?: SettingsModalProps['buttons'];
+  /** Accessible name for the close button */
+  closeTitle?: SettingsModalProps['closeTitle'];
   /** Buttons */
   onClose: SettingsModalProps['onClose'];
   /** Buttons */
@@ -33,12 +35,13 @@ export const BookmarkModal = ({
   params,
   titleField,
   buttons,
+  closeTitle,
   open = false,
   onClose,
 }: BookmarkModalProps) => {
   const [internalValue, setInternalValue] = useState<string>('');
   return (
-    <SettingsModal icon={icon} title={title} buttons={buttons} open={open} onClose={onClose}>
+    <SettingsModal icon={icon} title={title} buttons={buttons} closeTitle={closeTitle} open={open} onClose={onClose}>
       <QueryLabel params={params} />
       <TextField
         {...titleField}

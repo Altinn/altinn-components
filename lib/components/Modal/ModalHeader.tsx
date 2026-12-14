@@ -25,7 +25,7 @@ export const ModalHeader = ({
   sticky = true,
 }: ModalHeaderProps) => {
   return (
-    <header className={cx(styles.header, sticky && styles.sticky)}>
+    <div className={cx(styles.header, sticky && styles.sticky)}>
       <Flex direction="row" justify="between" align="center" spacing={8} style={{ flexGrow: 1 }}>
         {children || (
           <Flex direction="row" align="center" spacing={3}>
@@ -58,6 +58,6 @@ export const ModalHeader = ({
           </form>
         )}
       </Flex>
-    </header>
+    </div>
   );
 };

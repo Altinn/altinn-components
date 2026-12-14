@@ -143,7 +143,7 @@ export const Avatar = ({
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
           >
-            <path d="M0 24L24 -1.20156e-06" stroke="currentColor" />
+            <path d="M0 24L24 0" stroke="currentColor" strokeWidth="1.25px" />
           </svg>
         )}
       </Skeleton>

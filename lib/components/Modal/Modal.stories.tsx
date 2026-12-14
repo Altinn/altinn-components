@@ -45,7 +45,7 @@ export const Default = (args: ModalProps) => {
   return (
     <>
       <Button onClick={onToggle}>Open modal</Button>
-      <Modal {...args} open={open} onClose={onToggle}>
+      <Modal aria-label="Title" {...args} open={open} onClose={onToggle}>
         <Heading size="xl">Title</Heading>
         <Typography>
           <p>Modal content.</p>
@@ -64,7 +64,7 @@ export const Dismissable = (args: ModalProps) => {
   return (
     <>
       <Button onClick={onToggle}>Open modal</Button>
-      <Modal {...args} open={open} onClose={onToggle} dismissable>
+      <Modal aria-label="Title" {...args} open={open} onClose={onToggle} dismissable>
         <Heading size="xl">Title</Heading>
         <Typography>
           <p>Modal content.</p>
@@ -83,7 +83,7 @@ export const ConfirmDialog = () => {
   return (
     <>
       <Button onClick={onToggle}>Open modal</Button>
-      <Modal open={open} onClose={onToggle} closedBy="none">
+      <Modal aria-label="Før du går videre ..." open={open} onClose={onToggle} closedBy="none">
         <Typography>
           <h1>Før du går videre ...</h1>
           <p>Du forlater nå Altinn og går over til Skatteetaten.</p>
@@ -108,7 +108,7 @@ export const DangerDialog = () => {
   return (
     <>
       <Button onClick={onToggle}>Open modal</Button>
-      <Modal open={open} onClose={onToggle} closedBy="none">
+      <Modal aria-label="Vent litt!" open={open} onClose={onToggle} closedBy="none">
         <Typography>
           <h1>Vent litt!</h1>
           <p>Er du sikker på at du vil slette hele innboksen din?</p>
@@ -135,7 +135,7 @@ export const ConfirmDismissDialog = () => {
   return (
     <>
       <Button onClick={onToggle}>Open modal</Button>
-      <Modal open={open} onClose={onToggle}>
+      <Modal aria-label="Vent litt!" open={open} onClose={onToggle}>
         <Typography>
           <h1>Vent litt!</h1>
           <p>Er du sikker på at du vil slette hele innboksen din?</p>
@@ -181,7 +181,7 @@ export const OptionsDialog = () => {
   return (
     <>
       <Button onClick={onToggle}>Open modal</Button>
-      <Modal open={open} onClose={onToggle}>
+      <Modal aria-label="Før du går videre ..." open={open} onClose={onToggle}>
         <Typography>
           <h1>Før du går videre ...</h1>
           <p>
@@ -210,7 +210,7 @@ export const Content = (args: ModalBaseProps) => {
   return (
     <>
       <Button onClick={() => setOpen(true)}>Open modal</Button>
-      <ModalBase {...args} open={open} onClose={() => setOpen(false)} variant="content">
+      <ModalBase aria-label="Modal title" {...args} open={open} onClose={() => setOpen(false)} variant="content">
         <ModalHeader title="Modal title" onClose={() => setOpen(false)} />
         <ModalBody>
           <Typography>
@@ -274,7 +274,7 @@ export const NonStickyHeader = (args: ModalBaseProps) => {
   return (
     <>
       <Button onClick={() => setOpen(true)}>Open modal</Button>
-      <ModalBase {...args} open={open} onClose={() => setOpen(false)} variant="content">
+      <ModalBase aria-label="Modal title" {...args} open={open} onClose={() => setOpen(false)} variant="content">
         <ModalHeader title="Modal title" onClose={() => setOpen(false)} sticky={false} />
         <ModalBody>
           <Typography>
@@ -339,7 +339,7 @@ export const Full: Story = {
     return (
       <Flex padding={4}>
         <Button onClick={() => setOpen(true)}>Open modal</Button>
-        <ModalBase {...args} open={open} onClose={() => setOpen(false)} variant="full">
+        <ModalBase aria-label="Modal title" {...args} open={open} onClose={() => setOpen(false)} variant="full">
           <ModalHeader title="Modal title" onClose={() => setOpen(false)} />
           <ModalBody>
             <p>Modal content.</p>
@@ -381,7 +381,7 @@ export const CompanyModal = (args: ModalBaseProps) => {
   return (
     <>
       <Button onClick={() => setOpen(true)}>Open modal</Button>
-      <ModalBase {...args} open={open} onClose={() => setOpen(false)}>
+      <ModalBase aria-label="Bergen Bar" {...args} open={open} onClose={() => setOpen(false)}>
         <ModalHeader
           icon={{ type: 'company', name: 'Bergen Bar' }}
           title="Bergen Bar"
@@ -431,7 +431,7 @@ export const SettingsModal = (args: ModalBaseProps) => {
   return (
     <>
       <Button onClick={() => setOpen(true)}>Open modal</Button>
-      <ModalBase {...args} open={open} onClose={() => setOpen(false)}>
+      <ModalBase aria-label="Varslinger" {...args} open={open} onClose={() => setOpen(false)}>
         <ModalHeader icon={BellIcon} title="Varslinger" onClose={() => setOpen(false)} />
         <ModalBody>
           <AccountNotificationSettings {...args} {...formData} onChange={onChange} />
@@ -451,7 +451,7 @@ export const ExternalModal = (args: ModalBaseProps) => {
   return (
     <>
       <Button onClick={() => setOpen(true)}>Open modal</Button>
-      <ModalBase {...args} open={open} onClose={() => setOpen(false)}>
+      <ModalBase aria-label="Varslinger" {...args} open={open} onClose={() => setOpen(false)}>
         <ModalHeader icon={brreg} title="Varslinger" onClose={() => setOpen(false)} />
         <ModalBody>
           <Typography size="sm">

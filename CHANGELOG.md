@@ -1,5 +1,53 @@
 # Changelog
 
+## [0.82.1](https://github.com/Altinn/altinn-components/compare/v0.82.0...v0.82.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **Dropdown:** match server-rendered HTML and keep mobile panel on screen ([#1525](https://github.com/Altinn/altinn-components/issues/1525)) ([2693765](https://github.com/Altinn/altinn-components/commit/26937657b75154e5365096417cd702b6bcd25ea0))
+
+
+### Miscellaneous Chores
+
+* **GlobalMenu:** use heart icon for actors and rename archive item in stories ([#1523](https://github.com/Altinn/altinn-components/issues/1523)) ([86f0ccd](https://github.com/Altinn/altinn-components/commit/86f0ccdafaee526d269dd6207b76210e36ea3558))
+
+## [0.82.0](https://github.com/Altinn/altinn-components/compare/v0.81.7...v0.82.0) (2026-12-07)
+
+
+### Features
+
+* **GlobalMenu:** improve visual hierarchy of the main menu ([#1491](https://github.com/Altinn/altinn-components/issues/1491)) ([670c20a](https://github.com/Altinn/altinn-components/commit/670c20aa8e578982b7c44648883e0bd8b9d30651))
+
+## [0.81.7](https://github.com/Altinn/altinn-components/compare/v0.81.6...v0.81.7) (2026-12-07)
+
+
+### Bug Fixes
+
+* **GlobalAccountButton:** also include description in aria-label ([#1519](https://github.com/Altinn/altinn-components/issues/1519)) ([be6bfc5](https://github.com/Altinn/altinn-components/commit/be6bfc5da72e2fa23a72d8f2af78a343f1b61147))
+* **menu:** match organisation numbers regardless of spacing ([#1520](https://github.com/Altinn/altinn-components/issues/1520)) ([fe12d56](https://github.com/Altinn/altinn-components/commit/fe12d56fdd9fa72ebbb166a7f6a36bd3a80ca88a))
+
+## [0.81.6](https://github.com/Altinn/altinn-components/compare/v0.81.5...v0.81.6) (2026-12-04)
+
+
+### Bug Fixes
+
+* **Modal:** give dialogs an accessible name ([#1513](https://github.com/Altinn/altinn-components/issues/1513)) ([18de060](https://github.com/Altinn/altinn-components/commit/18de060f4022b8554ad7d9af28f656e97c2f46d4))
+
+## [0.81.5](https://github.com/Altinn/altinn-components/compare/v0.81.4...v0.81.5) (2026-12-04)
+
+
+### Bug Fixes
+
+* **DialogActions:** let long action labels wrap on narrow screens ([#1516](https://github.com/Altinn/altinn-components/issues/1516)) ([1d5aabf](https://github.com/Altinn/altinn-components/commit/1d5aabf06f2ec50a03db8405945744bde2a3f287))
+
+## [0.81.4](https://github.com/Altinn/altinn-components/compare/v0.81.3...v0.81.4) (2026-12-03)
+
+
+### Bug Fixes
+
+* **ContextMenu:** stop tooltip flash on tap and menu lag on scroll ([#1511](https://github.com/Altinn/altinn-components/issues/1511)) ([5afa2e7](https://github.com/Altinn/altinn-components/commit/5afa2e77c2a26fd65358034719dd568063e60845))
+
 ## [0.81.3](https://github.com/Altinn/altinn-components/compare/v0.81.2...v0.81.3) (2026-12-01)
 
 

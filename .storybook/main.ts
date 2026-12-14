@@ -30,7 +30,7 @@ const config: StorybookConfig = {
     options: {},
   },
 
-  typescript: { reactDocgen: false },
+  typescript: { reactDocgen: "react-docgen" },
 };
 
 export default config;

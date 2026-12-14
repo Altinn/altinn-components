@@ -19,6 +19,8 @@ const meta = {
   title: 'Inbox/InboxPage',
   parameters: {
     layout: 'fullscreen',
+    // Show the story source: turning these large props into a JSX snippet freezes the browser
+    docs: { source: { type: 'code' } },
   },
   args: {},
 };
