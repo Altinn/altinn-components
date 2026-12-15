@@ -19,6 +19,8 @@ const meta = {
   title: 'Inbox/InboxPage',
   parameters: {
     layout: 'fullscreen',
+    // Show the story source: turning these large props into a JSX snippet freezes the browser
+    docs: { source: { type: 'code' } },
   },
   args: {},
 };
@@ -70,7 +72,11 @@ export const Inbox = ({
         />
       ) : (
         <PageBase>
-          {pageTitle && <Heading size="xl">{pageTitle}</Heading>}
+          {pageTitle && (
+            <Heading size="xl" as="h1">
+              {pageTitle}
+            </Heading>
+          )}
           {toolbar && <Toolbar {...toolbar}>{controls}</Toolbar>}
           {children ||
             (results && (
@@ -285,6 +291,9 @@ export const Search = ({
         />
       ) : (
         <PageBase>
+          <Heading as="h1" size="xl">
+            Innboks
+          </Heading>
           {toolbar && (
             <Toolbar {...toolbar}>
               <Controls />

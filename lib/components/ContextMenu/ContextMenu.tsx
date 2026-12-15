@@ -1,5 +1,5 @@
 import { MenuElipsisHorizontalIcon } from '@navikt/aksel-icons';
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useId, useMemo, useRef } from 'react';
 import { Button } from '../Button';
 import { Dropdown, type DropdownProps } from '../Dropdown';
 import { Menu, type MenuItemColor, type MenuProps } from '../Menu';
@@ -9,8 +9,15 @@ import { Tooltip } from '../Tooltip';
 
 export interface ContextMenuProps extends MenuProps {
   id?: string;
+  /** Tooltip on the button. Default «Åpne meny». */
   title?: string;
+  /** What the menu belongs to, added to the button name: «Åpne meny: Skattemelding 2024». */
+  label?: string;
   placement?: DropdownProps['placement'];
+  /**
+   * Replaces the whole name of the button, so «Åpne meny», the text in the tooltip, is not part of it.
+   * @deprecated Use `label`, which keeps «Åpne meny» in the name: «Åpne meny: <label>».
+   */
   'aria-label'?: string;
   color?: MenuItemColor;
 }
@@ -19,13 +26,18 @@ export const ContextMenu = ({
   groups = {},
   items,
   title,
+  label,
   color,
   id = 'context-menu',
   placement = 'right',
   'aria-label': ariaLabel,
 }: ContextMenuProps) => {
-  const ctrl = useDropdownMenuController({ id, returnFocusOnClose: true });
+  const ctrl = useDropdownMenuController({ id, popup: 'menu' });
   const { languageCode } = useRootContext();
+  const triggerName = title || getTexts(languageCode).title;
+  /** The tooltip script rewrites aria-label unless it equals the tooltip, so the full name uses aria-labelledby. */
+  const fullName = ariaLabel ?? (label ? `${triggerName}: ${label}` : undefined);
+  const nameId = useId();
 
   const prevOpenRef = useRef(ctrl.open);
   useEffect(() => {
@@ -39,6 +51,20 @@ export const ContextMenu = ({
     const raf = requestAnimationFrame(() => trigger.setAttribute('data-tooltip', tooltip));
     return () => cancelAnimationFrame(raf);
   }, [ctrl.open, ctrl.triggerRef]);
+
+  /** Hide the tooltip on tap, so it doesn't flash before the menu opens. */
+  const tapTooltipRef = useRef<string | null>(null);
+  const onTriggerPointerDown = (event: React.PointerEvent<HTMLElement>) => {
+    tapTooltipRef.current = null;
+    if (event.pointerType === 'mouse') return;
+    tapTooltipRef.current = event.currentTarget.getAttribute('data-tooltip');
+    event.currentTarget.removeAttribute('data-tooltip');
+  };
+  const onTriggerPointerCancel = (event: React.PointerEvent<HTMLElement>) => {
+    if (tapTooltipRef.current == null) return;
+    event.currentTarget.setAttribute('data-tooltip', tapTooltipRef.current);
+    tapTooltipRef.current = null;
+  };
 
   const itemsWithToggle = useMemo(() => {
     return items.map((item) => ({
@@ -55,32 +81,45 @@ export const ContextMenu = ({
       backdrop={false}
       color={color}
       trigger={
-        <Tooltip content={ctrl.open ? '' : title || getTexts(languageCode).title}>
+        <Tooltip content={ctrl.open ? '' : triggerName}>
           <Button
             ref={ctrl.triggerRef as React.Ref<HTMLButtonElement>}
             icon
             variant="ghost"
             rounded
             size="xs"
-            aria-label={ariaLabel}
+            aria-label={triggerName}
+            aria-labelledby={fullName ? nameId : undefined}
             onClick={() => ctrl.toggleMenu()}
-            aria-haspopup="menu"
-            aria-expanded={ctrl.open}
-            aria-controls={ctrl.open ? ctrl.menuId : undefined}
+            onPointerDown={onTriggerPointerDown}
+            onPointerCancel={onTriggerPointerCancel}
+            {...ctrl.triggerProps}
             color={color}
           >
             <MenuElipsisHorizontalIcon aria-hidden="true" />
+            {fullName && (
+              <span id={nameId} className="ds-sr-only">
+                {fullName}
+              </span>
+            )}
           </Button>
         </Tooltip>
       }
       open={ctrl.open}
       onClose={() => ctrl.setOpen(false)}
-      id={ctrl.menuId}
       placement={placement}
-      useFixedPosition={true}
-      {...ctrl.dropdownA11yProps}
+      {...ctrl.dropdownProps}
     >
-      <Menu groups={groups} items={itemsWithToggle} maxLevels={1} keyboardEvents={ctrl.open} {...ctrl.menuA11yProps} />
+      <Menu
+        groups={groups}
+        items={itemsWithToggle}
+        maxLevels={1}
+        keyboardEvents={ctrl.open}
+        open={ctrl.open}
+        a11yMode="menu"
+        {...ctrl.listProps}
+        aria-labelledby={fullName ? nameId : ctrl.triggerId}
+      />
     </Dropdown>
   );
 };

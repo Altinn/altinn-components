@@ -13,8 +13,7 @@
   align-items: center;
   column-gap: 0.5rem;
   min-height: var(--dsc-item-height);
-  padding-left: 6px;
-  padding-right: 6px;
+  padding-inline: var(--dsc-menu-inline-padding, 6px);
   overflow: hidden;
   --dsc-item-focus-outline: 2px solid black;
   --dsc-item-hover-pointer: pointer;
@@ -79,6 +78,13 @@ div.item[data-variant="tinted"] {
 
 .item[data-active="false"]:focus-visible {
   outline: 2px solid black;
+}
+
+/* Same look as before: no focus ring on top of the active outline */
+.item.item[data-active="true"]:focus-visible {
+  box-shadow: none;
+  outline: var(--dsc-item-focus-outline);
+  outline-offset: 0;
 }
 
 .item[data-selected="true"] {
@@ -195,4 +201,49 @@ div.item[data-variant="tinted"] {
 
 .linkIcon {
   font-size: 1.25rem;
+}
+
+/* Split row: item and controls are separate buttons */
+
+.split {
+  position: relative;
+}
+
+.splitAction {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  cursor: inherit;
+  display: flex;
+  align-items: center;
+  column-gap: 0.5rem;
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.splitAction::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.splitAction ~ * {
+  position: relative;
+  z-index: 1;
+}
+
+.splitAction:focus-visible {
+  outline: none;
+}
+
+.split:has(> .splitAction:focus-visible) {
+  box-shadow: var(--dsc-focus-boxShadow-inset);
+  outline: var(--dsc-focus-outline);
+  outline-offset: calc(var(--ds-border-width-focus) * -1);
 }

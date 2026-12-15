@@ -25,7 +25,7 @@ export const ModalHeader = ({
   sticky = true,
 }: ModalHeaderProps) => {
   return (
-    <header className={cx(styles.header, sticky && styles.sticky)}>
+    <div className={cx(styles.header, sticky && styles.sticky)}>
       <Flex direction="row" justify="between" align="center" spacing={8} style={{ flexGrow: 1 }}>
         {children || (
           <Flex direction="row" align="center" spacing={3}>
@@ -53,11 +53,11 @@ export const ModalHeader = ({
             }}
           >
             <Button type="submit" variant="outline" aria-label={closeTitle ?? 'Close'} size="sm">
-              <XMarkIcon style={{ fontSize: '1.5em' }} />
+              <XMarkIcon aria-hidden="true" style={{ fontSize: '1.5em' }} />
             </Button>
           </form>
         )}
       </Flex>
-    </header>
+    </div>
   );
 };

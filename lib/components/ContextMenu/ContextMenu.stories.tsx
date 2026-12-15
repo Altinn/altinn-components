@@ -1,7 +1,7 @@
 import { ArchiveIcon, ArrowRedoIcon, ClockDashedIcon, EyeClosedIcon, TrashIcon } from '@navikt/aksel-icons';
 import { TeddyBearIcon } from '@navikt/aksel-icons';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { inboxSearchResults } from '../../../examples';
 import { DialogListItem, type DialogListItemProps, List, ListItem, type ListItemProps } from '../index.ts';
 import { ContextMenu, type ContextMenuProps } from './';
@@ -62,23 +62,60 @@ export const Default: Story = {
     const canvas = within(canvasElement);
     // menu items are rendered via a React portal into document.body
     const body = within(document.body);
-    const button = canvas.getByRole('button');
-    await userEvent.click(button);
+    // the button is rendered anew when the menu opens and closes, so look it up each time
+    const getButton = () => canvas.getByRole('button');
+    await userEvent.click(getButton());
 
-    // ensure that the context menu is visible
-    await expect(body.getAllByRole('menu')[0]).toBeInTheDocument();
+    const menu = await body.findByRole('menu');
+    await expect(document.querySelectorAll('[role="menu"]')).toHaveLength(1);
+    await expect(menu.closest('[role="dialog"]')).toBeNull();
+    const panel = menu.closest('[popover]') as HTMLElement;
+    await expect(panel.matches(':popover-open')).toBe(true);
+    await expect(panel.matches(':modal')).toBe(false);
+    await expect(getButton()).toHaveAttribute('aria-haspopup', 'menu');
+    await expect(getButton()).toHaveAttribute('aria-expanded', 'true');
+    await expect(getButton()).toHaveAttribute('aria-controls', menu.id);
+    await expect(menu).toHaveAttribute('aria-labelledby', getButton().id);
 
-    // close the context menu by pressing escape key
+    const activeItem = () => document.activeElement as HTMLElement;
+    await waitFor(() => expect(menu.contains(document.activeElement)).toBe(true));
+    await expect(menu).not.toHaveAttribute('aria-activedescendant');
+    await waitFor(() => expect(activeItem()).toHaveTextContent('Del og gi tilgang'));
+    await expect(activeItem()).toHaveAttribute('role', 'menuitem');
+
+    await userEvent.keyboard('{ArrowDown}');
+    await waitFor(() => expect(activeItem()).toHaveTextContent('Marker som ny'));
+    await userEvent.keyboard('{End}');
+    await waitFor(() => expect(activeItem()).toHaveTextContent('Aktivitetslogg'));
+    await userEvent.keyboard('{Home}');
+    await waitFor(() => expect(activeItem()).toHaveTextContent('Del og gi tilgang'));
+    await userEvent.keyboard('f');
+    await waitFor(() => expect(activeItem()).toHaveTextContent('Flytt til arkiv'));
+    await userEvent.keyboard('f');
+    await waitFor(() => expect(activeItem()).toHaveTextContent('Flytt til papirkurv'));
+
+    await userEvent.tab();
+    await waitFor(() => expect(body.queryByRole('menu')).not.toBeInTheDocument());
+    await waitFor(() => expect(getButton()).toHaveFocus());
+
+    await userEvent.click(getButton());
+    await body.findByRole('menu');
     await userEvent.keyboard('{Escape}');
-    await expect(body.queryByRole('menu')).not.toBeInTheDocument();
+    await waitFor(() => expect(body.queryByRole('menu')).not.toBeInTheDocument());
+    await waitFor(() => expect(getButton()).toHaveFocus());
+
+    await userEvent.click(getButton());
+    await waitFor(() => expect(body.getByRole('menu').contains(document.activeElement)).toBe(true));
+    await userEvent.keyboard(' ');
+    await waitFor(() => expect(body.queryByRole('menu')).not.toBeInTheDocument());
 
     // open the context menu again and close by clicking outside
-    await userEvent.click(button);
+    await userEvent.click(getButton());
     await userEvent.click(canvasElement);
     await expect(body.queryByRole('menu')).not.toBeInTheDocument();
 
     // open the context menu again and select an item
-    await userEvent.click(button);
+    await userEvent.click(getButton());
     const item = body.getByText('Flytt til arkiv');
     await userEvent.click(item);
     await expect(body.queryByRole('menu')).not.toBeInTheDocument();

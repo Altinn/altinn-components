@@ -107,11 +107,26 @@ export const useFilter = ({ filters = [], filterState, onFilterStateChange }: Us
     });
   };
 
+  /** Every state key a filter writes: its own name, its options' names, and the dates of a date picker. */
+  const stateKeysFor = (name: string) => {
+    const keys = new Set([name]);
+    for (const option of filters.find((filter) => filter.name === name)?.items ?? []) {
+      if (option.role === 'datepicker') {
+        keys.add('fromDate');
+        keys.add('toDate');
+      } else if (option.name) {
+        keys.add(option.name);
+      }
+    }
+    return keys;
+  };
+
   const onFilterRemove = (name: string) => {
     setVisibleFilterNames((prev) => prev.filter((n) => n !== name));
+    const cleared = Object.fromEntries([...stateKeysFor(name)].map((key) => [key, undefined]));
     changeFilterState({
       ...applicableFilterState,
-      [name]: undefined,
+      ...cleared,
     });
   };
 

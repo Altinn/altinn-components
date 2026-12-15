@@ -18,7 +18,7 @@ export const QueryLabel = ({ params = [], size = 'xs', variant = 'default', colo
           <QueryItem {...item} size={size} variant={variant} />
           {params[index + 1] && (
             <QueryItem type="connector" size={size} variant={variant}>
-              <PlusIcon />
+              <PlusIcon aria-hidden="true" />
             </QueryItem>
           )}
         </div>

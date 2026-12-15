@@ -93,11 +93,11 @@ export const SettingsItemBase = ({
             {badge && <Badge {...badge} />}
             {(collapsible &&
               (expanded ? (
-                <ChevronUpIcon className={styles.linkIcon} />
+                <ChevronUpIcon aria-hidden="true" className={styles.linkIcon} />
               ) : (
-                <ChevronDownIcon className={styles.linkIcon} />
+                <ChevronDownIcon aria-hidden="true" className={styles.linkIcon} />
               ))) ||
-              (linkIcon && <ChevronRightIcon className={styles.linkIcon} />)}
+              (linkIcon && <ChevronRightIcon aria-hidden="true" className={styles.linkIcon} />)}
           </>
         )}
       </ItemBase>

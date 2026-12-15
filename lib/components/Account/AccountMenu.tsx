@@ -1,6 +1,9 @@
 'use client';
 import { type CSSProperties, useEffect, useMemo, useState } from 'react';
-import { Menu, type MenuItemProps, type MenuListSearchProps, type MenuProps } from '../';
+import { Menu, type MenuItemProps, type MenuListSearchProps, type MenuProps, useRootContext } from '../';
+import { useStatusMessage } from '../../hooks/useStatusMessage.ts';
+import { createSearchMatcher, prepareSearchWords } from '../Menu/searchMatcher.ts';
+import { getCommonTexts } from '../RootProvider/commonTexts.ts';
 
 export interface AccountSearchProps extends MenuListSearchProps {
   hidden?: boolean;
@@ -23,8 +26,6 @@ export interface AccountMenuProps extends MenuProps {
   keyboardEvents?: boolean;
 }
 
-const defaultResultsLabel = (hits: number) => `${hits} hits`;
-
 export const AccountMenu = ({
   items = [],
   groups = {},
@@ -35,14 +36,16 @@ export const AccountMenu = ({
   virtualized,
   keyboardEvents,
   scrollRefStyles,
+  a11yMode = 'list',
+  headingLevel,
 }: AccountMenuProps) => {
   const accountMenu: AccountMenuItemProps[] = items.map((item) => ({
     ...item,
     title: item?.title || item.name,
     groupId: item.groupId || 'search',
     selected: item.selected ?? currentAccount?.id === item.id,
-    // Avoid nested <button> when item controls render buttons (e.g. favorite toggle).
-    as: item.controls ? 'div' : item.as,
+    // In other modes the controls are inside the item, which then cannot be a <button>.
+    as: a11yMode !== 'list' && item.controls ? 'div' : item.as,
     onClick: () => {
       !item.disabled && onSelectAccount?.(item.id);
     },
@@ -57,41 +60,51 @@ export const AccountMenu = ({
     }
   }, [search?.value]);
 
-  const defaultFilterAccount = (item: AccountMenuItemProps, q: string) => {
-    return (
-      item?.name?.toLowerCase().includes(q.toLowerCase()) ||
-      item?.description?.toString()?.toLowerCase().includes(q.toLowerCase()) ||
-      item?.searchWords?.some((word) => word.toLowerCase().includes(q.toLowerCase()))
-    );
-  };
-
-  const applicableFilterAccount = filterAccount || defaultFilterAccount;
+  const isFiltering = filterString !== '';
+  const preparedWords = useMemo(
+    () =>
+      isFiltering
+        ? items.map((item) =>
+            prepareSearchWords([item.name, item.description?.toString(), ...(item.searchWords ?? [])]),
+          )
+        : [],
+    [isFiltering, items],
+  );
 
   const filteredAccountMenu = useMemo(() => {
     if (!filterString) return accountMenu;
 
+    const matchesQuery = createSearchMatcher(filterString);
+    const isMatch = (item: AccountMenuItemProps, index: number) =>
+      filterAccount ? filterAccount(item, filterString) : matchesQuery(preparedWords[index]);
+
     return Array.from(
       new Map(
-        accountMenu
-          .filter((item) => applicableFilterAccount(item, filterString))
-          .map((item) => [
-            item.id,
-            {
-              ...item,
-              groupId: 'search',
-              title: item?.title || item.name,
-              highlightWords: [filterString],
-            },
-          ]),
+        accountMenu.filter(isMatch).map((item) => [
+          item.id,
+          {
+            ...item,
+            groupId: 'search',
+            title: item?.title || item.name,
+            highlightWords: [filterString],
+          },
+        ]),
       ).values(),
     );
-  }, [accountMenu, filterString, applicableFilterAccount]);
+  }, [accountMenu, filterString, filterAccount, preparedWords]);
+
+  const texts = getCommonTexts(useRootContext().languageCode);
+  const resultsLabel = filterString
+    ? (search?.getResultsLabel?.(filteredAccountMenu.length) ?? texts.hits(filteredAccountMenu.length))
+    : '';
+
+  const statusMessage = useStatusMessage(resultsLabel, filterString.trim());
 
   const filterAccountGroups = filterString
     ? {
         search: {
-          title:
-            search?.getResultsLabel?.(filteredAccountMenu.length) ?? defaultResultsLabel(filteredAccountMenu.length),
+          title: resultsLabel,
+          titleAs: 'text' as const,
         },
       }
     : groups;
@@ -99,7 +112,7 @@ export const AccountMenu = ({
   const defaultAccountSearch: MenuListSearchProps = {
     name: 'account-search',
     value: filterString,
-    placeholder: search?.placeholder ?? 'Find account',
+    placeholder: search?.placeholder ?? texts.findAccount,
     onChange: (event: React.ChangeEvent<HTMLInputElement>) => setFilterString(event.target.value),
     onClear: () => setFilterString(''),
   };
@@ -109,15 +122,28 @@ export const AccountMenu = ({
   ];
 
   return (
-    <Menu
-      variant="default"
-      size="md"
-      search={search && !search.hidden ? defaultAccountSearch : undefined}
-      groups={filterAccountGroups}
-      items={accountSwitcher}
-      virtualized={virtualized}
-      keyboardEvents={keyboardEvents}
-      scrollRefStyles={scrollRefStyles}
-    />
+    <>
+      <output
+        className="ds-sr-only"
+        // biome-ignore lint/a11y/noRedundantRoles: VoiceOver does not announce <output> reliably without the role
+        // biome-ignore lint/a11y/useSemanticElements: same reason
+        role="status"
+        aria-live="polite"
+      >
+        {statusMessage}
+      </output>
+      <Menu
+        variant="default"
+        size="md"
+        search={search && !search.hidden ? defaultAccountSearch : undefined}
+        groups={filterAccountGroups}
+        items={accountSwitcher}
+        virtualized={virtualized}
+        keyboardEvents={keyboardEvents}
+        scrollRefStyles={scrollRefStyles}
+        a11yMode={a11yMode}
+        headingLevel={headingLevel}
+      />
+    </>
   );
 };

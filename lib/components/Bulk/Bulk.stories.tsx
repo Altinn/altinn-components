@@ -18,6 +18,8 @@ const meta = {
   title: 'Bulk/Demo',
   parameters: {
     layout: 'fullscreen',
+    // Show the story source: turning these large props into a JSX snippet freezes the browser
+    docs: { source: { type: 'code' } },
   },
   args: {},
 };
@@ -122,11 +124,17 @@ export const Default = ({
         received: 'Antall meldinger mottatt',
         seenBy: 'Hvem har sett dialogen?',
       },
-      tabIndex: bulkMode ? 1 : undefined,
+      tabIndex: bulkMode ? -1 : undefined,
       selected: bulkIds?.includes(id),
       onClick: () => (bulkMode ? onToggle(id) : alert('Open dialog')),
       controls: bulkMode ? (
-        <ItemSelect checked={bulkIds?.includes(id)} onClick={() => onToggle(id)} disabled={maxItemsReached} />
+        <ItemSelect
+          checked={bulkIds?.includes(id)}
+          onChange={() => onToggle(id)}
+          disabled={maxItemsReached}
+          aria-label={item.title}
+          aria-description={item.summary}
+        />
       ) : (
         <ContextMenu {...itemContextMenu} />
       ),
@@ -175,7 +183,9 @@ export const Default = ({
           onDismiss={unselectAll}
           color={maxItemsReached ? 'warning' : 'company'}
         />
-        <Heading size="xl">Innboks</Heading>
+        <Heading size="xl" as="h1">
+          Innboks
+        </Heading>
         <Toolbar {...toolbar} search={{ value: 'Skatt', collapsible: true }} disabled={bulkMode} />
         {results && <DialogList items={items} groups={results?.groups} />}
         <BulkFooter hidden={!bulkMode} actions={bulkActions} />
