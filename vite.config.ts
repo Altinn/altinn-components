@@ -2,12 +2,11 @@ import { cpSync } from 'node:fs';
 import { dirname, extname, relative } from 'node:path';
 import * as path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import react from '@vitejs/plugin-react-swc';
+import react from '@vitejs/plugin-react';
 import { glob } from 'glob';
-import preserveDirectives from 'rollup-preserve-directives';
-import { type Plugin, type Rollup, defineConfig } from 'vite';
+import { type Plugin, defineConfig } from 'vite';
 import dts from 'vite-plugin-dts';
-import pkg from './package.json';
+import pkg from './package.json' with { type: 'json' };
 
 const dependencies = [
   ...Object.keys({
@@ -27,7 +26,7 @@ const injectCssAfterImports = (): Plugin => ({
       if (chunk.type !== 'chunk' || !chunk.viteMetadata?.importedCss.size) {
         continue;
       }
-      const nodes = this.parse(chunk.code).body as Rollup.AstNode[];
+      const nodes = this.parse(chunk.code).body;
       const position = Math.max(
         0,
         ...nodes.filter((node) => node.type === 'ImportDeclaration' || 'directive' in node).map((node) => node.end),
@@ -50,11 +49,11 @@ export default () => {
         apply: 'build',
         writeBundle() {
           for (const file of glob.sync('lib/css/*.css')) {
-            cpSync(file, path.resolve(__dirname, 'dist', path.basename(file)));
+            cpSync(file, path.resolve(import.meta.dirname, 'dist', path.basename(file)));
           }
           cpSync(
             'lib/css/tokens/design-tokens-build/theme.css',
-            path.resolve(__dirname, 'dist/tokens/design-tokens-build/theme.css'),
+            path.resolve(import.meta.dirname, 'dist/tokens/design-tokens-build/theme.css'),
           );
         },
       },
@@ -64,22 +63,17 @@ export default () => {
         outDirs: 'dist/types',
         entryRoot: '.',
       }),
-      preserveDirectives(),
     ],
-    esbuild: {
-      // esbuild renames `forwardRef(function Button…)` to `Button2` when it shadows `const Button`; this restores `.name`
-      keepNames: true,
-    },
     build: {
       // Keep component names readable in React DevTools. Let consumers minify in their own builds
       minify: false,
       cssCodeSplit: true,
       lib: {
-        entry: [path.resolve(__dirname, 'lib/index.ts')],
+        entry: [path.resolve(import.meta.dirname, 'lib/index.ts')],
         formats: ['es'],
         fileName: (format) => `index.${format}.js`,
       },
-      rollupOptions: {
+      rolldownOptions: {
         external: [...dependencies, 'react/jsx-runtime'],
         input: Object.fromEntries(
           glob
@@ -102,6 +96,8 @@ export default () => {
           assetFileNames: 'assets/[name][extname]',
           entryFileNames: '[name].js',
           hoistTransitiveImports: false,
+          // The bundler renames `forwardRef(function Button…)` to `Button2` when it shadows `const Button`; this restores `.name`
+          keepNames: true,
         },
       },
     },
