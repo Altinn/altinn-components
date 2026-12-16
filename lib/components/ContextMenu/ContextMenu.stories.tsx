@@ -122,6 +122,71 @@ export const Default: Story = {
   },
 };
 
+/** Below desktop width the menu opens full screen, with a heading and a close button, like the toolbar filters. */
+export const FullscreenOnMobile: Story = {
+  globals: {
+    viewport: { value: 'mobile1' },
+  },
+  // storycap captures after the viewport has been reset, so a baseline here would show the desktop rendering.
+  parameters: { screenshot: { skip: true } },
+  render: (args: ContextMenuProps) => (
+    <List>
+      <ListItem
+        title="Heading from label"
+        controls={<ContextMenu {...args} id="menu-label" label="Skattemelding 2024" />}
+      />
+      <ListItem
+        title="Heading from heading"
+        controls={<ContextMenu {...args} id="menu-heading" label="Skattemelding 2024" heading="Valg for meldingen" />}
+      />
+      <ListItem title="Fallback heading" controls={<ContextMenu {...args} id="menu-fallback" />} />
+    </List>
+  ),
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const doc = canvasElement.ownerDocument;
+    const body = within(doc.body);
+    const getButton = (id: string) => doc.getElementById(`${id}-trigger`) as HTMLElement;
+
+    await expect(window.innerWidth).toBeLessThan(1024);
+
+    // The heading is the label, and the close button closes the menu.
+    // The button is rendered anew when the menu opens and closes, so it is looked up each time.
+    const button = () => getButton('menu-label');
+    await expect(button()).toHaveAttribute('aria-haspopup', 'dialog');
+    await userEvent.click(button());
+
+    const dialog = await body.findByRole('dialog', { name: 'Skattemelding 2024' });
+    await expect(dialog.tagName).toBe('DIALOG');
+    await expect(dialog.matches(':modal')).toBe(true);
+    await expect(button()).toHaveAttribute('aria-controls', dialog.id);
+    await expect(within(dialog).getByRole('heading', { name: 'Skattemelding 2024' })).toBeVisible();
+    const menu = within(dialog).getByRole('menu');
+    await waitFor(() => expect(menu.contains(doc.activeElement)).toBe(true));
+
+    await userEvent.click(within(dialog).getByRole('button', { name: /Lukk|Close/ }));
+    await waitFor(() => expect(button()).toHaveAttribute('aria-expanded', 'false'));
+    await expect(dialog.matches(':modal')).toBe(false);
+    await waitFor(() => expect(button()).toHaveFocus());
+
+    // `heading` overrides the label, and choosing an item closes the menu.
+    const overridden = () => getButton('menu-heading');
+    await userEvent.click(overridden());
+    const overriddenDialog = await body.findByRole('dialog', { name: 'Valg for meldingen' });
+    await userEvent.click(within(overriddenDialog).getByText('Flytt til arkiv'));
+    await waitFor(() => expect(overridden()).toHaveAttribute('aria-expanded', 'false'));
+    await expect(overriddenDialog.matches(':modal')).toBe(false);
+
+    // Without a label or heading, the heading is «Meny», and Escape closes the menu.
+    const fallback = () => getButton('menu-fallback');
+    await userEvent.click(fallback());
+    const fallbackDialog = await body.findByRole('dialog', { name: /^(Meny|Menu)$/ });
+    await waitFor(() => expect(within(fallbackDialog).getByRole('menu').contains(doc.activeElement)).toBe(true));
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(fallback()).toHaveAttribute('aria-expanded', 'false'));
+    await waitFor(() => expect(fallback()).toHaveFocus());
+  },
+};
+
 export const ListControls: Story = {
   render: (args: ContextMenuProps) => (
     <List>

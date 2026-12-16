@@ -13,6 +13,8 @@ export interface ContextMenuProps extends MenuProps {
   title?: string;
   /** What the menu belongs to, added to the button name: «Åpne meny: Skattemelding 2024». */
   label?: string;
+  /** Heading of the full screen menu below desktop width. Default `label`, else «Meny». */
+  heading?: string;
   placement?: DropdownProps['placement'];
   /**
    * Replaces the whole name of the button, so «Åpne meny», the text in the tooltip, is not part of it.
@@ -27,14 +29,18 @@ export const ContextMenu = ({
   items,
   title,
   label,
+  heading,
   color,
   id = 'context-menu',
   placement = 'right',
   'aria-label': ariaLabel,
 }: ContextMenuProps) => {
-  const ctrl = useDropdownMenuController({ id, popup: 'menu' });
+  /** Full screen with a heading and a close button below desktop width, like the toolbar filters. */
+  const ctrl = useDropdownMenuController({ id, popup: 'menu', variant: 'drawer-dropdown' });
   const { languageCode } = useRootContext();
-  const triggerName = title || getTexts(languageCode).title;
+  const texts = getTexts(languageCode);
+  const triggerName = title || texts.title;
+  const dropdownTitle = heading || label || texts.heading;
   /** The tooltip script rewrites aria-label unless it equals the tooltip, so the full name uses aria-labelledby. */
   const fullName = ariaLabel ?? (label ? `${triggerName}: ${label}` : undefined);
   const nameId = useId();
@@ -107,6 +113,7 @@ export const ContextMenu = ({
       }
       open={ctrl.open}
       onClose={() => ctrl.setOpen(false)}
+      title={dropdownTitle}
       placement={placement}
       {...ctrl.dropdownProps}
     >
@@ -131,14 +138,17 @@ const getTexts = (languageCode: string | undefined) => {
     case 'nb':
       return {
         title: 'Åpne meny',
+        heading: 'Meny',
       };
     case 'nn':
       return {
         title: 'Opne meny',
+        heading: 'Meny',
       };
     default:
       return {
         title: 'Open menu',
+        heading: 'Menu',
       };
   }
 };
