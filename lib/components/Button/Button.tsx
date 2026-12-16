@@ -1,5 +1,4 @@
 import { Button as DsButton, type ButtonProps as DsButtonProps } from '@digdir/designsystemet-react';
-import cx from 'classnames';
 import * as React from 'react';
 import type { ButtonIconProps } from './ButtonIcon';
 import styles from './button.module.css';
@@ -21,15 +20,12 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
   { as: Component = 'button', children, size, icon, variant, color, rounded, loading, ...rest },
   ref,
 ) {
-  const finalVariant =
-    variant === 'outline' ? 'secondary' : variant === 'ghost' || variant === 'subtle' ? 'tertiary' : variant;
+  const finalVariant = variant === 'outline' ? 'secondary' : variant === 'ghost' ? 'tertiary' : variant;
   const disabled = rest?.disabled || rest?.['aria-disabled'] || loading;
 
   return (
     <DsButton
-      className={cx(styles.button, {
-        [styles.subtle]: variant === 'subtle',
-      })}
+      className={styles.button}
       data-variant={finalVariant}
       data-size={size as DsButtonProps['data-size']}
       data-color={color as ButtonColor}
