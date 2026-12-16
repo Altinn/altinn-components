@@ -42,7 +42,7 @@ export const TimelineBase = ({
 }: TimelineBaseProps) => {
   return (
     <Flex as={as} className={styles.section} color={color} {...props} id={id}>
-      <aside className={styles.sidebar} data-level={level}>
+      <div className={styles.sidebar} data-level={level}>
         {icon && (
           <TimelineIcon loading={loading} icon={icon} theme={iconTheme} color={iconColor} variant={variant} size="sm" />
         )}
@@ -53,7 +53,7 @@ export const TimelineBase = ({
           data-color-variant={variant}
           data-color={borderColor || color}
         />
-      </aside>
+      </div>
       <div className={styles.content}>{children}</div>
     </Flex>
   );

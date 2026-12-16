@@ -10,6 +10,7 @@ import {
   type IconProps,
   type SvgElement,
   type Theme,
+  type TimelineVariant,
   isAvatarGroupProps,
   isAvatarProps,
   isIconProps,
@@ -23,7 +24,7 @@ export interface TimelineIconProps {
   size?: TimelineIconSize;
   icon?: AvatarProps | AvatarGroupProps | IconProps | SvgElement | ReactNode;
   color?: Color;
-  variant?: 'tinted' | 'base';
+  variant?: TimelineVariant;
   theme?: Theme;
 }
 
