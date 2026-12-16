@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.82.3](https://github.com/Altinn/altinn-components/compare/v0.82.2...v0.82.3) (2026-12-16)
+
+
+### Bug Fixes
+
+* **deps:** resolve ws, glob and minimatch audit findings ([#1532](https://github.com/Altinn/altinn-components/issues/1532)) ([48c8c03](https://github.com/Altinn/altinn-components/commit/48c8c03a6055591a0b1110d6d87a2000238f92ca))
+
 ## [0.82.2](https://github.com/Altinn/altinn-components/compare/v0.82.1...v0.82.2) (2026-12-14)
 
 
