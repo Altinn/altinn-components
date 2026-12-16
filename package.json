@@ -73,7 +73,7 @@
     "@vitest/coverage-v8": "^5.0.0",
     "axe-core": "^4.10.3",
     "axe-playwright": "^2.2.2",
-    "glob": "^13.0.6",
+    "glob": "^14.0.6",
     "lint-staged": "^17.0.0",
     "pixelmatch": "^7.1.0",
     "playwright": "^1.64.1",
@@ -103,10 +103,11 @@
       "esbuild"
     ],
     "overrides": {
-      "brace-expansion@^5": "^5.0.12",
       "source-map-js@^1": "^1.2.2",
       "vite-plugin-dts>@microsoft/api-extractor": "-",
-      "unplugin-dts>@microsoft/api-extractor": "-"
+      "unplugin-dts>@microsoft/api-extractor": "-",
+      "@joshwooding/vite-plugin-react-docgen-typescript>glob": "^14.0.6",
+      "ws@^8": "^8.23.0"
     }
   },
   "repository": {
