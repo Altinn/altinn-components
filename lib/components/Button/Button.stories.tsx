@@ -13,7 +13,7 @@ const meta = {
 } satisfies Meta<typeof Button>;
 
 const sizes = ['xs', 'sm', 'md', 'lg'] as ButtonSize[];
-const variants = ['solid', 'tinted', 'outline', 'ghost'] as ButtonVariant[];
+const variants = ['solid', 'tinted', 'outline', 'ghost', 'subtle'] as ButtonVariant[];
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -34,6 +34,9 @@ export const Variants = (args: Story) => {
       </Button>
       <Button {...args} variant="ghost">
         Ghost
+      </Button>
+      <Button {...args} variant="subtle">
+        Subtle
       </Button>
     </ButtonGroup>
   );

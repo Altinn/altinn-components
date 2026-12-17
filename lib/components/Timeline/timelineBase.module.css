@@ -50,6 +50,10 @@
   transition: border-color 500ms ease-out;
 }
 
+.border[data-color-variant="base"] {
+  border-color: var(--ds-color-base-default);
+}
+
 .border[data-variant="hidden"] {
   display: none;
 }
