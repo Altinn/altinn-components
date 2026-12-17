@@ -1,0 +1,10 @@
+var t=Object.defineProperty;var l=(e,a)=>t(e,"name",{value:a,configurable:!0});import{a8 as n}from"./iframe-NUgjkEfS.js";import{F as s}from"./Field-D7-sn36u.js";import{I as m}from"./Input-Cg0dN_Xx.js";import{L as o}from"./Label-BJkq0EFz.js";const u=l(({size:e,color:a,label:r,...i})=>n.jsxs(s,{size:e,color:a,children:[n.jsx(m,{...i,type:"checkbox"}),!!r&&n.jsx(o,{children:r})]}),"Checkbox");u.__docgenInfo={description:"",methods:[],displayName:"Checkbox",props:{size:{required:!1,tsType:{name:"union",raw:"'xs' | 'sm' | 'md' | 'lg'",elements:[{name:"literal",value:"'xs'"},{name:"literal",value:"'sm'"},{name:"literal",value:"'md'"},{name:"literal",value:"'lg'"}]},description:""},color:{required:!1,tsType:{name:"union",raw:`| 'inherit'
+| 'company'
+| 'person'
+| 'neutral'
+| 'success'
+| 'warning'
+| 'error'
+| 'danger'
+| 'info'
+| 'alert'`,elements:[{name:"literal",value:"'inherit'"},{name:"literal",value:"'company'"},{name:"literal",value:"'person'"},{name:"literal",value:"'neutral'"},{name:"literal",value:"'success'"},{name:"literal",value:"'warning'"},{name:"literal",value:"'error'"},{name:"literal",value:"'danger'"},{name:"literal",value:"'info'"},{name:"literal",value:"'alert'"}]},description:""}}};export{u as C};
