@@ -1,11 +1,15 @@
 import { MenuElipsisHorizontalIcon } from '@navikt/aksel-icons';
 import { useEffect, useId, useMemo, useRef } from 'react';
+import { useIsDesktop } from '../../hooks/useIsDesktop.ts';
 import { Button } from '../Button';
 import { Dropdown, type DropdownProps } from '../Dropdown';
+import { DsDialog } from '../DsComponents';
 import { Menu, type MenuItemColor, type MenuProps } from '../Menu';
 import { useDropdownMenuController } from '../Menu/useDropdownMenuController.tsx';
 import { useRootContext } from '../RootProvider';
 import { Tooltip } from '../Tooltip';
+import { Heading } from '../Typography';
+import styles from './contextMenu.module.css';
 
 export interface ContextMenuProps extends MenuProps {
   id?: string;
@@ -13,7 +17,7 @@ export interface ContextMenuProps extends MenuProps {
   title?: string;
   /** What the menu belongs to, added to the button name: «Åpne meny: Skattemelding 2024». */
   label?: string;
-  /** Heading of the full screen menu below desktop width. Default `label`, else «Meny». */
+  /** Heading of the bottom sheet below desktop width. Default `label`, else «Meny». */
   heading?: string;
   placement?: DropdownProps['placement'];
   /**
@@ -24,6 +28,11 @@ export interface ContextMenuProps extends MenuProps {
   color?: MenuItemColor;
 }
 
+/**
+ * A dropdown next to the button on desktop.
+ * Below desktop width, a bottom sheet (Designsystemet's Dialog with `placement="bottom"`) with a heading and a close button.
+ * In the sheet the actions are a plain list of buttons, reached with Tab, without arrow keys.
+ */
 export const ContextMenu = ({
   groups = {},
   items,
@@ -35,15 +44,17 @@ export const ContextMenu = ({
   placement = 'right',
   'aria-label': ariaLabel,
 }: ContextMenuProps) => {
-  /** Full screen with a heading and a close button below desktop width, like the toolbar filters. */
+  /** `drawer-dropdown` makes the button open a dialog below desktop width. */
   const ctrl = useDropdownMenuController({ id, popup: 'menu', variant: 'drawer-dropdown' });
+  const isDesktop = useIsDesktop();
   const { languageCode } = useRootContext();
   const texts = getTexts(languageCode);
   const triggerName = title || texts.title;
-  const dropdownTitle = heading || label || texts.heading;
+  const sheetHeading = heading || label || texts.heading;
   /** The tooltip script rewrites aria-label unless it equals the tooltip, so the full name uses aria-labelledby. */
   const fullName = ariaLabel ?? (label ? `${triggerName}: ${label}` : undefined);
   const nameId = useId();
+  const headingId = useId();
 
   const prevOpenRef = useRef(ctrl.open);
   useEffect(() => {
@@ -82,40 +93,70 @@ export const ContextMenu = ({
     }));
   }, [items, ctrl]);
 
+  const trigger = (
+    <Tooltip content={ctrl.open ? '' : triggerName}>
+      <Button
+        ref={ctrl.triggerRef as React.Ref<HTMLButtonElement>}
+        icon
+        variant="ghost"
+        rounded
+        size="xs"
+        aria-label={triggerName}
+        aria-labelledby={fullName ? nameId : undefined}
+        onClick={() => ctrl.toggleMenu()}
+        onPointerDown={onTriggerPointerDown}
+        onPointerCancel={onTriggerPointerCancel}
+        {...ctrl.triggerProps}
+        color={color}
+      >
+        <MenuElipsisHorizontalIcon aria-hidden="true" />
+        {fullName && (
+          <span id={nameId} className="ds-sr-only">
+            {fullName}
+          </span>
+        )}
+      </Button>
+    </Tooltip>
+  );
+
+  if (!isDesktop) {
+    return (
+      <div id={`${ctrl.menuId}-root`} className={styles.root}>
+        {trigger}
+        <DsDialog
+          id={ctrl.panelId}
+          placement="bottom"
+          closedby="any"
+          open={ctrl.open}
+          onClose={() => ctrl.setOpen(false)}
+          closeButton={texts.close}
+          aria-labelledby={headingId}
+          className={styles.sheet}
+          data-color={color}
+        >
+          <DsDialog.Block>
+            <Heading id={headingId} size="md" maxRows={2}>
+              {sheetHeading}
+            </Heading>
+          </DsDialog.Block>
+          <DsDialog.Block className={styles.body}>
+            <Menu groups={groups} items={itemsWithToggle} maxLevels={1} open={ctrl.open} a11yMode="list" />
+          </DsDialog.Block>
+        </DsDialog>
+      </div>
+    );
+  }
+
   return (
     <Dropdown
       backdrop={false}
       color={color}
-      trigger={
-        <Tooltip content={ctrl.open ? '' : triggerName}>
-          <Button
-            ref={ctrl.triggerRef as React.Ref<HTMLButtonElement>}
-            icon
-            variant="ghost"
-            rounded
-            size="xs"
-            aria-label={triggerName}
-            aria-labelledby={fullName ? nameId : undefined}
-            onClick={() => ctrl.toggleMenu()}
-            onPointerDown={onTriggerPointerDown}
-            onPointerCancel={onTriggerPointerCancel}
-            {...ctrl.triggerProps}
-            color={color}
-          >
-            <MenuElipsisHorizontalIcon aria-hidden="true" />
-            {fullName && (
-              <span id={nameId} className="ds-sr-only">
-                {fullName}
-              </span>
-            )}
-          </Button>
-        </Tooltip>
-      }
+      trigger={trigger}
       open={ctrl.open}
       onClose={() => ctrl.setOpen(false)}
-      title={dropdownTitle}
       placement={placement}
       {...ctrl.dropdownProps}
+      variant="dropdown"
     >
       <Menu
         groups={groups}
@@ -139,16 +180,19 @@ const getTexts = (languageCode: string | undefined) => {
       return {
         title: 'Åpne meny',
         heading: 'Meny',
+        close: 'Lukk',
       };
     case 'nn':
       return {
         title: 'Opne meny',
         heading: 'Meny',
+        close: 'Lukk',
       };
     default:
       return {
         title: 'Open menu',
         heading: 'Menu',
+        close: 'Close',
       };
   }
 };
