@@ -212,6 +212,19 @@ export const BottomSheetOnMobile: Story = {
     await waitFor(() => expect(fallback()).toHaveAttribute('aria-expanded', 'false'));
     await waitFor(() => expect(fallback()).toHaveFocus());
     // A synthetic Escape does not reach the native dialog, so Escape is not checked here.
+
+    // Safari doesn't focus a button when it is pressed, so focus stays on a container such as <main>,
+    // and the dialog gives focus back to that container when it closes. Focus still returns to «…».
+    canvasElement.tabIndex = -1;
+    canvasElement.focus();
+    button().click();
+    const safariSheet = await findSheet('Skattemelding 2024');
+    await expect(button()).not.toHaveFocus();
+    within(safariSheet)
+      .getByRole('button', { name: /^(Lukk|Close)$/ })
+      .click();
+    await waitFor(() => expect(button()).toHaveFocus());
+    canvasElement.removeAttribute('tabindex');
   },
 };
 
