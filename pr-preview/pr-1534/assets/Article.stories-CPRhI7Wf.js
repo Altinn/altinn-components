@@ -1,0 +1,47 @@
+var p=Object.defineProperty;var i=(r,t)=>p(r,"name",{value:t,configurable:!0});import{a8 as e,D as g,k as f,j as v,c as u}from"./iframe-vf5ixicp.js";import{s as k}from"./skatt-Eb53q4vT.js";import{A as h}from"./Article-CDUkU0pr.js";import{M as b,a as S,S as x}from"./Metadata-Bkk6z_Lg.js";import{S as j}from"./ClockDashed-6ExzCDgR.js";import{S as a}from"./Section-CR1yofhd.js";import{T as o}from"./Typography-BISKs74B.js";import{A as y}from"./ArticleContact-BrpV7gf4.js";import{B as A}from"./BreadcrumbsLink-DwjLehyx.js";import{A as C}from"./ArticleHeader-BLqA9zC0.js";import{D}from"./Divider-dVwH1D-L.js";import"./preload-helper-Cc2_yIPf.js";import"./Flex-0ngLpnct.js";import"./MetaItem-CTovplX_.js";import"./ProgressIcon-B-AxofYu.js";import"./Avatar-UlxDFEq5.js";import"./AvatarGroup-lXNRonnv.js";import"./Tooltip-wLb_8Axd.js";import"./useHighlightedText-C53LbO-a.js";import"./Heading-BHNG5YII.js";import"./ButtonLabel-BdoTVvvP.js";import"./ButtonGroup-DgKdrCLj.js";import"./ArrowRight-GA0CH-Eh.js";const l=i(({summary:r,children:t})=>e.jsxs(g,{style:{fontSize:"1.125rem"},children:[e.jsx(f,{children:r}),e.jsx(v,{children:t})]}),"PageDetails");l.__docgenInfo={description:"",methods:[],displayName:"PageDetails",props:{summary:{required:!0,tsType:{name:"string"},description:""},children:{required:!0,tsType:{name:"ReactNode"},description:""}}};const d=i(({items:r})=>e.jsx(a,{children:r?.map(t=>{const{id:s,title:m,children:c}=t;return e.jsx(l,{summary:m,children:e.jsx(o,{children:c})},s)})}),"AccordionSection");d.__docgenInfo={description:"",methods:[],displayName:"AccordionSection",props:{items:{required:!1,tsType:{name:"Array",elements:[{name:"AccordionItemProps"}],raw:"AccordionItemProps[]"},description:""}}};const E={title:"Page/Article",parameters:{},args:{breadcrumbs:[{label:"Forside"},{label:"Seksjon"},{label:"Side"}],title:"Sidetittel",owner:k,sections:[{id:"1",title:"Section 1",children:"Children 1"},{id:"2",title:"Section 2",children:"Children 2"},{id:"3",title:"Section 3",children:"Children 3"}]}},n=i(()=>{const{breadcrumbs:r,title:t,sections:s}=E.args;return e.jsxs(h,{children:[e.jsx(A,{items:r}),e.jsx(C,{title:t,children:e.jsx(o,{children:e.jsx("p",{children:"Skjemaet brukes til å melde fra om at du tar ansvar for gravferden etter et dødsfall. Det skal fylles ut av en nær etterlatt, som ektefelle, barn eller foreldre. Ved kremasjon og askespredning må Statsforvalterens tillatelse vedlegges."})})}),e.jsxs(a,{align:"start",spacing:4,children:[e.jsx(D,{}),e.jsx(b,{variant:"list",size:"sm",items:[{icon:j,label:"Frist: 11. mai 2024"},{icon:S,label:"Behandlingstid: 14 dager"},{icon:x,label:"Gebyr: 500 kroner"}]}),e.jsx(u,{children:"Endre og levere aksjonærregisteroppgaven"})]}),e.jsx(d,{items:s}),e.jsx(y,{title:"Står du fast?",items:[{label:"Chat med en veileder"},{label:"Ring 75 00 60 00"},{label:"Skriv til Altinn"}],children:e.jsx("p",{children:"Spør et ekte menneske i Norge.no sin brukerservice. Vi hjelper deg med å finne frem i det offentlige, bruke innboksen og gi fullmakter til andre. Åpningstider på telefon og chat er hverdager 08.00-15.30. Hvis du skriver til oss svarer vi vanligvis innen en virkedag."})})]})},"Service");n.__docgenInfo={description:"",methods:[],displayName:"Service"};const Z=["Service"];n.parameters={...n.parameters,docs:{...n.parameters?.docs,source:{originalSource:`() => {
+  const {
+    breadcrumbs,
+    title,
+    sections
+  } = meta.args;
+  return <Article>
+      <Breadcrumbs items={breadcrumbs} />
+      <ArticleHeader title={title}>
+        <Typography>
+          <p>
+            Skjemaet brukes til å melde fra om at du tar ansvar for gravferden etter et dødsfall. Det skal fylles ut av
+            en nær etterlatt, som ektefelle, barn eller foreldre. Ved kremasjon og askespredning må Statsforvalterens
+            tillatelse vedlegges.
+          </p>
+        </Typography>
+      </ArticleHeader>
+      <Section align="start" spacing={4}>
+        <Divider />
+        <Metadata variant="list" size="sm" items={[{
+        icon: ClockDashedIcon,
+        label: 'Frist: 11. mai 2024'
+      }, {
+        icon: HourglassIcon,
+        label: 'Behandlingstid: 14 dager'
+      }, {
+        icon: CardIcon,
+        label: 'Gebyr: 500 kroner'
+      }]} />
+        <Button>Endre og levere aksjonærregisteroppgaven</Button>
+      </Section>
+      <AccordionSection items={sections} />
+      <ArticleContact title="Står du fast?" items={[{
+      label: 'Chat med en veileder'
+    }, {
+      label: 'Ring 75 00 60 00'
+    }, {
+      label: 'Skriv til Altinn'
+    }]}>
+        <p>
+          Spør et ekte menneske i Norge.no sin brukerservice. Vi hjelper deg med å finne frem i det offentlige, bruke
+          innboksen og gi fullmakter til andre. Åpningstider på telefon og chat er hverdager 08.00-15.30. Hvis du
+          skriver til oss svarer vi vanligvis innen en virkedag.
+        </p>
+      </ArticleContact>
+    </Article>;
+}`,...n.parameters?.docs?.source}}};export{n as Service,Z as __namedExportsOrder,E as default};
