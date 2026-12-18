@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.83.0](https://github.com/Altinn/altinn-components/compare/v0.82.3...v0.83.0) (2026-12-18)
+
+
+### Features
+
+* **Button:** add subtle Button variant ([#1528](https://github.com/Altinn/altinn-components/issues/1528)) ([44acfb6](https://github.com/Altinn/altinn-components/commit/44acfb6db1970b892d472a4ae699a577df4a3394))
+* **Timeline:** add variant as prop for Timeline component ([#1531](https://github.com/Altinn/altinn-components/issues/1531)) ([d4494de](https://github.com/Altinn/altinn-components/commit/d4494de10e66bd18bb9e8c31d208275ffb0db658))
+
+
+### Miscellaneous Chores
+
+* **deps:** update dependency vite to v7.3.8 [security] ([#1540](https://github.com/Altinn/altinn-components/issues/1540)) ([c9de120](https://github.com/Altinn/altinn-components/commit/c9de12034f431762c81326a4f39c41feef7f77d4))
+* **Dialog:** use new subtle button for SeenByLogButton and MetaItem ([#1529](https://github.com/Altinn/altinn-components/issues/1529)) ([ffb5cd5](https://github.com/Altinn/altinn-components/commit/ffb5cd5ac4b77161eca685fa1fddc6930cfb75ed))
+
 ## [0.82.3](https://github.com/Altinn/altinn-components/compare/v0.82.2...v0.82.3) (2026-12-16)
 
 
