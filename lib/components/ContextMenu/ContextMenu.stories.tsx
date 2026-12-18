@@ -122,6 +122,112 @@ export const Default: Story = {
   },
 };
 
+/**
+ * Below desktop width the menu opens as a bottom sheet (Designsystemet's Dialog) with a heading and a close button.
+ * The actions are a plain list of buttons, reached with Tab, without arrow keys.
+ */
+export const BottomSheetOnMobile: Story = {
+  globals: {
+    viewport: { value: 'mobile1' },
+  },
+  // storycap captures after the viewport has been reset, so a baseline here would show the desktop rendering.
+  parameters: { screenshot: { skip: true } },
+  render: (args: ContextMenuProps) => (
+    <List>
+      <ListItem
+        title="Heading from label"
+        controls={<ContextMenu {...args} id="menu-label" label="Skattemelding 2024" />}
+      />
+      <ListItem
+        title="Heading from heading"
+        controls={<ContextMenu {...args} id="menu-heading" label="Skattemelding 2024" heading="Valg for meldingen" />}
+      />
+      <ListItem title="Fallback heading" controls={<ContextMenu {...args} id="menu-fallback" />} />
+    </List>
+  ),
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const doc = canvasElement.ownerDocument;
+    const body = within(doc.body);
+    // The button is rendered anew when the menu opens and closes, so it is looked up each time.
+    const getButton = (id: string) => doc.getElementById(`${id}-trigger`) as HTMLElement;
+    // The sheet fades in from opacity 0, so it counts as hidden until its animation has finished.
+    const findSheet = async (name: string | RegExp) => {
+      const sheet = await body.findByRole('dialog', { name });
+      await Promise.all(sheet.getAnimations().map((animation) => animation.finished));
+      return sheet;
+    };
+
+    await expect(window.innerWidth).toBeLessThan(1024);
+
+    // The heading is the label, Tab moves between the actions, and the close button closes the sheet.
+    const button = () => getButton('menu-label');
+    await expect(button()).toHaveAttribute('aria-haspopup', 'dialog');
+    await userEvent.click(button());
+
+    const dialog = await findSheet('Skattemelding 2024');
+    await expect(dialog.tagName).toBe('DIALOG');
+    await expect(dialog.matches(':modal')).toBe(true);
+    await expect(dialog).toHaveAttribute('data-placement', 'bottom');
+    await expect(button()).toHaveAttribute('aria-controls', dialog.id);
+    await expect(within(dialog).getByRole('heading', { name: 'Skattemelding 2024' })).toBeVisible();
+
+    // A plain list of buttons: no menu roles, and no item marked as active.
+    await expect(within(dialog).queryByRole('menu')).toBeNull();
+    await expect(within(dialog).queryByRole('menuitem')).toBeNull();
+    await expect(within(dialog).getAllByRole('listitem')).toHaveLength(5);
+    await expect(within(dialog).getByRole('button', { name: 'Del og gi tilgang' })).toBeVisible();
+    await expect(dialog.querySelector('[data-active="true"]')).toBeNull();
+
+    // The dialog puts focus on its close button. Arrow keys do nothing, Tab moves to the first action.
+    const closeButton = within(dialog).getByRole('button', { name: /Lukk|Close/ });
+    await waitFor(() => expect(closeButton).toHaveFocus());
+    await userEvent.keyboard('{ArrowDown}');
+    await expect(closeButton).toHaveFocus();
+    await expect(dialog.querySelector('[data-active="true"]')).toBeNull();
+    await userEvent.tab();
+    await expect(within(dialog).getByRole('button', { name: 'Del og gi tilgang' })).toHaveFocus();
+
+    await userEvent.click(closeButton);
+    await waitFor(() => expect(button()).toHaveAttribute('aria-expanded', 'false'));
+    await expect(dialog.matches(':modal')).toBe(false);
+    await waitFor(() => expect(button()).toHaveFocus());
+
+    // `heading` overrides the label, and choosing an item closes the sheet.
+    const overridden = () => getButton('menu-heading');
+    await userEvent.click(overridden());
+    const overriddenDialog = await findSheet('Valg for meldingen');
+    await userEvent.click(within(overriddenDialog).getByText('Flytt til arkiv'));
+    await waitFor(() => expect(overridden()).toHaveAttribute('aria-expanded', 'false'));
+    await expect(overriddenDialog.matches(':modal')).toBe(false);
+
+    // Without a label or heading, the heading is «Meny», and a tap on the dimmed page above the sheet closes it.
+    const fallback = () => getButton('menu-fallback');
+    await userEvent.click(fallback());
+    const fallbackDialog = await findSheet(/^(Meny|Menu)$/);
+    const abovePanel = { clientX: 10, clientY: 10 };
+    await userEvent.pointer([
+      { keys: '[MouseLeft>]', target: fallbackDialog, coords: abovePanel },
+      { keys: '[/MouseLeft]', target: fallbackDialog, coords: abovePanel },
+    ]);
+    await waitFor(() => expect(fallback()).toHaveAttribute('aria-expanded', 'false'));
+    await waitFor(() => expect(fallback()).toHaveFocus());
+    // A synthetic Escape does not reach the native dialog, so Escape is not checked here.
+
+    // Safari doesn't focus a button when it is pressed, so focus stays on a container such as <main>,
+    // and the dialog gives focus back to that container when it closes. Focus still returns to «…».
+    canvasElement.tabIndex = -1;
+    canvasElement.focus();
+    button().click();
+    const safariSheet = await findSheet('Skattemelding 2024');
+    await expect(button()).not.toHaveFocus();
+    within(safariSheet)
+      .getByRole('button', { name: /^(Lukk|Close)$/ })
+      .click();
+    await waitFor(() => expect(button()).toHaveFocus());
+    canvasElement.removeAttribute('tabindex');
+  },
+};
+
 export const ListControls: Story = {
   render: (args: ContextMenuProps) => (
     <List>
