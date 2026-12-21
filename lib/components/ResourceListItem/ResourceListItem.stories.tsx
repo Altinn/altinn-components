@@ -84,7 +84,7 @@ export const Default: Story = {
         badge={{ label: 'New', color: 'success', theme: 'base' }}
         controls={
           <Button variant="ghost" size="sm" onClick={() => alert('Edit')}>
-            <PencilIcon />
+            <PencilIcon aria-hidden="true" />
             <span>Edit</span>
           </Button>
         }

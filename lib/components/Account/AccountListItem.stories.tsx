@@ -83,7 +83,7 @@ export const Expanded: Story = {
             onClick: () => alert('Org nr. ble kopiert'),
             controls: (
               <Button as="div" size="xs" variant="ghost">
-                <FilesIcon />
+                <FilesIcon aria-hidden="true" />
                 <span>Kopier org. nr</span>
               </Button>
             ),
