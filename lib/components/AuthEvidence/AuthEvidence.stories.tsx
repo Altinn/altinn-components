@@ -164,7 +164,7 @@ export const ResourceExtended: Story = {
         variant: 'default',
         controls: (
           <Button variant="ghost" size="xs">
-            <PlusIcon />
+            <PlusIcon aria-hidden="true" />
             <span>Be om tilgang</span>
           </Button>
         ),
@@ -214,7 +214,7 @@ export const InstanceExtended: Story = {
         variant: 'default',
         controls: (
           <Button variant="ghost" size="xs">
-            <PlusIcon />
+            <PlusIcon aria-hidden="true" />
             <span>Be om tilgang</span>
           </Button>
         ),
@@ -227,7 +227,7 @@ export const InstanceExtended: Story = {
         title: 'Endring av navn (RF-1453)',
         controls: (
           <Button variant="ghost" size="xs">
-            <PlusIcon />
+            <PlusIcon aria-hidden="true" />
             <span>Be om tilgang</span>
           </Button>
         ),

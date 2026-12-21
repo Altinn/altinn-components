@@ -86,19 +86,19 @@ export const Sizes = (args: Story) => {
 export const Icons = (args: Story) => {
   return (
     <ButtonGroup>
-      <Button {...args} icon>
-        <XMarkIcon />
+      <Button {...args} icon aria-label="Close">
+        <XMarkIcon aria-hidden="true" />
       </Button>
-      <Button {...args} icon rounded>
-        <XMarkIcon />
+      <Button {...args} icon rounded aria-label="Close">
+        <XMarkIcon aria-hidden="true" />
       </Button>
       <Button {...args}>
-        <PencilIcon />
+        <PencilIcon aria-hidden="true" />
         <span>Button</span>
       </Button>
       <Button {...args}>
         <span>Button</span>
-        <ArrowRightIcon />
+        <ArrowRightIcon aria-hidden="true" />
       </Button>
     </ButtonGroup>
   );
@@ -132,22 +132,22 @@ export const Specimens = (args: Story) => {
                     columnGap: '1rem',
                   }}
                 >
-                  <Button {...args} variant={variant} size={size} icon>
-                    <XMarkIcon />
+                  <Button {...args} variant={variant} size={size} icon aria-label="Close">
+                    <XMarkIcon aria-hidden="true" />
                   </Button>
-                  <Button {...args} variant={variant} size={size} rounded icon>
-                    <XMarkIcon />
+                  <Button {...args} variant={variant} size={size} rounded icon aria-label="Close">
+                    <XMarkIcon aria-hidden="true" />
                   </Button>
                   <Button {...args} variant={variant} size={size}>
                     Button
                   </Button>
                   <Button {...args} variant={variant} size={size}>
-                    <ArrowLeftIcon />
+                    <ArrowLeftIcon aria-hidden="true" />
                     <span>Button</span>
                   </Button>
                   <Button {...args} variant={variant} size={size}>
                     <span>Button</span>
-                    <ArrowRightIcon />
+                    <ArrowRightIcon aria-hidden="true" />
                   </Button>
                   <Button {...args} loading={true} variant={variant} size={size}>
                     Loading ...

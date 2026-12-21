@@ -53,22 +53,22 @@ export const Toolbar = () => {
     <ButtonGroup size="xs">
       <Button>
         <span>Menu</span>
-        <ChevronUpDownIcon />
+        <ChevronUpDownIcon aria-hidden="true" />
       </Button>
       <SearchField placeholder="Search" />
       <ButtonGroup connected variant="tinted">
         <Button variant="tinted">Filter</Button>
         <ButtonGroupDivider variant="tinted" />
-        <Button variant="tinted">
-          <XMarkIcon />
+        <Button variant="tinted" aria-label="Clear filter">
+          <XMarkIcon aria-hidden="true" />
         </Button>
       </ButtonGroup>
       <Button variant="outline">
-        <PlusIcon />
+        <PlusIcon aria-hidden="true" />
         <span>Add</span>
       </Button>
       <Button variant="ghost">
-        <BookmarkIcon />
+        <BookmarkIcon aria-hidden="true" />
         <span>Save</span>
       </Button>
     </ButtonGroup>
