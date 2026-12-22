@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.83.1](https://github.com/Altinn/altinn-components/compare/v0.83.0...v0.83.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **Toolbar:** keep focus in filters and use Tab on small screens ([#1544](https://github.com/Altinn/altinn-components/issues/1544)) ([76d385e](https://github.com/Altinn/altinn-components/commit/76d385e4dc436d32ea8c3c2239128c2dd7eae17e))
+
 ## [0.83.0](https://github.com/Altinn/altinn-components/compare/v0.82.3...v0.83.0) (2026-12-22)
 
 
