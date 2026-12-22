@@ -6,6 +6,20 @@ import { inboxFilters } from './inboxFilters';
 export const useInboxFilter = ({ filters = inboxFilters, defaultFilterState = {} }) => {
   const [filterState, setFilterState] = useState<ToolbarFilterProps['filterState']>(defaultFilterState);
 
+  /**
+   * Arbeidsflate keeps the values in the URL, so unticking the last one removes the filter while it is open.
+   * A filter that was just added has no values yet, and stays.
+   */
+  const onFilterStateChange: ToolbarFilterProps['onFilterStateChange'] = (next) => {
+    const emptied = filters
+      .filter(({ name, items }) => {
+        const names = [name, ...items.map((item) => item.name ?? name)];
+        return names.some((key) => filterState?.[key]?.length) && !names.some((key) => next[key]?.length);
+      })
+      .map(({ name }) => name);
+    setFilterState(Object.fromEntries(Object.entries(next).filter(([name]) => !emptied.includes(name))));
+  };
+
   const getSeenByFilterLabel = () => {
     const values = filterState?.seenBy || [];
     const count = values?.length;
@@ -110,7 +124,7 @@ export const useInboxFilter = ({ filters = inboxFilters, defaultFilterState = {}
       };
     }),
     filterState,
-    onFilterStateChange: setFilterState,
+    onFilterStateChange,
     getFilterLabel: getFilterLabel as ToolbarFilterProps['getFilterLabel'],
   };
 };

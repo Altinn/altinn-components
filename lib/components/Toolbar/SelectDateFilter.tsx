@@ -41,7 +41,8 @@ export const SelectDateFilter = ({
     const raf = requestAnimationFrame(() => {
       const target = datepickerOpen
         ? datepickerRef.current?.querySelector<HTMLElement>('button, input')
-        : rootRef.current?.querySelector<HTMLElement>('[data-menu-focus]');
+        : // The list takes focus when it has arrow keys, otherwise the first item.
+          rootRef.current?.querySelector<HTMLElement>('[data-menu-focus], [data-id]');
       target?.focus({ preventScroll: true });
     });
     return () => cancelAnimationFrame(raf);
