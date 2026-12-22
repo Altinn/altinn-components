@@ -1,0 +1,16 @@
+.root {
+  position: relative;
+  display: inline-block;
+}
+
+/* Designsystemet's Dialog places the sheet at the bottom, dims the page and animates it in. */
+.sheet {
+  /* List item controls set nowrap, and the dialog inherits it. */
+  white-space: normal;
+  text-align: start;
+}
+
+.body {
+  padding: var(--ds-size-2);
+  padding-block-end: max(var(--ds-size-2), env(safe-area-inset-bottom));
+}

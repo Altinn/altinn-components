@@ -65,7 +65,15 @@ div.item[data-variant="tinted"] {
 }
  */
 
-.item:hover,
+/* Touch screens keep hover where the last tap was, which would highlight whatever opens under the finger */
+@media (hover: hover) and (pointer: fine) {
+  .item:hover {
+    background-color: var(--dsc-item-background--hover);
+    cursor: var(--dsc-item-hover-pointer);
+  }
+}
+
+.item:active,
 .item[data-active="true"] {
   background-color: var(--dsc-item-background--hover);
   cursor: var(--dsc-item-hover-pointer);
