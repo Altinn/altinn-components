@@ -31,11 +31,13 @@ interface UseFilterProps {
   filters: FilterProps[];
   filterState?: FilterState;
   onFilterStateChange?: (state: FilterState) => void;
+  /** Name of the open filter. It stays while it is open, also without values, so focus is not lost. */
+  openName?: string;
 }
 
 const getFilterId = (name: string, id?: string) => id || `toolbar-filter-${name}`;
 
-export const useFilter = ({ filters = [], filterState, onFilterStateChange }: UseFilterProps) => {
+export const useFilter = ({ filters = [], filterState, onFilterStateChange, openName }: UseFilterProps) => {
   const applicableFilterState = filterState || {};
   const changeFilterState = typeof onFilterStateChange === 'function' ? onFilterStateChange : () => {};
 
@@ -65,7 +67,7 @@ export const useFilter = ({ filters = [], filterState, onFilterStateChange }: Us
 
     setVisibleFilterNames((prev) => {
       const next = [
-        ...prev.filter((name) => externallyVisible.includes(name)),
+        ...prev.filter((name) => externallyVisible.includes(name) || name === openName),
         ...externallyVisible.filter((name) => !prev.includes(name)),
       ];
       if (next.length === prev.length && next.every((name, i) => name === prev[i])) {
@@ -73,7 +75,7 @@ export const useFilter = ({ filters = [], filterState, onFilterStateChange }: Us
       }
       return next;
     });
-  }, [filters, applicableFilterState]);
+  }, [filters, applicableFilterState, openName]);
 
   /** Values of radio options sharing a name, which checkboxes under that name replace. */
   const radioValuesFor = (name: string) =>

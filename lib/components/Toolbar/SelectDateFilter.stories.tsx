@@ -70,6 +70,37 @@ export const CustomName = () => {
   );
 };
 
+/** Below desktop width there are no arrow keys, so focus goes to the first item when the date form closes. */
+export const FocusFollowsTheViewOnMobile = {
+  globals: {
+    viewport: { value: 'mobile1' },
+  },
+  parameters: { screenshot: { skip: true } },
+  render: () => <Datepicker />,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const canvas = within(canvasElement);
+    const doc = canvasElement.ownerDocument;
+    expect(window.innerWidth).toBeLessThan(1024);
+
+    await userEvent.click(await canvas.findByRole('button', { name: 'Dato ...: Tid' }));
+    const dialog = await within(doc.body).findByRole('dialog', { name: 'Dato ...' });
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Spesifiser dato ...' }));
+    const back = await within(dialog).findByRole('button', { name: 'Tilbake' });
+    await waitFor(() => expect(back).toHaveFocus());
+
+    // Focus moves while Enter is still down, and releasing it should not choose the first item.
+    const user = userEvent.setup();
+    await user.keyboard('{Enter>}');
+    await waitFor(() => {
+      const [firstItem] = within(dialog).getAllByRole('listitem');
+      expect(firstItem.contains(doc.activeElement)).toBe(true);
+    });
+    await user.keyboard('{/Enter}');
+    expect(dialog.matches(':modal')).toBe(true);
+    expect(dialog.querySelector('[aria-current]')).toBeNull();
+  },
+};
+
 export const FocusFollowsTheView = {
   parameters: { screenshot: { skip: true } },
   render: () => <Datepicker />,
