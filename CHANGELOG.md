@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.83.2](https://github.com/Altinn/altinn-components/compare/v0.83.1...v0.83.2) (2026-12-24)
+
+
+### Bug Fixes
+
+* **deps:** override semver to patched versions ([#1546](https://github.com/Altinn/altinn-components/issues/1546)) ([80421ff](https://github.com/Altinn/altinn-components/commit/80421ffb6d8784609a5ffe34bc37f0f7b895c477))
+
 ## [0.83.1](https://github.com/Altinn/altinn-components/compare/v0.83.0...v0.83.1) (2026-12-22)
 
 
