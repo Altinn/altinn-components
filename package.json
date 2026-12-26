@@ -108,7 +108,7 @@
       "source-map-js@^1": "^1.2.2",
       "vite-plugin-dts>@microsoft/api-extractor": "-",
       "unplugin-dts>@microsoft/api-extractor": "-",
-      "@joshwooding/vite-plugin-react-docgen-typescript>glob": "^14.0.6",
+      "@joshwooding/vite-plugin-react-docgen-typescript>glob": "^15.0.0",
       "ws@^8": "^8.23.0"
     }
   },
