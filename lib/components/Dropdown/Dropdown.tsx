@@ -85,8 +85,16 @@ const getFocusable = (root: HTMLElement) => {
     });
 };
 
-const supportsTopLayer = () =>
-  typeof HTMLElement !== 'undefined' && typeof HTMLElement.prototype.showPopover === 'function';
+/** Native popovers only. The polyfill in Snackbar adds `showPopover`, but not the top layer. */
+const supportsPopover = () =>
+  typeof HTMLElement !== 'undefined' &&
+  typeof HTMLElement.prototype.showPopover === 'function' &&
+  typeof CSS !== 'undefined' &&
+  CSS.supports?.('selector(:popover-open)') === true;
+
+/** Checked on its own, since browsers got `<dialog>` before popovers. */
+const supportsDialog = () =>
+  typeof HTMLDialogElement !== 'undefined' && typeof HTMLDialogElement.prototype.showModal === 'function';
 
 const supportsAnchorPositioning = () => typeof CSS !== 'undefined' && CSS.supports?.('anchor-name', '--a') === true;
 
@@ -137,9 +145,11 @@ export const Dropdown = ({
   const panelId = `${id}-panel`;
   const titleId = `${id}-title`;
 
-  const canUseTopLayer = useBrowserSupports(supportsTopLayer);
+  const canUsePopover = useBrowserSupports(supportsPopover);
+  const canUseDialog = useBrowserSupports(supportsDialog);
   /** Modal: native `<dialog>` with `showModal()`. Otherwise a `popover`. */
-  const isNativeDialog = isModal && canUseTopLayer;
+  const isNativeDialog = isModal && canUseDialog;
+  const canUseTopLayer = isNativeDialog || canUsePopover;
   /** Pinned triggers get a fixed panel, anchored where supported. Others get a panel absolute to the page. */
   const canAnchor = useBrowserSupports(supportsAnchorPositioning) && canUseTopLayer;
   const anchorName = `--dropdown-${useId().replace(/[^\w-]/g, '')}`;
