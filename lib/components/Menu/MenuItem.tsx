@@ -135,15 +135,19 @@ export const MenuItem = ({
   const describedBy = [countId, descriptionId, badgeId].filter(Boolean).join(' ') || undefined;
 
   const isOption = role === 'option';
+  /** A single choice in a plain list */
+  const isChoiceButton = a11yMode === 'list' && checkableType === 'radio';
   const isCheckableRole =
     role === 'radio' ||
     role === 'checkbox' ||
     role === 'menuitemradio' ||
     role === 'menuitemcheckbox' ||
+    isChoiceButton ||
     (isOption && typeof checked === 'boolean');
 
   if (isCheckableRole) {
-    const isRadio = role === 'radio' || role === 'menuitemradio' || (isOption && checkableType === 'radio');
+    const isRadio =
+      isChoiceButton || role === 'radio' || role === 'menuitemradio' || (isOption && checkableType === 'radio');
     const checkedIcon = isRadio ? RadioCheckedIcon : CheckboxCheckedIcon;
     const uncheckedIcon = isRadio ? RadioUncheckedIcon : CheckboxUncheckedIcon;
     const applicableIcon = icon || (checked ? checkedIcon : uncheckedIcon);
@@ -161,17 +165,24 @@ export const MenuItem = ({
         data-active={active}
         role={role}
         aria-disabled={disabled}
-        aria-checked={isOption ? undefined : Boolean(checked)}
+        aria-checked={isOption || isChoiceButton ? undefined : Boolean(checked)}
+        aria-current={isChoiceButton && checked ? 'true' : undefined}
         aria-selected={isOption ? Boolean(checked) : undefined}
         data-selected={checked}
         aria-label={title}
         aria-describedby={describedBy}
         title={htmlTitle}
         data-testid={dataTestId}
+        // Like a native button: Enter on key down, Space on key up. With tabIndex -1 the list handles both.
+        onKeyDown={(e: KeyboardEvent) => {
+          if (disabled || tabIndex === -1 || e.target !== e.currentTarget) return;
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          e.preventDefault();
+          if (e.key === 'Enter' && !e.repeat) onClick?.();
+        }}
         onKeyUp={(e: KeyboardEvent) => {
           if (disabled) return;
-          // With tabIndex -1 the list handles Enter.
-          tabIndex !== -1 && e.target === e.currentTarget && e.key === 'Enter' && onClick?.();
+          tabIndex !== -1 && e.target === e.currentTarget && e.key === ' ' && onClick?.();
           onKeyPress?.(e);
         }}
         onClick={disabled ? undefined : onClick}

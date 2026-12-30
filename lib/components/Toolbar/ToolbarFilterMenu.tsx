@@ -1,4 +1,5 @@
 import type { ElementType } from 'react';
+import { useIsDesktop } from '../../hooks/useIsDesktop.ts';
 import type { ButtonProps } from '../Button';
 import { Dropdown, type DropdownProps } from '../Dropdown';
 import { Menu } from '../Menu';
@@ -53,8 +54,11 @@ export const ToolbarFilterMenu = ({
   variant: customVariant,
   dropdownSize = 'sm',
 }: ToolbarFilterMenuProps) => {
+  const isDesktop = useIsDesktop();
+  /** Below desktop width it is a plain list with Tab and no arrow keys, as in ContextMenu. Search keeps the arrow keys. */
+  const isPlainList = !isDesktop && !searchable;
+  const a11yMode = searchable ? 'combobox' : isPlainList ? 'list' : 'listbox';
   /** With a search field or a custom filter, the panel is a dialog. */
-  const a11yMode = searchable ? 'combobox' : 'listbox';
   const ctrl = useDropdownMenuController({
     id: `toolbar-filter-menu-${name}`,
     popup: searchable || as ? 'dialog' : 'listbox',
@@ -121,7 +125,7 @@ export const ToolbarFilterMenu = ({
         trigger={
           <ToolbarFilterButton
             name={name}
-            onClick={onToggle}
+            onClick={open ? onRemovableClose : onToggle}
             onRemove={onRemove}
             removable
             variant={customVariant || variant}
@@ -147,7 +151,7 @@ export const ToolbarFilterMenu = ({
           searchable={searchable}
           groups={groups}
           items={filterItems}
-          keyboardEvents={open}
+          keyboardEvents={open && !isPlainList}
           scrollToTopOnOpen
           a11yMode={a11yMode}
           {...ctrl.listProps}
@@ -194,7 +198,7 @@ export const ToolbarFilterMenu = ({
         searchable={searchable}
         groups={groups}
         items={filterItems}
-        keyboardEvents={open}
+        keyboardEvents={open && !isPlainList}
         scrollToTopOnOpen
         a11yMode={a11yMode}
         {...ctrl.listProps}

@@ -160,7 +160,7 @@ export const useMenu = <T, V>({
           const menuIndex = indexByItem.get(item) ?? -1;
           return {
             menuIndex,
-            active: activeIndex === menuIndex,
+            active: keyboardEvents && activeIndex === menuIndex,
             onMouseEnter: keyboardEvents
               ? () => {
                   setActiveIndex(menuIndex);

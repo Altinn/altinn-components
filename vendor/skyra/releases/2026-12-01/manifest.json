@@ -1,0 +1,9 @@
+{
+  "version": "2026-12-01",
+  "integrity": "sha384-AARFO+QyKfvpm/km/ZAr5YyulcAq68ZhZKVrTSEywiG4I4xvoB+bPh/1vB4aGOfw",
+  "sizeBytes": 654955,
+  "capturedAt": "2026-12-01T05:06:55Z",
+  "url": "https://cdn.jsdelivr.net/gh/altinn/altinn-components@main/vendor/skyra/releases/2026-12-01/skyra-survey.js",
+  "upstreamUrl": "https://survey.skyra.no/skyra-survey.js",
+  "note": "integrity covers skyra-survey.js only. skyra-survey.pretty.js is a review aid and is never served."
+}

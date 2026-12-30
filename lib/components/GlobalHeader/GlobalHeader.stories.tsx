@@ -1,6 +1,8 @@
 import type { Meta } from '@storybook/react-vite';
-import { useState } from 'react';
-import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { type ReactElement, useState } from 'react';
+import { hydrateRoot } from 'react-dom/client';
+import { renderToString } from 'react-dom/server';
+import { expect, spyOn, userEvent, waitFor, within } from 'storybook/test';
 import {
   getAuthorizedPartiesData,
   getSyntheticAuthorizedPartiesData,
@@ -130,6 +132,106 @@ export const MenuIsNavigation = {
     await userEvent.click(accountButton);
     await waitFor(() => expect(accountButton).toHaveAttribute('aria-controls', 'header-account'));
     expect(doc.getElementById('header-account')?.tagName).toBe('DIALOG');
+  },
+};
+
+const LoggedInHeader = () => {
+  const header = useGlobalHeader({ state: 'loggedIn' });
+  return (
+    <RootProvider>
+      <GlobalHeader {...(header as GlobalHeaderProps)} />
+    </RootProvider>
+  );
+};
+
+/** Browser globals a server does not have. `window` itself cannot be removed. */
+const browserOnlyGlobals = ['HTMLElement', 'CSS'] as const;
+
+/** Render to HTML as a server would, without the browser's DOM classes. */
+const renderOnServer = (element: ReactElement) => {
+  const saved = browserOnlyGlobals.map((name) => [name, Object.getOwnPropertyDescriptor(window, name)] as const);
+  for (const name of browserOnlyGlobals) Reflect.deleteProperty(window, name);
+  try {
+    // Not `expect`: Storybook's instrumented expect uses `instanceof HTMLElement`.
+    if (typeof HTMLElement !== 'undefined') throw new Error('HTMLElement is still defined');
+    return renderToString(element);
+  } finally {
+    for (const [name, descriptor] of saved) {
+      if (descriptor) Object.defineProperty(window, name, descriptor);
+    }
+  }
+};
+
+/** Runs as a test, but hidden from the sidebar and the docs page. */
+const testOnly = ['!dev', '!autodocs'];
+
+/** HTML from the server, then hydrated in the browser, as in Next.js. Opening the menu must work. */
+export const ServerRendered = {
+  tags: testOnly,
+  parameters: { screenshot: { skip: true } },
+  render: () => <div data-testid="server-rendered" />,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const container = within(canvasElement).getByTestId('server-rendered');
+    container.innerHTML = renderOnServer(<LoggedInHeader />);
+
+    const errors: unknown[] = [];
+    const consoleError = spyOn(console, 'error');
+    const root = hydrateRoot(container, <LoggedInHeader />, {
+      onRecoverableError: (error) => errors.push(error),
+      onUncaughtError: (error) => errors.push(error),
+    });
+
+    try {
+      const menuButton = () => container.querySelector('#header-menu-root > button') as HTMLElement;
+      const panel = () => container.querySelector('#header-menu-panel') as HTMLElement;
+
+      // The server can't tell if the browser has popovers, so the panel becomes one after hydration.
+      await waitFor(() => expect(panel()).toHaveAttribute('popover', 'manual'));
+      const mismatches = consoleError.mock.calls.filter(([message]) => String(message).includes('hydrat'));
+      expect(mismatches).toEqual([]);
+
+      await userEvent.click(menuButton());
+      await waitFor(() => expect(menuButton()).toHaveAttribute('aria-expanded', 'true'));
+      expect(panel().matches(':popover-open')).toBe(true);
+      expect(errors).toEqual([]);
+    } finally {
+      consoleError.mockRestore();
+      root.unmount();
+    }
+  },
+};
+
+/** Without anchor positioning the panel is placed from the trigger, which must not move the full-screen menu. */
+export const MenuFillsSmallScreenWithoutAnchorPositioning = {
+  tags: testOnly,
+  globals: {
+    viewport: { value: 'mobile1' },
+  },
+  // storycap captures after the viewport has been reset, so a baseline here would show the desktop rendering.
+  parameters: { screenshot: { skip: true } },
+  beforeEach: () => {
+    const supports = CSS.supports.bind(CSS);
+    const spy = spyOn(CSS, 'supports').mockImplementation((property: string, value?: string) =>
+      property.startsWith('anchor') ? false : value === undefined ? supports(property) : supports(property, value),
+    );
+    return () => spy.mockRestore();
+  },
+  render: () => <LoggedInHeader />,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const doc = canvasElement.ownerDocument;
+    expect(window.innerWidth).toBeLessThan(1024);
+    expect(CSS.supports('anchor-name', '--a')).toBe(false);
+
+    const menuButton = doc.querySelector('#header-menu-root > button') as HTMLElement;
+    const panel = doc.getElementById('header-menu-panel') as HTMLElement;
+    await userEvent.click(menuButton);
+    await waitFor(() => expect(menuButton).toHaveAttribute('aria-expanded', 'true'));
+
+    await waitFor(() => {
+      const { left, right } = panel.getBoundingClientRect();
+      expect(Math.round(left)).toBe(0);
+      expect(Math.round(right)).toBe(doc.documentElement.clientWidth);
+    });
   },
 };
 

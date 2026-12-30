@@ -10,7 +10,7 @@ import { useMenu } from '../../hooks';
 import type { MenuGroupProps, MenuItemsProps } from './MenuItems';
 import { MenuItemsLoading } from './MenuItemsLoading.tsx';
 import { MenuListSearch } from './MenuListSearch.tsx';
-import { isMultiSelectable, toMenuItemRole } from './aria.ts';
+import { isMultiSelectable, toMenuItemRole, toPlainListRole } from './aria.ts';
 import { useMenuVirtualization } from './useMenuVirtualization';
 import { useRovingFocus } from './useRovingFocus.ts';
 
@@ -278,7 +278,11 @@ export const VirtualizedMenuItems = (props: MenuItemsProps) => {
 
       default: {
         const isCheckable = entry.itemProps?.role === 'checkbox' || entry.itemProps?.role === 'radio';
-        const resolvedRole = isNavigation ? undefined : hasOptions ? 'option' : toMenuItemRole(entry.itemProps?.role);
+        const resolvedRole = isNavigation
+          ? toPlainListRole(a11yMode, entry.itemProps?.role)
+          : hasOptions
+            ? 'option'
+            : toMenuItemRole(entry.itemProps?.role);
         return (
           <MenuListItem
             key={virtualRow.key}

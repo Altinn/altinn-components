@@ -7,6 +7,7 @@ import {
   MenuHamburgerIcon,
   PaperclipIcon,
 } from '@navikt/aksel-icons';
+import { SelectDateFilter } from '../../lib/components/Toolbar/SelectDateFilter';
 import type { FilterProps } from '../../lib/components/Toolbar/useFilter';
 
 export const folderFilter: FilterProps = {
@@ -184,6 +185,7 @@ export const statusFilter: FilterProps = {
 };
 
 export const timeFilter: FilterProps = {
+  as: SelectDateFilter,
   id: '2',
   groupId: '1',
   icon: CalendarIcon,

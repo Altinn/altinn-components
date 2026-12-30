@@ -1,5 +1,6 @@
 import { ChevronUpDownIcon } from '@navikt/aksel-icons';
 import { memo, useCallback, useEffect, useMemo, useRef } from 'react';
+import { useIsDesktop } from '../../hooks/useIsDesktop.ts';
 import { Button, type ButtonProps } from '../Button';
 import { Dropdown, type DropdownProps } from '../Dropdown';
 import { Menu, type MenuItemProps, type MenuProps } from '../Menu/';
@@ -33,7 +34,10 @@ export const ToolbarMenu = memo(
     onOpenChange,
     ...props
   }: ToolbarMenuProps) => {
-    const a11yMode = props.searchable ? 'combobox' : 'listbox';
+    const isDesktop = useIsDesktop();
+    /** Below desktop width it is a plain list with Tab and no arrow keys, as in ContextMenu. Search keeps the arrow keys. */
+    const isPlainList = !isDesktop && !props.searchable;
+    const a11yMode = props.searchable ? 'combobox' : isPlainList ? 'list' : 'listbox';
     const ctrl = useDropdownMenuController({
       id,
       popup: props.searchable ? 'dialog' : 'listbox',
@@ -100,7 +104,7 @@ export const ToolbarMenu = memo(
           <Menu
             {...props}
             items={selectableItems}
-            keyboardEvents={ctrl.open}
+            keyboardEvents={ctrl.open && !isPlainList}
             a11yMode={a11yMode}
             open={ctrl.open}
             scrollToTopOnOpen

@@ -1,5 +1,55 @@
 # Changelog
 
+## [0.83.1](https://github.com/Altinn/altinn-components/compare/v0.83.0...v0.83.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **Toolbar:** keep focus in filters and use Tab on small screens ([#1544](https://github.com/Altinn/altinn-components/issues/1544)) ([76d385e](https://github.com/Altinn/altinn-components/commit/76d385e4dc436d32ea8c3c2239128c2dd7eae17e))
+
+## [0.83.0](https://github.com/Altinn/altinn-components/compare/v0.82.3...v0.83.0) (2026-12-22)
+
+
+### Features
+
+* **Button:** add subtle Button variant ([#1528](https://github.com/Altinn/altinn-components/issues/1528)) ([44acfb6](https://github.com/Altinn/altinn-components/commit/44acfb6db1970b892d472a4ae699a577df4a3394))
+* **ContextMenu:** open full screen with a heading below desktop width ([#1534](https://github.com/Altinn/altinn-components/issues/1534)) ([016a4aa](https://github.com/Altinn/altinn-components/commit/016a4aac08678ad3c9cc183ab2c9464de931fdab))
+* **Timeline:** add variant as prop for Timeline component ([#1531](https://github.com/Altinn/altinn-components/issues/1531)) ([d4494de](https://github.com/Altinn/altinn-components/commit/d4494de10e66bd18bb9e8c31d208275ffb0db658))
+
+
+### Miscellaneous Chores
+
+* **deps:** update dependency vite to v7.3.8 [security] ([#1540](https://github.com/Altinn/altinn-components/issues/1540)) ([c9de120](https://github.com/Altinn/altinn-components/commit/c9de12034f431762c81326a4f39c41feef7f77d4))
+* **Dialog:** use new subtle button for SeenByLogButton and MetaItem ([#1529](https://github.com/Altinn/altinn-components/issues/1529)) ([ffb5cd5](https://github.com/Altinn/altinn-components/commit/ffb5cd5ac4b77161eca685fa1fddc6930cfb75ed))
+
+## [0.82.3](https://github.com/Altinn/altinn-components/compare/v0.82.2...v0.82.3) (2026-12-16)
+
+
+### Bug Fixes
+
+* **deps:** resolve ws, glob and minimatch audit findings ([#1532](https://github.com/Altinn/altinn-components/issues/1532)) ([48c8c03](https://github.com/Altinn/altinn-components/commit/48c8c03a6055591a0b1110d6d87a2000238f92ca))
+
+## [0.82.2](https://github.com/Altinn/altinn-components/compare/v0.82.1...v0.82.2) (2026-12-14)
+
+
+### Bug Fixes
+
+* **Avatar:** increase border-width of sub-entities ([#1504](https://github.com/Altinn/altinn-components/issues/1504)) ([b836636](https://github.com/Altinn/altinn-components/commit/b836636290002cf9db6c6c7da286735886bdc09b))
+* **SkyraSurvey:** point at skyra-survey.js captured 2026-12-01 ([#1499](https://github.com/Altinn/altinn-components/issues/1499)) ([f604536](https://github.com/Altinn/altinn-components/commit/f604536378012fe295d67a3cce6b39d7bcf8f5d5))
+* **storybook:** show JSX snippets and props tables in docs ([#1527](https://github.com/Altinn/altinn-components/issues/1527)) ([d38dfbc](https://github.com/Altinn/altinn-components/commit/d38dfbc2d5abf9d458e65c900dcc0dec6e662f43))
+
+## [0.82.1](https://github.com/Altinn/altinn-components/compare/v0.82.0...v0.82.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **Dropdown:** match server-rendered HTML and keep mobile panel on screen ([#1525](https://github.com/Altinn/altinn-components/issues/1525)) ([2693765](https://github.com/Altinn/altinn-components/commit/26937657b75154e5365096417cd702b6bcd25ea0))
+
+
+### Miscellaneous Chores
+
+* **GlobalMenu:** use heart icon for actors and rename archive item in stories ([#1523](https://github.com/Altinn/altinn-components/issues/1523)) ([86f0ccd](https://github.com/Altinn/altinn-components/commit/86f0ccdafaee526d269dd6207b76210e36ea3558))
+
 ## [0.82.0](https://github.com/Altinn/altinn-components/compare/v0.81.7...v0.82.0) (2026-12-07)
 
 

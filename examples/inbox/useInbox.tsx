@@ -240,7 +240,7 @@ export const useInbox = ({
         unread,
         seenByLog,
         ariaLabel: item.title,
-        controls: <ContextMenu {...contextMenu} />,
+        controls: <ContextMenu {...contextMenu} label={item.title} />,
         as: 'button',
         onClick: () => item.id && onDialogId(item.id),
       };

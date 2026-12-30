@@ -39,10 +39,12 @@ export const ToolbarFilter = ({
   showResetButton = true,
   controls,
 }: ToolbarFilterProps) => {
+  const [openId, setOpenId] = useState<string | undefined>(undefined);
   const { visibleFilters, hiddenFilters, onFilterAdd, onFilterChange, onFilterRemove } = useFilter({
     filters,
     filterState,
     onFilterStateChange,
+    openName: openId,
   });
 
   /** Show reset button if filters are removable and filterState is not empty */
@@ -54,7 +56,6 @@ export const ToolbarFilter = ({
     showResetButton &&
     removableFilterNames.length > 0 &&
     Object.values(filterState)?.some((values) => values && values?.length > 0);
-  const [openId, setOpenId] = useState<string | undefined>(undefined);
 
   /**
    * Focus moves to the next filter, else the one before, else the add button, and its name says what was removed
@@ -72,13 +73,21 @@ export const ToolbarFilter = ({
         .find(Boolean) ?? document.getElementById('tool-filter-add-trigger');
     if (!target?.id) return;
     const ownLabel = target.getAttribute('aria-labelledby');
-    target.setAttribute('aria-labelledby', `${removalId} ${ownLabel ?? target.id}`);
     const restore = () => {
       if (ownLabel) target.setAttribute('aria-labelledby', ownLabel);
       else target.removeAttribute('aria-labelledby');
     };
-    target.addEventListener('blur', restore, { once: true });
-    target.focus();
+    const focusTarget = () => {
+      target.setAttribute('aria-labelledby', `${removalId} ${ownLabel ?? target.id}`);
+      target.addEventListener('blur', restore, { once: true });
+      target.focus();
+    };
+    focusTarget();
+    // After a click outside the filter, Firefox moves focus on to the page.
+    const raf = requestAnimationFrame(() => {
+      if (document.activeElement === document.body) focusTarget();
+    });
+    return () => cancelAnimationFrame(raf);
   }, [removal, removalId]);
 
   const removeFilter = (name: string, label?: string) => {

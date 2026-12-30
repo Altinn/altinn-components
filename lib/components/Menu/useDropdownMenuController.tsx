@@ -33,6 +33,10 @@ export function useDropdownMenuController(options: UseDropdownMenuControllerOpti
   const closeMenu = useCallback(() => setOpen(false), []);
   const toggleMenu = useCallback(() => setOpen((v) => !v), []);
 
+  const isDesktop = useIsDesktop();
+  /** Below desktop width, `drawer` variants open as a modal dialog. */
+  const fullscreen = variant === 'drawer' || (variant === 'drawer-dropdown' && !isDesktop);
+
   useEffect(() => {
     const prevOpen = prevOpenRef.current;
     prevOpenRef.current = open;
@@ -48,7 +52,10 @@ export function useDropdownMenuController(options: UseDropdownMenuControllerOpti
         const coveredByDialog = Boolean(dialog && !dialog.contains(trigger));
 
         // Focus has moved to another control, e.g. the next filter.
+        // Not after a modal dialog: nothing outside it can take focus while it is open, so focus outside it
+        // was put there by the browser. Safari doesn't focus a pressed button, and returns focus to e.g. <main>.
         const movedOn =
+          !fullscreen &&
           active instanceof HTMLElement &&
           active !== document.body &&
           active !== trigger &&
@@ -68,10 +75,8 @@ export function useDropdownMenuController(options: UseDropdownMenuControllerOpti
       });
       return () => cancelAnimationFrame(raf);
     }
-  }, [open, returnFocusOnClose, panelId]);
+  }, [open, returnFocusOnClose, panelId, fullscreen]);
 
-  const isDesktop = useIsDesktop();
-  const fullscreen = variant === 'drawer' || (variant === 'drawer-dropdown' && !isDesktop);
   const openedPopup: DropdownPopup = fullscreen ? 'dialog' : popup;
   const controlsId = openedPopup === 'menu' || openedPopup === 'listbox' ? listId : panelId;
 

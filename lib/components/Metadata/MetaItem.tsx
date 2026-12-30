@@ -1,6 +1,7 @@
 import cx from 'classnames';
 import type { ElementType, ReactNode } from 'react';
 import type { Color } from '../../types';
+import { Button, type ButtonColor } from '../Button';
 import { Skeleton } from '../Skeleton';
 import { Tooltip } from '../Tooltip';
 import { MetaItemIcon, type MetaItemIconProps } from './MetaItemIcon';
@@ -35,6 +36,8 @@ export interface MetaItemProps {
   onClick?: () => void;
 }
 
+const interactiveElements: ElementType[] = ['button', 'a'];
+
 export const MetaItem = ({
   as,
   loading,
@@ -51,27 +54,25 @@ export const MetaItem = ({
 }: MetaItemProps) => {
   const Component = as || (datetime ? 'time' : 'span');
 
-  if (tooltip) {
-    return (
-      <Tooltip content={tooltip} placement="bottom">
-        <Component
-          data-size={size}
-          data-color={color}
-          data-variant={variant}
-          dateTime={datetime}
-          className={cx(styles.item, className)}
-          {...rest}
-        >
-          <Skeleton loading={loading}>
-            {!loading && icon && <MetaItemIcon size={size} icon={icon} />}
-            <span className={styles.label}>{children}</span>
-          </Skeleton>
-        </Component>
-      </Tooltip>
-    );
-  }
+  const content = (
+    <Skeleton loading={loading}>
+      {!loading && icon && <MetaItemIcon size={size} icon={icon} />}
+      <span className={styles.label}>{children}</span>
+    </Skeleton>
+  );
 
-  return (
+  const item = interactiveElements.includes(Component) ? (
+    <Button
+      as={Component}
+      variant="subtle"
+      size={size}
+      color={color as ButtonColor}
+      className={cx(styles.button, className)}
+      {...rest}
+    >
+      {content}
+    </Button>
+  ) : (
     <Component
       data-size={size}
       data-color={color}
@@ -80,10 +81,17 @@ export const MetaItem = ({
       className={cx(styles.item, className)}
       {...rest}
     >
-      <Skeleton loading={loading}>
-        {!loading && icon && <MetaItemIcon size={size} icon={icon} />}
-        <span className={styles.label}>{children}</span>
-      </Skeleton>
+      {content}
     </Component>
   );
+
+  if (tooltip) {
+    return (
+      <Tooltip content={tooltip} placement="bottom">
+        {item}
+      </Tooltip>
+    );
+  }
+
+  return item;
 };

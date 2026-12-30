@@ -1,4 +1,5 @@
 import { PlusIcon } from '@navikt/aksel-icons';
+import { useIsDesktop } from '../../hooks/useIsDesktop.ts';
 import { Button } from '../Button';
 import { Dropdown, type DropdownProps } from '../Dropdown';
 import { Menu } from '../Menu';
@@ -25,6 +26,8 @@ export const ToolbarFilterAddMenu = ({
   dropdownSize = 'sm',
 }: ToolbarFilterAddMenuProps) => {
   const ctrl = useDropdownMenuController({ id: 'tool-filter-add', popup: 'menu', variant: 'drawer-dropdown', open });
+  /** Below desktop width it is a plain list with Tab and no arrow keys, as in ContextMenu. */
+  const isDesktop = useIsDesktop();
   const addItems = items?.map(({ items: _options, ...filter }) => ({
     linkIcon: true,
     ...filter,
@@ -61,9 +64,9 @@ export const ToolbarFilterAddMenu = ({
         groups={groups}
         items={addItems}
         maxLevels={1}
-        keyboardEvents={open}
+        keyboardEvents={open && isDesktop}
         open={open}
-        a11yMode="menu"
+        a11yMode={isDesktop ? 'menu' : 'list'}
         {...ctrl.listProps}
       />
     </Dropdown>

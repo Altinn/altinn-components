@@ -22,3 +22,13 @@ export const findListTitleIndex = (groups: ({ title?: string; hidden?: boolean }
   const titled = visible.filter(({ group }) => Boolean(group?.title));
   return titled.length === 1 && titled[0].index === visible[0]?.index ? titled[0].index : -1;
 };
+
+/**
+ * A plain list has no arrow keys, so it only uses roles that work with Tab.
+ * A single choice is a button, since `radio` promises arrow keys.
+ */
+export const toPlainListRole = (a11yMode?: string, role?: string) => {
+  if (a11yMode !== 'list') return undefined;
+  if (role === 'checkbox') return 'checkbox';
+  return role === 'radio' ? 'button' : undefined;
+};

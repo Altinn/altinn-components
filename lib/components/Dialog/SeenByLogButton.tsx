@@ -15,7 +15,7 @@ export interface SeenByLogButtonProps {
 
 export const SeenByLogButton = ({ as, items, children, onClick }: SeenByLogButtonProps) => {
   return (
-    <Button variant="ghost" as={as} size="xs" className={styles.button} onClick={onClick}>
+    <Button variant="subtle" as={as} size="xs" onClick={onClick}>
       {items && <AvatarGroup items={items} className={styles.avatarGroup} />}
       {children && (
         <span data-size="xs" className={styles.label}>
