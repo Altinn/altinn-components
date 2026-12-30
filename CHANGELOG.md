@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.83.2](https://github.com/Altinn/altinn-components/compare/v0.83.1...v0.83.2) (2026-12-30)
+
+
+### Bug Fixes
+
+* **deps:** override semver to patched versions ([#1546](https://github.com/Altinn/altinn-components/issues/1546)) ([80421ff](https://github.com/Altinn/altinn-components/commit/80421ffb6d8784609a5ffe34bc37f0f7b895c477))
+
+
+### Miscellaneous Chores
+
+* **deps:** update github-actions non-major dependencies ([#1403](https://github.com/Altinn/altinn-components/issues/1403)) ([18853f2](https://github.com/Altinn/altinn-components/commit/18853f251b98bd7a07d9fcf99237c8e1f5cbedde))
+* **deps:** update node.js to v24.24.0 ([#1450](https://github.com/Altinn/altinn-components/issues/1450)) ([dded56c](https://github.com/Altinn/altinn-components/commit/dded56c466fb2d3f0355b66036820a5271349e1c))
+* update to vite 8 ([#1105](https://github.com/Altinn/altinn-components/issues/1105)) ([f0a39ec](https://github.com/Altinn/altinn-components/commit/f0a39ec07bbaa4d1f12fc7169de9cb1a4b2be199))
+
 ## [0.83.1](https://github.com/Altinn/altinn-components/compare/v0.83.0...v0.83.1) (2026-12-22)
 
 
