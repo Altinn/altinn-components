@@ -2,18 +2,13 @@ import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { glob } from 'glob';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.join(__dirname, '..');
 const DIFF_DIR = path.join(ROOT_DIR, '.screenshots-temp', 'diff');
 
 async function findFailedBaselines(): Promise<string[]> {
-  const diffFiles = await glob('**/*.png', {
-    cwd: DIFF_DIR,
-    absolute: false,
-    nodir: true,
-  });
+  const diffFiles = fs.globSync('**/*.png', { cwd: DIFF_DIR });
 
   // Diff paths mirror baseline paths — strip the diff prefix to recover them
   return diffFiles.map((relativeDiff) => path.join(ROOT_DIR, relativeDiff));

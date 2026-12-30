@@ -67,24 +67,23 @@
     "@types/react": "^19.1.5",
     "@types/react-dom": "^19.2.3",
     "@typescript/typescript6": "^6.0.2",
-    "@vitejs/plugin-react-swc": "^3.11.0",
+    "@vitejs/plugin-react": "^6.4.0",
     "@vitest/browser": "4.1.12",
     "@vitest/browser-playwright": "4.1.12",
     "@vitest/coverage-v8": "^5.0.0",
     "axe-core": "^4.10.3",
     "axe-playwright": "^2.2.2",
-    "glob": "^14.0.6",
+    "esbuild": "^0.28.2",
     "lint-staged": "^17.0.0",
     "pixelmatch": "^7.1.0",
     "playwright": "^1.64.1",
     "pngjs": "^7.0.0",
-    "rollup-preserve-directives": "^1.1.3",
     "storybook": "10.6.2",
     "storybook-addon-tag-badges": "^3.0.4",
     "storybook-addon-theme-provider": "^0.2.10",
-    "tsx": "^4.21.0",
+    "tsx": "^4.23.0",
     "typescript": "^7.0.0",
-    "vite": "7.3.8",
+    "vite": "8.4.1",
     "vite-plugin-dts": "^5.0.3",
     "vitest": "4.1.12"
   },
@@ -103,13 +102,7 @@
       "esbuild"
     ],
     "overrides": {
-      "semver@^6": "^6.3.2",
-      "semver@^7": "^7.8.6",
-      "source-map-js@^1": "^1.2.2",
-      "vite-plugin-dts>@microsoft/api-extractor": "-",
-      "unplugin-dts>@microsoft/api-extractor": "-",
-      "@joshwooding/vite-plugin-react-docgen-typescript>glob": "^14.0.6",
-      "ws@^8": "^8.23.0"
+      "@storybook/react-vite>@joshwooding/vite-plugin-react-docgen-typescript": "-"
     }
   },
   "repository": {

@@ -1,9 +1,9 @@
+import { globSync } from 'node:fs';
 import * as fs from 'node:fs/promises';
 import { availableParallelism } from 'node:os';
 import * as path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Worker } from 'node:worker_threads';
-import { glob } from 'glob';
 import pixelmatch from 'pixelmatch';
 import { PNG } from 'pngjs';
 
@@ -305,10 +305,7 @@ export async function compareAllScreenshots(filterPattern?: string): Promise<{
     process.exit(1);
   }
 
-  let actualScreenshots = await glob('**/*.png', {
-    cwd: actualDir,
-    absolute: false,
-  });
+  let actualScreenshots = globSync('**/*.png', { cwd: actualDir });
 
   // Filter if pattern provided
   if (filterPattern) {
