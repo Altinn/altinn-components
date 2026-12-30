@@ -1,0 +1,9 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{Dn as t,on as n}from"./iframe-DOKdghws.js";import{n as r,t as i}from"./ToolbarSearch-D8QTIWI0.js";var a,o,s,c,l,u,d;function f(){return(f=e((()=>{a=t(),r(),o=n(),s={title:`Toolbar/ToolbarSearch`,component:i,tags:[`autodocs`],parameters:{},decorators:[(e,t)=>(0,o.jsx)(`div`,{style:{backgroundColor:`var(--ds-color-background-tinted)`,padding:`.5em`},children:(0,o.jsx)(e,{})})],args:{name:`search`,label:`Search`}},c={args:{}},l=()=>{let[e,t]=(0,a.useState)(``);return(0,o.jsx)(i,{name:`search`,value:e,onChange:e=>t(e.target.value),onClear:()=>t(``)})},u=()=>{let[e,t]=(0,a.useState)(``);return(0,o.jsx)(i,{collapsible:!0,name:`search`,value:e,onChange:e=>t(e.target.value),onClear:()=>t(``)})},l.__docgenInfo={description:``,methods:[],displayName:`Controlled`},u.__docgenInfo={description:``,methods:[],displayName:`Collapsible`},d=[`Default`,`Controlled`,`Collapsible`],c.parameters={...c.parameters,docs:{...c.parameters?.docs,source:{originalSource:`{
+  args: {}
+}`,...c.parameters?.docs?.source}}},l.parameters={...l.parameters,docs:{...l.parameters?.docs,source:{originalSource:`() => {
+  const [q, setQ] = useState('');
+  return <ToolbarSearch name="search" value={q} onChange={e => setQ(e.target.value)} onClear={() => setQ('')} />;
+}`,...l.parameters?.docs?.source}}},u.parameters={...u.parameters,docs:{...u.parameters?.docs,source:{originalSource:`() => {
+  const [q, setQ] = useState('');
+  return <ToolbarSearch collapsible name="search" value={q} onChange={e => setQ(e.target.value)} onClear={() => setQ('')} />;
+}`,...u.parameters?.docs?.source}}}})))()}f();export{u as Collapsible,l as Controlled,c as Default,d as __namedExportsOrder,s as default};

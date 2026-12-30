@@ -1,0 +1,3 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t,t as n}from"./TextField-CKNk03u_.js";var r,i,a;function o(){return(o=e((()=>{t(),r={title:`Forms/TextField`,component:n,tags:[`autodocs`],parameters:{},args:{name:`text`,label:`Label`,placeholder:`Placeholder`}},i={args:{}},a=[`Default`],i.parameters={...i.parameters,docs:{...i.parameters?.docs,source:{originalSource:`{
+  args: {}
+}`,...i.parameters?.docs?.source}}}})))()}o();export{i as Default,a as __namedExportsOrder,r as default};

@@ -1,0 +1,7 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{Gt as t,Kt as n,Ut as r,Vt as i,on as a,qt as o}from"./iframe-DOKdghws.js";import{i as s,r as c,t as l}from"./Dashboard.stories-B3utnOjm.js";function u(e){let t={code:`code`,h1:`h1`,h2:`h2`,p:`p`,...o(),...e.components};return(0,f.jsxs)(f.Fragment,{children:[(0,f.jsx)(r,{title:`Page/Dashboard`}),`
+`,(0,f.jsx)(t.h1,{id:`dashboard-pages`,children:`Dashboard pages`}),`
+`,(0,f.jsxs)(t.p,{children:[`Build dashboards using `,(0,f.jsx)(t.code,{children:`DashboardHeader`}),`, `,(0,f.jsx)(t.code,{children:`Grid`}),`, `,(0,f.jsx)(t.code,{children:`DashboardCard`}),`, and general purpuse components like `,(0,f.jsx)(t.code,{children:`Section`}),`, `,(0,f.jsx)(t.code,{children:`Divider`}),`, `,(0,f.jsx)(t.code,{children:`Heading`}),` and `,(0,f.jsx)(t.code,{children:`Typography`}),`.`]}),`
+`,(0,f.jsx)(t.h2,{id:`person-dashboard`,children:`Person dashboard`}),`
+`,(0,f.jsx)(i,{of:c}),`
+`,(0,f.jsx)(t.h2,{id:`company-dashboard`,children:`Company dashboard`}),`
+`,(0,f.jsx)(i,{of:l})]})}function d(e={}){let{wrapper:t}={...o(),...e.components};return t?(0,f.jsx)(t,{...e,children:(0,f.jsx)(u,{...e})}):u(e)}var f;function p(){return(p=e((()=>{f=a(),n(),t(),s()})))()}p();export{d as default};

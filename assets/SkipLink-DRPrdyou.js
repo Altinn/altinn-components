@@ -1,0 +1,10 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{D as t,on as n,v as r}from"./iframe-DOKdghws.js";var i,a;function o(){return(o=e((()=>{r(),i=n(),a=({color:e,size:n,children:r,href:a})=>(0,i.jsx)(t,{"data-color":e,"data-size":n,href:a,children:r}),a.__docgenInfo={description:``,methods:[],displayName:`SkipLink`,props:{color:{required:!0,tsType:{name:`union`,raw:`| 'inherit'
+| 'company'
+| 'person'
+| 'neutral'
+| 'success'
+| 'warning'
+| 'error'
+| 'danger'
+| 'info'
+| 'alert'`,elements:[{name:`literal`,value:`'inherit'`},{name:`literal`,value:`'company'`},{name:`literal`,value:`'person'`},{name:`literal`,value:`'neutral'`},{name:`literal`,value:`'success'`},{name:`literal`,value:`'warning'`},{name:`literal`,value:`'error'`},{name:`literal`,value:`'danger'`},{name:`literal`,value:`'info'`},{name:`literal`,value:`'alert'`}]},description:``},size:{required:!0,tsType:{name:`unknown`},description:``},children:{required:!0,tsType:{name:`ReactNode`},description:``},href:{required:!0,tsType:{name:`string`},description:``}}}})))()}export{o as n,a as t};

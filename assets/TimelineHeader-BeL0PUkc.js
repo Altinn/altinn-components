@@ -1,0 +1,10 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{_ as t,g as n,on as r}from"./iframe-DOKdghws.js";import{n as i,t as a}from"./Byline-DgQr-UXv.js";import{n as o,t as s}from"./TimelineIcon-YMPHU-vU.js";import{n as c,t as l}from"./Flex-B_PdxzHn.js";var u,d,f,p;function m(){return(m=e((()=>{u=`_header_177gq_1`,d=`_sidebar_177gq_9`,f=`_content_177gq_19`,p={header:u,sidebar:d,content:f}})))()}var h,g;function _(){return(_=e((()=>{i(),c(),t(),o(),m(),h=r(),g=({as:e=`li`,loading:t,color:r,icon:i,children:o})=>(0,h.jsxs)(l,{as:e,className:p.header,color:r,children:[(0,h.jsx)(`div`,{className:p.sidebar,children:(0,h.jsx)(n,{variant:`circle`,loading:t,children:(0,h.jsx)(s,{icon:i,theme:`base`,size:`lg`})})}),(0,h.jsx)(`div`,{className:p.content,children:(0,h.jsx)(a,{loading:t,size:`lg`,children:o})})]}),g.__docgenInfo={description:``,methods:[],displayName:`TimelineHeader`,props:{as:{required:!1,tsType:{name:`FlexProps['as']`,raw:`FlexProps['as']`},description:``,defaultValue:{value:`'li'`,computed:!1}},loading:{required:!1,tsType:{name:`boolean`},description:``},color:{required:!1,tsType:{name:`union`,raw:`| 'inherit'
+| 'company'
+| 'person'
+| 'neutral'
+| 'success'
+| 'warning'
+| 'error'
+| 'danger'
+| 'info'
+| 'alert'`,elements:[{name:`literal`,value:`'inherit'`},{name:`literal`,value:`'company'`},{name:`literal`,value:`'person'`},{name:`literal`,value:`'neutral'`},{name:`literal`,value:`'success'`},{name:`literal`,value:`'warning'`},{name:`literal`,value:`'error'`},{name:`literal`,value:`'danger'`},{name:`literal`,value:`'info'`},{name:`literal`,value:`'alert'`}]},description:``},icon:{required:!1,tsType:{name:`TimelineIconProps['icon']`,raw:`TimelineIconProps['icon']`},description:``},children:{required:!1,tsType:{name:`ReactNode`},description:``}}}})))()}export{_ as n,g as t};

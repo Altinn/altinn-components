@@ -1,0 +1,3 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{on as t}from"./iframe-DOKdghws.js";import{n,t as r}from"./SelectField-BsDzc3My.js";var i,a,o,s;function c(){return(c=e((()=>{n(),i=t(),a={title:`Forms/SelectField`,component:r,tags:[`autodocs`],parameters:{},args:{label:`Select something`,children:[(0,i.jsx)(`option`,{value:`1`,children:`Option 1`},`1`),(0,i.jsx)(`option`,{value:`2`,children:`Option 2`},`2`),(0,i.jsx)(`option`,{value:`3`,children:`Option 3`},`3`)]}},o={args:{}},s=[`Default`],o.parameters={...o.parameters,docs:{...o.parameters?.docs,source:{originalSource:`{
+  args: {}
+}`,...o.parameters?.docs?.source}}}})))()}c();export{o as Default,s as __namedExportsOrder,a as default};

@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{a as t,n,o as r,t as i}from"./localeSwitcher-B9X5HF6B.js";var a;function o(){return(o=e((()=>{r(),i(),a={globalMenu:t,locale:n}})))()}export{o as n,a as t};

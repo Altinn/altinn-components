@@ -1,0 +1,10 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{on as t}from"./iframe-DOKdghws.js";import{n,t as r}from"./Input-DrPc4mHb.js";import{n as i,t as a}from"./FieldBase-dbKkq8IE.js";var o,s;function c(){return(c=e((()=>{i(),n(),o=t(),s=({size:e,color:t,label:n,helperText:i,...s})=>(0,o.jsx)(a,{size:e,color:t,label:n,helperText:i,children:(0,o.jsx)(r,{...s})}),s.__docgenInfo={description:``,methods:[],displayName:`TextField`,props:{inputSize:{required:!1,tsType:{name:`DsInputProps['size']`,raw:`DsInputProps['size']`},description:`Width of input in count of characters`},size:{required:!1,tsType:{name:`union`,raw:`'xs' | 'sm' | 'md' | 'lg'`,elements:[{name:`literal`,value:`'xs'`},{name:`literal`,value:`'sm'`},{name:`literal`,value:`'md'`},{name:`literal`,value:`'lg'`}]},description:`Change size of input, according to predefined field sizes`},color:{required:!1,tsType:{name:`union`,raw:`| 'inherit'
+| 'company'
+| 'person'
+| 'neutral'
+| 'success'
+| 'warning'
+| 'error'
+| 'danger'
+| 'info'
+| 'alert'`,elements:[{name:`literal`,value:`'inherit'`},{name:`literal`,value:`'company'`},{name:`literal`,value:`'person'`},{name:`literal`,value:`'neutral'`},{name:`literal`,value:`'success'`},{name:`literal`,value:`'warning'`},{name:`literal`,value:`'error'`},{name:`literal`,value:`'danger'`},{name:`literal`,value:`'info'`},{name:`literal`,value:`'alert'`}]},description:``},ref:{required:!1,tsType:{name:`Ref`,elements:[{name:`HTMLInputElement`}],raw:`Ref<HTMLInputElement>`},description:``},label:{required:!1,tsType:{name:`intersection['label']`,raw:`FieldBaseProps['label']`},description:``},helperText:{required:!1,tsType:{name:`intersection['helperText']`,raw:`FieldBaseProps['helperText']`},description:``}}}})))()}export{c as n,s as t};

@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t,r as n,t as r}from"./dialogs-LP6t1Oap.js";var i;function a(){return(a=e((()=>{n(),i=t(r,`støtte`)})))()}export{a as n,i as t};

@@ -1,0 +1,5 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{Gt as t,Kt as n,Ut as r,Vt as i,on as a,qt as o}from"./iframe-DOKdghws.js";import{n as s,r as c,t as l}from"./DialogList.stories-sJ77lOkr.js";function u(e){let t={h1:`h1`,h2:`h2`,p:`p`,...o(),...e.components};return(0,f.jsxs)(f.Fragment,{children:[(0,f.jsx)(r,{of:l}),`
+`,(0,f.jsx)(t.h1,{id:`dialog-list`,children:`Dialog list`}),`
+`,(0,f.jsx)(t.p,{children:`The DialogList component takes a list of dialogs as items and groups them, using the groups prop and the items groupId.`}),`
+`,(0,f.jsx)(t.h2,{id:`grouped-by-date`,children:`Grouped by date`}),`
+`,(0,f.jsx)(i,{of:s})]})}function d(e={}){let{wrapper:t}={...o(),...e.components};return t?(0,f.jsx)(t,{...e,children:(0,f.jsx)(u,{...e})}):u(e)}var f;function p(){return(p=e((()=>{f=a(),n(),t(),c()})))()}p();export{d as default};

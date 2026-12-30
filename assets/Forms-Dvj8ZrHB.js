@@ -1,0 +1,7 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{Gt as t,Kt as n,Ut as r,on as i,qt as a}from"./iframe-DOKdghws.js";function o(e){let t={code:`code`,h1:`h1`,h2:`h2`,h3:`h3`,p:`p`,...a(),...e.components};return(0,c.jsxs)(c.Fragment,{children:[(0,c.jsx)(r,{title:`Forms`}),`
+`,(0,c.jsx)(t.h1,{id:`using-forms-and-form-fields`,children:`Using forms and form fields`}),`
+`,(0,c.jsx)(t.p,{children:`Altinn form fields are based on components from Designsystemet and can be used as is or mixed with Ds components.`}),`
+`,(0,c.jsx)(t.h2,{id:`differences-from-designsystemet`,children:`Differences from Designsystemet`}),`
+`,(0,c.jsxs)(t.p,{children:[`While Designsystemet uses the `,(0,c.jsx)(t.code,{children:`data-`}),` attributes for color and size, Altinn components use `,(0,c.jsx)(t.code,{children:`size`}),` and `,(0,c.jsx)(t.code,{children:`color`}),` props.`]}),`
+`,(0,c.jsx)(t.h3,{id:`sizes`,children:`Sizes`}),`
+`,(0,c.jsxs)(t.p,{children:[`While `,(0,c.jsx)(t.code,{children:`md`}),` is the default size, mose cases should use the `,(0,c.jsx)(t.code,{children:`sm`}),` size. Altinn also introduces an smaller `,(0,c.jsx)(t.code,{children:`xs`}),` size, to be used in toolbars and in other cases where space is limited.`]})]})}function s(e={}){let{wrapper:t}={...a(),...e.components};return t?(0,c.jsx)(t,{...e,children:(0,c.jsx)(o,{...e})}):o(e)}var c;function l(){return(l=e((()=>{c=i(),n(),t()})))()}l();export{s as default};

@@ -1,0 +1,10 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{on as t,tt as n,v as r}from"./iframe-DOKdghws.js";var i,a;function o(){return(o=e((()=>{r(),i=t(),a=({size:e,color:t,reverse:r,children:a,...o})=>(0,i.jsx)(n,{...o,"data-size":e,"data-color":t,"data-position":r?`end`:`start`,children:a}),a.__docgenInfo={description:``,methods:[],displayName:`Field`,props:{size:{required:!1,tsType:{name:`union`,raw:`'xs' | 'sm' | 'md' | 'lg'`,elements:[{name:`literal`,value:`'xs'`},{name:`literal`,value:`'sm'`},{name:`literal`,value:`'md'`},{name:`literal`,value:`'lg'`}]},description:``},color:{required:!1,tsType:{name:`union`,raw:`| 'inherit'
+| 'company'
+| 'person'
+| 'neutral'
+| 'success'
+| 'warning'
+| 'error'
+| 'danger'
+| 'info'
+| 'alert'`,elements:[{name:`literal`,value:`'inherit'`},{name:`literal`,value:`'company'`},{name:`literal`,value:`'person'`},{name:`literal`,value:`'neutral'`},{name:`literal`,value:`'success'`},{name:`literal`,value:`'warning'`},{name:`literal`,value:`'error'`},{name:`literal`,value:`'danger'`},{name:`literal`,value:`'info'`},{name:`literal`,value:`'alert'`}]},description:``},reverse:{required:!1,tsType:{name:`boolean`},description:``}}}})))()}export{o as n,a as t};

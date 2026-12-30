@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";var t;function n(){return(n=e((()=>{t=new URL(`brreg-logo-DLm-5c1U.png`,import.meta.url).href})))()}var r;function i(){return(i=e((()=>{n(),r={type:`company`,name:`Brønnøysundregistrene`,imageUrl:t}})))()}export{i as n,r as t};

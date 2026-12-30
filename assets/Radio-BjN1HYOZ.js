@@ -1,0 +1,10 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{on as t}from"./iframe-DOKdghws.js";import{n,t as r}from"./Field-Cya7_vEk.js";import{n as i,t as a}from"./Label-r3agO40A.js";import{n as o,t as s}from"./Input-DrPc4mHb.js";var c,l;function u(){return(u=e((()=>{n(),o(),i(),c=t(),l=({size:e,color:t,label:n,...i})=>(0,c.jsxs)(r,{size:e,color:t,children:[(0,c.jsx)(s,{...i,type:`radio`}),!!n&&(0,c.jsx)(a,{children:n})]}),l.__docgenInfo={description:``,methods:[],displayName:`Radio`,props:{size:{required:!1,tsType:{name:`union`,raw:`'xs' | 'sm' | 'md' | 'lg'`,elements:[{name:`literal`,value:`'xs'`},{name:`literal`,value:`'sm'`},{name:`literal`,value:`'md'`},{name:`literal`,value:`'lg'`}]},description:``},color:{required:!1,tsType:{name:`union`,raw:`| 'inherit'
+| 'company'
+| 'person'
+| 'neutral'
+| 'success'
+| 'warning'
+| 'error'
+| 'danger'
+| 'info'
+| 'alert'`,elements:[{name:`literal`,value:`'inherit'`},{name:`literal`,value:`'company'`},{name:`literal`,value:`'person'`},{name:`literal`,value:`'neutral'`},{name:`literal`,value:`'success'`},{name:`literal`,value:`'warning'`},{name:`literal`,value:`'error'`},{name:`literal`,value:`'danger'`},{name:`literal`,value:`'info'`},{name:`literal`,value:`'alert'`}]},description:``}}}})))()}export{u as n,l as t};

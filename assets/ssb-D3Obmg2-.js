@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";var t;function n(){return(n=e((()=>{t=new URL(`ssb-logo-BwQhqgs_.png`,import.meta.url).href})))()}var r;function i(){return(i=e((()=>{n(),r={type:`company`,name:`Statistisk sentralbyrå`,imageUrl:t}})))()}export{r as n,i as t};

@@ -1,0 +1,3 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t,t as n}from"./Checkbox-CyE1CSrG.js";var r,i,a;function o(){return(o=e((()=>{t(),r={title:`Forms/Checkbox`,component:n,tags:[`autodocs`],parameters:{},args:{name:`checkbox`,value:`1`,label:`Checkbox`}},i={args:{}},a=[`Default`],i.parameters={...i.parameters,docs:{...i.parameters?.docs,source:{originalSource:`{
+  args: {}
+}`,...i.parameters?.docs?.source}}}})))()}o();export{i as Default,a as __namedExportsOrder,r as default};

@@ -1,0 +1,10 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{on as t}from"./iframe-DOKdghws.js";import{n,t as r}from"./Field-Cya7_vEk.js";import{n as i,t as a}from"./Label-r3agO40A.js";import{n as o,t as s}from"./Typography-C2iqQGsh.js";var c,l;function u(){return(u=e((()=>{n(),i(),o(),c=t(),l=({size:e,color:t,label:n,htmlFor:i,helperText:o,children:l,...u})=>(0,c.jsxs)(r,{size:e,color:t,...u,children:[n&&(0,c.jsx)(a,{size:e,htmlFor:i,children:n}),l,o&&(0,c.jsx)(s,{size:`xs`,children:o})]}),l.__docgenInfo={description:``,methods:[],displayName:`FieldBase`,props:{label:{required:!1,tsType:{name:`ReactNode`},description:``},htmlFor:{required:!1,tsType:{name:`string`},description:``},helperText:{required:!1,tsType:{name:`ReactNode`},description:``},children:{required:!1,tsType:{name:`ReactNode`},description:``},size:{required:!1,tsType:{name:`union`,raw:`'xs' | 'sm' | 'md' | 'lg'`,elements:[{name:`literal`,value:`'xs'`},{name:`literal`,value:`'sm'`},{name:`literal`,value:`'md'`},{name:`literal`,value:`'lg'`}]},description:``},color:{required:!1,tsType:{name:`union`,raw:`| 'inherit'
+| 'company'
+| 'person'
+| 'neutral'
+| 'success'
+| 'warning'
+| 'error'
+| 'danger'
+| 'info'
+| 'alert'`,elements:[{name:`literal`,value:`'inherit'`},{name:`literal`,value:`'company'`},{name:`literal`,value:`'person'`},{name:`literal`,value:`'neutral'`},{name:`literal`,value:`'success'`},{name:`literal`,value:`'warning'`},{name:`literal`,value:`'error'`},{name:`literal`,value:`'danger'`},{name:`literal`,value:`'info'`},{name:`literal`,value:`'alert'`}]},description:``},reverse:{required:!1,tsType:{name:`boolean`},description:``}}}})))()}export{u as n,l as t};

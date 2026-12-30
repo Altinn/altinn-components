@@ -1,0 +1,12 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{Dn as t,on as n}from"./iframe-DOKdghws.js";import{c as r,s as i}from"./SearchField-D0yVIKL3.js";var a,o,s,c,l,u;function d(){return(d=e((()=>{a=t(),r(),o=n(),s={title:`Menu/MenuSearch`,component:i,tags:[`autodocs`],parameters:{},args:{name:`menu-search`,placeholder:`Type to search`,onClear:()=>{},onChange:()=>{}}},c={args:{}},l=e=>{let[t,n]=(0,a.useState)(``),r=e=>{n(e.target.value)},s=()=>{n(``)};return(0,o.jsx)(i,{...e,value:t,onChange:r,onClear:s})},l.__docgenInfo={description:``,methods:[],displayName:`WithState`,props:{style:{required:!1,tsType:{name:`ReactCSSProperties`,raw:`React.CSSProperties`},description:``},index:{required:!1,tsType:{name:`number`},description:``},placeholder:{required:!1,tsType:{name:`string`},description:``},name:{required:!0,tsType:{name:`string`},description:``},clearButtonAltText:{required:!1,tsType:{name:`string`},description:``},value:{required:!1,tsType:{name:`string`},description:``},onChange:{required:!1,tsType:{name:`ChangeEventHandler`},description:``},onClear:{required:!1,tsType:{name:`signature`,type:`function`,raw:`() => void`,signature:{arguments:[],return:{name:`void`}}},description:``},onNavigate:{required:!1,tsType:{name:`signature`,type:`function`,raw:`() => void`,signature:{arguments:[],return:{name:`void`}}},description:``},combobox:{required:!1,tsType:{name:`boolean`},description:``},expanded:{required:!1,tsType:{name:`boolean`},description:"Whether the list the combobox controls is shown. Default `true`."},inList:{required:!1,tsType:{name:`boolean`},description:`Render as a list item. Only valid in a plain list.`},listId:{required:!1,tsType:{name:`string`},description:``},label:{required:!1,tsType:{name:`string`},description:``},hideLabel:{required:!1,tsType:{name:`boolean`},description:``}}},u=[`Default`,`WithState`],c.parameters={...c.parameters,docs:{...c.parameters?.docs,source:{originalSource:`{
+  args: {}
+}`,...c.parameters?.docs?.source}}},l.parameters={...l.parameters,docs:{...l.parameters?.docs,source:{originalSource:`(args: MenuListSearchProps) => {
+  const [q, setQ] = useState<string>('');
+  const onChange = (event: ChangeEvent<HTMLInputElement>) => {
+    setQ(event.target.value);
+  };
+  const onClear = () => {
+    setQ('');
+  };
+  return <MenuListSearch {...args} value={q} onChange={onChange} onClear={onClear} />;
+}`,...l.parameters?.docs?.source}}}})))()}d();export{c as Default,l as WithState,u as __namedExportsOrder,s as default};

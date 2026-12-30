@@ -1,0 +1,3 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t,t as n}from"./Switch-DpA3X7-s.js";var r,i,a;function o(){return(o=e((()=>{t(),r={title:`Forms/Switch`,component:n,tags:[`autodocs`],parameters:{},args:{name:`switch`,value:`1`,label:`Switch`}},i={args:{}},a=[`Default`],i.parameters={...i.parameters,docs:{...i.parameters?.docs,source:{originalSource:`{
+  args: {}
+}`,...i.parameters?.docs?.source}}}})))()}o();export{i as Default,a as __namedExportsOrder,r as default};

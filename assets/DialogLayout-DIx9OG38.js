@@ -1,0 +1,10 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t,on as n,r}from"./iframe-DOKdghws.js";import{n as i,t as a}from"./ArrowUndo-TFR6mj_5.js";import{n as o,t as s}from"./ContextMenu-BnzBtJ8e.js";import{n as c,t as l}from"./PageBase-BeiHCcS9.js";import{n as u,t as d}from"./PageMenu-BOQJO486.js";var f,p,m,h;function g(){return(g=e((()=>{f=`_article_wxe02_1`,p=`_backButton_wxe02_23`,m=`_controls_wxe02_28`,h={article:f,backButton:p,controls:m}})))()}var _,v;function y(){return(y=e((()=>{r(),o(),c(),u(),i(),g(),_=n(),v=({backButton:e,contextMenu:n,pageMenu:r,children:i,color:o})=>(0,_.jsxs)(l,{spacing:0,color:o,bleed:!0,children:[(0,_.jsxs)(`article`,{className:h.article,children:[e&&(0,_.jsx)(`nav`,{className:h.backButton,children:(0,_.jsxs)(t,{as:e.as,onClick:e.onClick,size:`sm`,variant:`ghost`,children:[(0,_.jsx)(a,{"aria-hidden":!0}),(0,_.jsx)(`span`,{children:e?.label||`Back`})]})}),(0,_.jsx)(`span`,{className:h.controls,children:n&&(0,_.jsx)(s,{...n})}),i]}),(0,_.jsx)(d,{items:r?.items})]}),v.__docgenInfo={description:`Dialog layout with navigation,`,methods:[],displayName:`DialogLayout`,props:{backButton:{required:!1,tsType:{name:`BackButtonProps`},description:`Back button`},contextMenu:{required:!1,tsType:{name:`ContextMenuProps`},description:`Context menu`},pageMenu:{required:!1,tsType:{name:`PageMenuProps`},description:`Page menu`},children:{required:!1,tsType:{name:`ReactNode`},description:`Children`},color:{required:!1,tsType:{name:`union`,raw:`Color | undefined`,elements:[{name:`union`,raw:`| 'inherit'
+| 'company'
+| 'person'
+| 'neutral'
+| 'success'
+| 'warning'
+| 'error'
+| 'danger'
+| 'info'
+| 'alert'`,elements:[{name:`literal`,value:`'inherit'`},{name:`literal`,value:`'company'`},{name:`literal`,value:`'person'`},{name:`literal`,value:`'neutral'`},{name:`literal`,value:`'success'`},{name:`literal`,value:`'warning'`},{name:`literal`,value:`'error'`},{name:`literal`,value:`'danger'`},{name:`literal`,value:`'info'`},{name:`literal`,value:`'alert'`}]},{name:`undefined`}]},description:`Color for override *`}}}})))()}export{y as n,v as t};
