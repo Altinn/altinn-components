@@ -11,6 +11,7 @@ import {
   useGlobalMenu,
 } from '../../../examples';
 import { useAccountSelector } from '../../hooks';
+import { mockPolyfilledPopover } from '../../test-utils/mockPolyfilledPopover';
 import type { AccountSelectorProps } from '../AccountSelector';
 import { RootProvider } from '../RootProvider';
 import { GlobalHeader, type GlobalHeaderProps } from './';
@@ -231,6 +232,38 @@ export const MenuFillsSmallScreenWithoutAnchorPositioning = {
       const { left, right } = panel.getBoundingClientRect();
       expect(Math.round(left)).toBe(0);
       expect(Math.round(right)).toBe(doc.documentElement.clientWidth);
+    });
+  },
+};
+
+/** A polyfilled popover has no top layer, so the panel must be placed next to the button instead of on the page. */
+export const MenuIsReachableWithPolyfilledPopover = {
+  tags: testOnly,
+  parameters: { screenshot: { skip: true } },
+  beforeEach: mockPolyfilledPopover,
+  render: () => <LoggedInHeader />,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const doc = canvasElement.ownerDocument;
+    expect(window.innerWidth).toBeGreaterThanOrEqual(1024);
+    expect(HTMLElement.prototype.showPopover).toBeInstanceOf(Function);
+
+    const menuButton = doc.querySelector('#header-menu-root > button') as HTMLElement;
+    const panel = doc.getElementById('header-menu-panel') as HTMLElement;
+    await userEvent.click(menuButton);
+    await waitFor(() => expect(menuButton).toHaveAttribute('aria-expanded', 'true'));
+    expect(panel).not.toHaveAttribute('popover');
+
+    const logout = within(panel).getByRole('button', { name: 'Logg ut' });
+    await waitFor(() => {
+      const button = menuButton.getBoundingClientRect();
+      const { top, left, right } = panel.getBoundingClientRect();
+      expect(top).toBeGreaterThanOrEqual(button.bottom);
+      expect(top).toBeLessThan(button.bottom + 32);
+      expect(left).toBeGreaterThanOrEqual(0);
+      expect(right).toBeLessThanOrEqual(doc.documentElement.clientWidth);
+
+      const { x, y, width, height } = logout.getBoundingClientRect();
+      expect(logout.contains(doc.elementFromPoint(x + width / 2, y + height / 2))).toBe(true);
     });
   },
 };

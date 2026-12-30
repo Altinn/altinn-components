@@ -1,6 +1,7 @@
 import type { Meta } from '@storybook/react-vite';
 import { useState } from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { mockPolyfilledPopover } from '../../test-utils/mockPolyfilledPopover';
 import { Toolbar } from './Toolbar';
 import { ToolbarFilter, type ToolbarFilterProps } from './ToolbarFilter';
 import { ToolbarMenu } from './ToolbarMenu';
@@ -365,6 +366,34 @@ export const FullscreenIsModalDialog = {
     await userEvent.click(within(dialog).getByRole('button', { name: /Lukk|Close/ }));
     await waitFor(() => expect(statusBtn).toHaveAttribute('aria-expanded', 'false'));
 
+    expect(dialog.matches(':modal')).toBe(false);
+    await waitFor(() => expect(statusBtn).toHaveFocus());
+  },
+};
+
+/** Browsers got `<dialog>` before popovers, so the full-screen panel is a modal dialog without them too. */
+export const FullscreenIsModalDialogWithPolyfilledPopover = {
+  globals: {
+    viewport: { value: 'mobile1' },
+  },
+  parameters: { screenshot: { skip: true } },
+  beforeEach: mockPolyfilledPopover,
+  render: ListboxKeyboard.render,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const canvas = within(canvasElement);
+    expect(window.innerWidth).toBeLessThan(1024);
+
+    const statusBtn = await canvas.findByRole('button', { name: /^Status/i });
+    await userEvent.click(statusBtn);
+
+    const dialog = await within(canvasElement.ownerDocument.body).findByRole('dialog', { name: 'Status' });
+    expect(dialog.tagName).toBe('DIALOG');
+    expect(dialog.matches(':modal')).toBe(true);
+    statusBtn.focus();
+    expect(statusBtn).not.toHaveFocus();
+
+    await userEvent.click(within(dialog).getByRole('button', { name: /Lukk|Close/ }));
+    await waitFor(() => expect(statusBtn).toHaveAttribute('aria-expanded', 'false'));
     expect(dialog.matches(':modal')).toBe(false);
     await waitFor(() => expect(statusBtn).toHaveFocus());
   },
