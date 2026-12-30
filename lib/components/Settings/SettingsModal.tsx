@@ -20,6 +20,7 @@ export interface SettingsModalProps extends Omit<ModalBaseProps, 'title'> {
   icon?: ModalHeaderProps['icon'];
   title?: ModalHeaderProps['title'];
   description?: ModalHeaderProps['description'];
+  closeTitle?: ModalHeaderProps['closeTitle'];
   buttons?: SettingsModalButtonProps[];
 }
 
@@ -27,6 +28,7 @@ export const SettingsModal = ({
   icon,
   title,
   description,
+  closeTitle,
   open,
   onClose,
   buttons,
@@ -34,8 +36,8 @@ export const SettingsModal = ({
   ...args
 }: SettingsModalProps) => {
   return (
-    <ModalBase {...args} open={open} onClose={onClose}>
-      <ModalHeader icon={icon} title={title} description={description} onClose={onClose} />
+    <ModalBase aria-label={typeof title === 'string' ? title : undefined} {...args} open={open} onClose={onClose}>
+      <ModalHeader icon={icon} title={title} description={description} closeTitle={closeTitle} onClose={onClose} />
       <ModalBody>
         {children}
         {buttons?.length && (

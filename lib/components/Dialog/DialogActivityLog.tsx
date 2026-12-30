@@ -10,7 +10,7 @@ export interface DialogActivityLogProps extends ActivityLogProps {
 
 export const DialogActivityLog = ({ title, toolbar, open, onClose, ...activityLog }: DialogActivityLogProps) => {
   return (
-    <ModalBase open={open} onClose={onClose} variant="content">
+    <ModalBase open={open} onClose={onClose} variant="content" aria-label={title}>
       <ModalHeader title={title} onClose={onClose} />
       <ModalBody>
         {toolbar && <Toolbar {...toolbar} />}

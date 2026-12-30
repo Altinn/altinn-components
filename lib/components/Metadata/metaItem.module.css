@@ -73,15 +73,8 @@
   color: var(--ds-color-text-default);
 }
 
-button.item:hover,
-a.item:hover,
-button.item:hover strong,
-a.item:hover strong {
-  color: var(--ds-color-base-hover);
-  cursor: pointer;
-}
-
-button.item:hover,
-a.item:hover {
-  text-decoration: underline;
+/* interactive items render as <Button variant="subtle"> */
+.button {
+  column-gap: 0.25em;
+  --var-meta-font-weight: 400;
 }

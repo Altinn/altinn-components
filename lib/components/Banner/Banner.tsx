@@ -94,7 +94,7 @@ export const Banner = ({
           aria-label={closeTitle}
           icon
         >
-          <XMarkIcon />
+          <XMarkIcon aria-hidden="true" />
         </Button>
       )}
     </section>

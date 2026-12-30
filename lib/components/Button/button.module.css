@@ -41,6 +41,25 @@
   --dsc-button-color--hover: var(--ds-color-text-default);
 }
 
+/* subtle variant */
+.button[data-variant="subtle"] {
+  --dsc-button-border-width: 0;
+  --dsc-button-padding: 0;
+  --dsc-button-size: auto; /* covers min-height and min-width */
+  --dsc-button-background: transparent;
+  --dsc-button-background--active: transparent;
+  --dsc-button-background--hover: transparent;
+  --dsc-button-color: var(--ds-color-text-subtle);
+  --dsc-button-color--hover: var(--ds-color-text-default);
+}
+.button[data-variant="subtle"]:hover:not([aria-disabled="true"]) {
+  text-decoration: underline;
+}
+.button[data-variant="subtle"] > svg:first-child,
+.button[data-variant="subtle"] > svg:last-child {
+  margin-inline: 0; /* keep icons inside button, since padding is 0 */
+}
+
 /* mini size */
 .button[data-size="mini"] {
   display: inline-flex;

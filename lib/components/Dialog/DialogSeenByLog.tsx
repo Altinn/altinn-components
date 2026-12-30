@@ -8,7 +8,7 @@ export interface DialogSeenByLogProps extends SeenByLogProps {
 
 export const DialogSeenByLog = ({ title, items, endUserLabel, open, onClose }: DialogSeenByLogProps) => {
   return (
-    <ModalBase open={open} onClose={onClose} variant="content">
+    <ModalBase open={open} onClose={onClose} variant="content" aria-label={title}>
       <ModalHeader title={title} onClose={onClose} />
       <ModalBody>
         <SeenByLog items={items} size="md" endUserLabel={endUserLabel} />

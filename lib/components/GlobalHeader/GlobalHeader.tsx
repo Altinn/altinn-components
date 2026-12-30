@@ -25,8 +25,10 @@ export interface GlobalHeaderProps {
   accountSelector?: AccountSelectorProps;
   badge?: BadgeProps | undefined;
   logo?: HeaderLogoProps;
-  /** Whether to disable account selection */
+  /** Render the account button as a read-only indicator and suppress the account selector drawer. */
   disableAccountSelection?: boolean;
+  /** Disable the global menu button. */
+  disableGlobalMenu?: boolean;
   onLoginClick?: () => void;
 }
 
@@ -39,9 +41,10 @@ export const GlobalHeader = ({
   logo = {},
   badge,
   disableAccountSelection,
+  disableGlobalMenu,
   onLoginClick,
 }: GlobalHeaderProps) => {
-  const { currentId, toggleId, closeAll } = useRootContext();
+  const { currentId, toggleId, closeAll, languageCode } = useRootContext();
 
   const onToggleAccountMenu = () => {
     window.scrollTo(0, 0);
@@ -52,7 +55,8 @@ export const GlobalHeader = ({
     toggleId('menu');
   };
 
-  const accountSelectionOpen = currentId === 'account' || accountSelector?.forceOpenFullScreen || false;
+  const accountSelectionOpen = currentId === 'account';
+  const menuOpen = currentId === 'menu' && !disableGlobalMenu;
 
   const [expanded, setExpanded] = useState(false);
 
@@ -61,45 +65,54 @@ export const GlobalHeader = ({
   return (
     <header className={styles.header} data-current-id={currentId}>
       <div className={styles.container}>
-        <nav className={styles.nav} aria-label="hovednavigasjon">
+        <nav className={styles.nav} aria-label={getTexts(languageCode).navigation}>
           <HeaderLogo {...logo} badge={badge} className={styles.logo} />
           {accountSelector && (
             <>
               <GlobalAccountButton
                 currentAccount={accountSelector.accountMenu?.currentAccount}
-                onClick={accountSelector.accountMenu?.currentAccount ? onToggleAccountMenu : onLoginClick}
+                onClick={
+                  disableAccountSelection
+                    ? undefined
+                    : accountSelector.accountMenu?.currentAccount
+                      ? onToggleAccountMenu
+                      : onLoginClick
+                }
                 expanded={accountSelectionOpen}
                 loading={accountSelector.loading}
-                disabled={accountSelector.forceOpenFullScreen}
                 disableAccountSelection={disableAccountSelection}
+                aria-controls={accountSelectionOpen && !disableAccountSelection ? 'header-account' : undefined}
               />
-              <HeaderDrawer
-                id="header-account"
-                open={accountSelectionOpen}
-                onClose={closeAll}
-                closedBy={accountSelector?.forceOpenFullScreen ? 'none' : 'any'}
-                ariaLabelledby="account-selector-heading"
-                expanded={accountSelector?.forceOpenFullScreen || expanded}
-                onToggle={() => setExpanded(!expanded)}
-                expandable={
-                  (accountSelector.accountCount ?? accountSelector.accountMenu.items.length) >
-                  MIN_ITEMS_FOR_EXPANDABLE_DRAWER
-                }
-              >
-                <AccountSelector {...accountSelector} forceOpenFullScreen={accountSelector.forceOpenFullScreen} />
-              </HeaderDrawer>
+              {!disableAccountSelection && (
+                <HeaderDrawer
+                  id="header-account"
+                  open={accountSelectionOpen}
+                  onClose={closeAll}
+                  closedBy="any"
+                  ariaLabelledby="account-selector-heading"
+                  expanded={expanded}
+                  onToggle={() => setExpanded(!expanded)}
+                  expandable={
+                    (accountSelector.accountCount ?? accountSelector.accountMenu.items.length) >
+                    MIN_ITEMS_FOR_EXPANDABLE_DRAWER
+                  }
+                >
+                  <AccountSelector {...accountSelector} />
+                </HeaderDrawer>
+              )}
             </>
           )}
           <HeaderDropdown
             id="header-menu"
-            open={currentId === 'menu'}
+            open={menuOpen}
             onClose={closeAll}
             trigger={
               <GlobalMenuButton
                 onClick={onToggleMenu}
-                expanded={currentId === 'menu'}
-                disabled={accountSelector?.forceOpenFullScreen}
+                expanded={menuOpen}
+                disabled={disableGlobalMenu}
                 label={globalMenu?.menuLabel}
+                aria-controls={menuOpen ? 'header-menu-panel' : undefined}
               />
             }
           >
@@ -108,11 +121,24 @@ export const GlobalHeader = ({
               menu={isDesktop ? desktopMenu || globalMenu?.menu : mobileMenu || globalMenu?.menu}
               onClose={closeAll}
               localeSwitcher={locale}
-              isOpen={currentId === 'menu'}
+              isOpen={menuOpen}
             />
           </HeaderDropdown>
         </nav>
       </div>
     </header>
   );
+};
+
+// TODO: Move to a common texts files when i18next is added
+// This is only a temporary solution for providing texts in different languages in a very simple POC
+const getTexts = (languageCode: string | undefined) => {
+  switch (languageCode) {
+    case 'nn':
+      return { navigation: 'Hovudnavigasjon' };
+    case 'en':
+      return { navigation: 'Main navigation' };
+    default:
+      return { navigation: 'Hovednavigasjon' };
+  }
 };

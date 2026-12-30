@@ -1,5 +1,6 @@
 import { ChevronUpDownIcon } from '@navikt/aksel-icons';
-import { memo, useCallback, useMemo } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef } from 'react';
+import { useIsDesktop } from '../../hooks/useIsDesktop.ts';
 import { Button, type ButtonProps } from '../Button';
 import { Dropdown, type DropdownProps } from '../Dropdown';
 import { Menu, type MenuItemProps, type MenuProps } from '../Menu/';
@@ -15,23 +16,40 @@ export interface ToolbarMenuProps extends Omit<MenuProps, 'variant'> {
   variant?: ButtonProps['variant'];
   dropdownSize?: DropdownProps['size'];
   onSelectId?: (id: string) => void;
+  /** Called when the menu opens or closes, e.g. to fetch items lazily on first open */
+  onOpenChange?: (open: boolean) => void;
 }
 
 export const ToolbarMenu = memo(
   ({
     disabled,
-    label = 'Label',
+    label,
     variant = 'solid',
-    title = 'Title',
+    title,
     htmlTitle,
     items = [],
     dropdownSize = 'sm',
     id = 'toolbar-menu',
     onSelectId,
+    onOpenChange,
     ...props
   }: ToolbarMenuProps) => {
-    const ctrl = useDropdownMenuController({ id, returnFocusOnClose: true });
-    const a11yMode = props.searchable ? 'combobox' : 'menu';
+    const isDesktop = useIsDesktop();
+    /** Below desktop width it is a plain list with Tab and no arrow keys, as in ContextMenu. Search keeps the arrow keys. */
+    const isPlainList = !isDesktop && !props.searchable;
+    const a11yMode = props.searchable ? 'combobox' : isPlainList ? 'list' : 'listbox';
+    const ctrl = useDropdownMenuController({
+      id,
+      popup: props.searchable ? 'dialog' : 'listbox',
+      variant: 'drawer-dropdown',
+    });
+    const prevOpenRef = useRef(ctrl.open);
+
+    useEffect(() => {
+      if (prevOpenRef.current === ctrl.open) return;
+      prevOpenRef.current = ctrl.open;
+      onOpenChange?.(ctrl.open);
+    }, [ctrl.open, onOpenChange]);
     const handleSelect = useCallback(
       (item: MenuItemProps) => {
         onSelectId?.(item?.id ?? '');
@@ -48,9 +66,12 @@ export const ToolbarMenu = memo(
       [items, handleSelect],
     );
 
+    const purpose = title && title !== label && <span className="ds-sr-only">{title}: </span>;
+
     if (disabled) {
       return (
         <Button className={styles.button} variant={variant} title={htmlTitle} disabled>
+          {purpose}
           <span className={styles.label}>{label}</span>
           <ChevronUpDownIcon aria-hidden="true" focusable="false" />
         </Button>
@@ -60,9 +81,8 @@ export const ToolbarMenu = memo(
     return (
       <span className={styles.menu}>
         <Dropdown
-          id={id}
-          variant="drawer-dropdown"
-          title={title}
+          {...ctrl.dropdownProps}
+          title={title ?? label}
           size={dropdownSize}
           trigger={
             <Button
@@ -70,27 +90,26 @@ export const ToolbarMenu = memo(
               variant={variant}
               title={htmlTitle}
               onClick={ctrl.toggleMenu}
-              aria-expanded={ctrl.open}
-              aria-haspopup="menu"
-              aria-controls={ctrl.open ? ctrl.menuId : undefined}
+              {...ctrl.triggerProps}
               ref={ctrl.triggerRef as React.Ref<HTMLButtonElement>}
             >
+              {purpose}
               <span className={styles.label}>{label}</span>
               <ChevronUpDownIcon aria-hidden="true" focusable="false" />
             </Button>
           }
           open={ctrl.open}
           onClose={() => ctrl.setOpen(false)}
-          {...(props?.searchable ? {} : ctrl.dropdownA11yProps)}
         >
           <Menu
             {...props}
             items={selectableItems}
-            keyboardEvents={ctrl.open}
+            keyboardEvents={ctrl.open && !isPlainList}
             a11yMode={a11yMode}
             open={ctrl.open}
-            scrollToTopOnOpen={props.virtualized}
-            {...(a11yMode === 'combobox' ? { id: ctrl.menuId } : ctrl.menuA11yProps)}
+            scrollToTopOnOpen
+            {...ctrl.listProps}
+            aria-label={title}
           />
         </Dropdown>
       </span>

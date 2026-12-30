@@ -1,5 +1,6 @@
 import type { Meta } from '@storybook/react-vite';
 import { useMemo, useState } from 'react';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { Flex } from '../Page';
 import { ToolbarMenu } from '../Toolbar';
 import { Menu } from './Menu';
@@ -68,4 +69,36 @@ export const ToolbarVirtualizedMenu = () => {
 ToolbarVirtualizedMenu.parameters = {
   //can't screenshot with useRandomMenuItems
   screenshot: { skip: true },
+};
+
+ToolbarVirtualizedMenu.play = async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  const canvas = within(canvasElement);
+  const doc = canvasElement.ownerDocument;
+
+  const button = canvas.getByRole('button', { name: 'Title: Select account' });
+  await userEvent.click(button);
+
+  const input = await within(doc.body).findByRole('combobox');
+  await waitFor(() => expect(input).toHaveFocus());
+  const listbox = doc.getElementById('toolbar-menu-listbox') as HTMLElement;
+  await waitFor(() => expect(within(listbox).getAllByRole('option').length).toBeGreaterThan(0));
+
+  const favourites = within(listbox).getByRole('group', { name: 'Favoritter' });
+  const favourite = within(favourites).getByRole('option');
+  expect(favourite).toHaveAttribute('aria-posinset', '1');
+  expect(favourite).toHaveAttribute('aria-setsize', '1');
+  expect(within(listbox).getByText('Favoritter')).toHaveAttribute('aria-hidden', 'true');
+
+  for (let i = 0; i < 40; i++) {
+    await userEvent.keyboard('{ArrowDown}');
+  }
+  await waitFor(() => {
+    const active = doc.getElementById(input.getAttribute('aria-activedescendant') ?? '');
+    expect(active).toBeTruthy();
+    const activeRect = (active as HTMLElement).getBoundingClientRect();
+    const listRect = listbox.getBoundingClientRect();
+    expect(activeRect.top).toBeGreaterThanOrEqual(listRect.top - 1);
+    expect(activeRect.bottom).toBeLessThanOrEqual(listRect.bottom + 1);
+  });
+  expect(listbox.scrollTop).toBeGreaterThan(0);
 };

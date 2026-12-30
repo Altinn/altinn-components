@@ -7,6 +7,7 @@ const meta: Meta<typeof BookmarkModal> = {
   component: BookmarkModal,
   args: {
     title: 'Lagre søk',
+    closeTitle: 'Lukk',
     params: [
       {
         type: 'search',

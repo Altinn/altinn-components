@@ -20,7 +20,7 @@ export const Modal = ({ open, onClose, dismissable, closeTitle, children, ...pro
           aria-label={closeTitle ?? 'Close'}
           size="sm"
         >
-          <XMarkIcon style={{ fontSize: '1.5em' }} />
+          <XMarkIcon aria-hidden="true" style={{ fontSize: '1.5em' }} />
         </Button>
       )}
       {children}

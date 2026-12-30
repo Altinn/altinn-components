@@ -16,11 +16,11 @@ export interface TimelineHeaderProps {
 export const TimelineHeader = ({ as = 'li', loading, color, icon, children }: TimelineHeaderProps) => {
   return (
     <Flex as={as} className={styles.header} color={color}>
-      <aside className={styles.sidebar}>
+      <div className={styles.sidebar}>
         <Skeleton variant="circle" loading={loading}>
           <TimelineIcon icon={icon} theme="base" size="lg" />
         </Skeleton>
-      </aside>
+      </div>
       <div className={styles.content}>
         <Byline loading={loading} size="lg">
           {children}

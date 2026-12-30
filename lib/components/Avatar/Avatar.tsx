@@ -1,5 +1,5 @@
 'use client';
-import { TenancyIcon } from '@navikt/aksel-icons';
+import { RobotSmileIcon } from '@navikt/aksel-icons';
 import cx from 'classnames';
 import { type CSSProperties, type ReactElement, useState } from 'react';
 import { Skeleton } from '../Skeleton';
@@ -126,11 +126,15 @@ export const Avatar = ({
           )}
           {type === 'system' && !usingImageUrl && (
             <span className={styles.icon}>
-              <TenancyIcon className={styles.svg} />
+              <RobotSmileIcon className={styles.svg} />
             </span>
           )}
         </div>
-        {!usingImageUrl && type !== 'system' && <span className={styles.label}>{customLabel || initials}</span>}
+        {!usingImageUrl && type !== 'system' && (
+          <span className={styles.label} translate="no">
+            {customLabel || initials}
+          </span>
+        )}
         {isDeleted && (
           <svg
             aria-hidden="true"
@@ -139,7 +143,7 @@ export const Avatar = ({
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
           >
-            <path d="M0 24L24 -1.20156e-06" stroke="currentColor" />
+            <path d="M0 24L24 0" stroke="currentColor" strokeWidth="1.25px" />
           </svg>
         )}
       </Skeleton>

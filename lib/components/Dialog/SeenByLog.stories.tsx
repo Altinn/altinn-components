@@ -6,7 +6,7 @@ import { skatt } from '../../../examples/avatar';
 const meta = {
   title: 'Inbox/Dialog/SeenByLog',
   component: SeenByLog,
-  tags: ['autodocs', 'beta'],
+  tags: ['autodocs'],
   parameters: {},
   args: {
     title: 'Sett av deg+4',
@@ -86,7 +86,7 @@ export const SeenByLogModal = (args: SeenByLogProps) => {
   return (
     <>
       <Button onClick={() => setOpen(true)}>Open Modal</Button>
-      <ModalBase open={open} onClose={onClose} variant="content">
+      <ModalBase aria-label="Hvem har sett dialogen?" open={open} onClose={onClose} variant="content">
         <ModalHeader title="Hvem har sett dialogen?" onClose={onClose} />
         <ModalBody>
           <SeenByLog items={args.items} size="md" />

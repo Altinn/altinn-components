@@ -16,6 +16,7 @@ export interface TimelineSectionProps {
   border?: TimelineBaseProps['border'];
   borderColor?: TimelineBaseProps['borderColor'];
   color?: TimelineBaseProps['color'];
+  variant?: TimelineBaseProps['variant'];
   typographyProps?: TypographyProps;
   margin?: SectionProps['margin'];
   spacing?: SectionProps['spacing'];
@@ -34,6 +35,7 @@ export const TimelineSection = ({
   as = 'li',
   border = 'strong',
   color,
+  variant,
   typographyProps = {},
   datetime,
   byline,
@@ -45,6 +47,7 @@ export const TimelineSection = ({
       level={level}
       border={border}
       color={color}
+      variant={variant}
       borderColor={unread ? color : 'neutral'}
       as={as}
     >

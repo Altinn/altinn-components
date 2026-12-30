@@ -33,7 +33,7 @@ export const PageNav = ({
         <Breadcrumbs items={breadcrumbs} />
       ) : (
         <Button {...backButton} variant="ghost" size="sm">
-          <ArrowLeftIcon />
+          <ArrowLeftIcon aria-hidden="true" />
           <span>{backButton?.label || 'Back'}</span>
         </Button>
       )}

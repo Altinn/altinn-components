@@ -32,12 +32,12 @@ export const AttachmentLink = ({
   disabled,
   target = '_blank',
 }: AttachmentLinkProps) => {
-  const applicableIcon = disabled ? FileXMarkIcon : icon || FileIcon;
+  const applicableIcon = disabled && !icon ? FileXMarkIcon : icon || FileIcon;
 
   return (
     <span className={styles.item}>
       <span>
-        <a href={href} aria-disabled={disabled} className={styles.link} target={target} rel="noreferrer">
+        <a href={href} aria-disabled={disabled} className={`${styles.link} ds-focus`} target={target} rel="noreferrer">
           <Icon svgElement={applicableIcon} altText={iconAltText} className={styles.icon} />
           <span className={styles.label}>{label}</span>
         </a>

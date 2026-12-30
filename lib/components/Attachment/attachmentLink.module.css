@@ -26,6 +26,7 @@
 
 .label {
   text-decoration: underline;
+  text-underline-offset: 0.24em;
 }
 
 .link:hover .label {
@@ -33,7 +34,8 @@
 }
 
 .link[aria-disabled="true"] .label {
-  text-decoration: line-through;
+  opacity: 0.9;
+  text-decoration: none;
 }
 
 .badge {

@@ -1,5 +1,6 @@
 import type { Meta } from '@storybook/react-vite';
 import { useState } from 'react';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { Button } from '../Button';
 import { Section } from '../Page';
 import { SelectDateFilter } from './SelectDateFilter';
@@ -7,6 +8,7 @@ import { Toolbar } from './Toolbar.tsx';
 import { ToolbarFilter, type ToolbarFilterProps } from './ToolbarFilter';
 import { inboxFilters, timeFilter } from './example.data';
 import { useInboxFilter } from './example.hooks';
+import type { FilterState } from './useFilter';
 
 const meta = {
   title: 'Toolbar/ToolbarFilter',
@@ -95,4 +97,44 @@ export const Datepicker = () => {
       <Section margin="section">State: {JSON.stringify(inboxFilter.filterState)}</Section>
     </Toolbar>
   );
+};
+
+export const RemovingAFilterClearsAllItsValues = {
+  parameters: { screenshot: { skip: true } },
+  render: () => {
+    const [filterState, setFilterState] = useState<FilterState>({
+      status: [],
+      unread: ['true'],
+      time: ['fromAndToDate'],
+      fromDate: ['2026-01-01'],
+      toDate: ['2026-01-31'],
+      content: [],
+      drafts: ['true'],
+    });
+    return (
+      <Toolbar>
+        <ToolbarFilter
+          filters={inboxFilters.map((item) => ({ ...item, removable: true }))}
+          filterState={filterState}
+          onFilterStateChange={setFilterState}
+        />
+        <output data-testid="state">{JSON.stringify(filterState)}</output>
+      </Toolbar>
+    );
+  },
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const canvas = within(canvasElement);
+    expect(await canvas.findByRole('button', { name: 'Nullstill' })).toBeInTheDocument();
+
+    // Status keeps «Ulest» under `unread`, Dato keeps its dates under `fromDate` and `toDate`,
+    // and Inneholder keeps each option under its own name. Removed last to first.
+    for (let i = 0; i < 3; i++) {
+      const removeButtons = canvas.getAllByRole('button', { name: /^Fjern filter/ });
+      await userEvent.click(removeButtons[removeButtons.length - 1]);
+    }
+
+    await waitFor(() => expect(canvas.queryAllByRole('button', { name: /^Fjern filter/ })).toHaveLength(0));
+    expect(JSON.parse(canvas.getByTestId('state').textContent ?? '{}')).toEqual({});
+    expect(canvas.queryByRole('button', { name: 'Nullstill' })).not.toBeInTheDocument();
+  },
 };

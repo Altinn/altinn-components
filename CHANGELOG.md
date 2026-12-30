@@ -1,5 +1,277 @@
 # Changelog
 
+## [0.83.1](https://github.com/Altinn/altinn-components/compare/v0.83.0...v0.83.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **Toolbar:** keep focus in filters and use Tab on small screens ([#1544](https://github.com/Altinn/altinn-components/issues/1544)) ([76d385e](https://github.com/Altinn/altinn-components/commit/76d385e4dc436d32ea8c3c2239128c2dd7eae17e))
+
+## [0.83.0](https://github.com/Altinn/altinn-components/compare/v0.82.3...v0.83.0) (2026-12-22)
+
+
+### Features
+
+* **Button:** add subtle Button variant ([#1528](https://github.com/Altinn/altinn-components/issues/1528)) ([44acfb6](https://github.com/Altinn/altinn-components/commit/44acfb6db1970b892d472a4ae699a577df4a3394))
+* **ContextMenu:** open full screen with a heading below desktop width ([#1534](https://github.com/Altinn/altinn-components/issues/1534)) ([016a4aa](https://github.com/Altinn/altinn-components/commit/016a4aac08678ad3c9cc183ab2c9464de931fdab))
+* **Timeline:** add variant as prop for Timeline component ([#1531](https://github.com/Altinn/altinn-components/issues/1531)) ([d4494de](https://github.com/Altinn/altinn-components/commit/d4494de10e66bd18bb9e8c31d208275ffb0db658))
+
+
+### Miscellaneous Chores
+
+* **deps:** update dependency vite to v7.3.8 [security] ([#1540](https://github.com/Altinn/altinn-components/issues/1540)) ([c9de120](https://github.com/Altinn/altinn-components/commit/c9de12034f431762c81326a4f39c41feef7f77d4))
+* **Dialog:** use new subtle button for SeenByLogButton and MetaItem ([#1529](https://github.com/Altinn/altinn-components/issues/1529)) ([ffb5cd5](https://github.com/Altinn/altinn-components/commit/ffb5cd5ac4b77161eca685fa1fddc6930cfb75ed))
+
+## [0.82.3](https://github.com/Altinn/altinn-components/compare/v0.82.2...v0.82.3) (2026-12-16)
+
+
+### Bug Fixes
+
+* **deps:** resolve ws, glob and minimatch audit findings ([#1532](https://github.com/Altinn/altinn-components/issues/1532)) ([48c8c03](https://github.com/Altinn/altinn-components/commit/48c8c03a6055591a0b1110d6d87a2000238f92ca))
+
+## [0.82.2](https://github.com/Altinn/altinn-components/compare/v0.82.1...v0.82.2) (2026-12-14)
+
+
+### Bug Fixes
+
+* **Avatar:** increase border-width of sub-entities ([#1504](https://github.com/Altinn/altinn-components/issues/1504)) ([b836636](https://github.com/Altinn/altinn-components/commit/b836636290002cf9db6c6c7da286735886bdc09b))
+* **SkyraSurvey:** point at skyra-survey.js captured 2026-12-01 ([#1499](https://github.com/Altinn/altinn-components/issues/1499)) ([f604536](https://github.com/Altinn/altinn-components/commit/f604536378012fe295d67a3cce6b39d7bcf8f5d5))
+* **storybook:** show JSX snippets and props tables in docs ([#1527](https://github.com/Altinn/altinn-components/issues/1527)) ([d38dfbc](https://github.com/Altinn/altinn-components/commit/d38dfbc2d5abf9d458e65c900dcc0dec6e662f43))
+
+## [0.82.1](https://github.com/Altinn/altinn-components/compare/v0.82.0...v0.82.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **Dropdown:** match server-rendered HTML and keep mobile panel on screen ([#1525](https://github.com/Altinn/altinn-components/issues/1525)) ([2693765](https://github.com/Altinn/altinn-components/commit/26937657b75154e5365096417cd702b6bcd25ea0))
+
+
+### Miscellaneous Chores
+
+* **GlobalMenu:** use heart icon for actors and rename archive item in stories ([#1523](https://github.com/Altinn/altinn-components/issues/1523)) ([86f0ccd](https://github.com/Altinn/altinn-components/commit/86f0ccdafaee526d269dd6207b76210e36ea3558))
+
+## [0.82.0](https://github.com/Altinn/altinn-components/compare/v0.81.7...v0.82.0) (2026-12-07)
+
+
+### Features
+
+* **GlobalMenu:** improve visual hierarchy of the main menu ([#1491](https://github.com/Altinn/altinn-components/issues/1491)) ([670c20a](https://github.com/Altinn/altinn-components/commit/670c20aa8e578982b7c44648883e0bd8b9d30651))
+
+## [0.81.7](https://github.com/Altinn/altinn-components/compare/v0.81.6...v0.81.7) (2026-12-07)
+
+
+### Bug Fixes
+
+* **GlobalAccountButton:** also include description in aria-label ([#1519](https://github.com/Altinn/altinn-components/issues/1519)) ([be6bfc5](https://github.com/Altinn/altinn-components/commit/be6bfc5da72e2fa23a72d8f2af78a343f1b61147))
+* **menu:** match organisation numbers regardless of spacing ([#1520](https://github.com/Altinn/altinn-components/issues/1520)) ([fe12d56](https://github.com/Altinn/altinn-components/commit/fe12d56fdd9fa72ebbb166a7f6a36bd3a80ca88a))
+
+## [0.81.6](https://github.com/Altinn/altinn-components/compare/v0.81.5...v0.81.6) (2026-12-04)
+
+
+### Bug Fixes
+
+* **Modal:** give dialogs an accessible name ([#1513](https://github.com/Altinn/altinn-components/issues/1513)) ([18de060](https://github.com/Altinn/altinn-components/commit/18de060f4022b8554ad7d9af28f656e97c2f46d4))
+
+## [0.81.5](https://github.com/Altinn/altinn-components/compare/v0.81.4...v0.81.5) (2026-12-04)
+
+
+### Bug Fixes
+
+* **DialogActions:** let long action labels wrap on narrow screens ([#1516](https://github.com/Altinn/altinn-components/issues/1516)) ([1d5aabf](https://github.com/Altinn/altinn-components/commit/1d5aabf06f2ec50a03db8405945744bde2a3f287))
+
+## [0.81.4](https://github.com/Altinn/altinn-components/compare/v0.81.3...v0.81.4) (2026-12-03)
+
+
+### Bug Fixes
+
+* **ContextMenu:** stop tooltip flash on tap and menu lag on scroll ([#1511](https://github.com/Altinn/altinn-components/issues/1511)) ([5afa2e7](https://github.com/Altinn/altinn-components/commit/5afa2e77c2a26fd65358034719dd568063e60845))
+
+## [0.81.3](https://github.com/Altinn/altinn-components/compare/v0.81.2...v0.81.3) (2026-12-01)
+
+
+### Bug Fixes
+
+* **globalmenu:** make logout button full width again ([#1505](https://github.com/Altinn/altinn-components/issues/1505)) ([f8d611c](https://github.com/Altinn/altinn-components/commit/f8d611cfd08048cf2dd532f8da8bc9a0e4310f6f))
+
+## [0.81.2](https://github.com/Altinn/altinn-components/compare/v0.81.1...v0.81.2) (2026-12-01)
+
+
+### Bug Fixes
+
+* **menu:** improved semantics ([#1480](https://github.com/Altinn/altinn-components/issues/1480)) ([67331e0](https://github.com/Altinn/altinn-components/commit/67331e08f0e5b452288c179a0889cf544dd43404))
+
+## [0.81.1](https://github.com/Altinn/altinn-components/compare/v0.81.0...v0.81.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* **DialogList:** render title as h2 instead of h1 ([#1497](https://github.com/Altinn/altinn-components/issues/1497)) ([73926b7](https://github.com/Altinn/altinn-components/commit/73926b7b943f3207689d67df869b2f82b06b93e9))
+
+## [0.81.0](https://github.com/Altinn/altinn-components/compare/v0.80.1...v0.81.0) (2026-11-27)
+
+
+### Features
+
+* **inbox:** show attachments and transmissions hidden from the user ([#1492](https://github.com/Altinn/altinn-components/issues/1492)) ([d487e7b](https://github.com/Altinn/altinn-components/commit/d487e7bac5026203b295a1fd1443c6c92fd26988))
+
+
+### Bug Fixes
+
+* add aria-hidden to some button child svg elements ([#1493](https://github.com/Altinn/altinn-components/issues/1493)) ([310ac44](https://github.com/Altinn/altinn-components/commit/310ac44c4599cb6e67ab4997ba31d50b7d1cafa6))
+* do not set aria-label to the same value as name prop in UserListItem ([#1494](https://github.com/Altinn/altinn-components/issues/1494)) ([b99db9f](https://github.com/Altinn/altinn-components/commit/b99db9fadd0b040f030f6505b4e567aaf1719759))
+
+## [0.80.1](https://github.com/Altinn/altinn-components/compare/v0.80.0...v0.80.1) (2026-11-26)
+
+
+### Bug Fixes
+
+* **Bulk:** single tab stop and item focus ring for checkboxes ([#1487](https://github.com/Altinn/altinn-components/issues/1487)) ([335e01e](https://github.com/Altinn/altinn-components/commit/335e01e4468ed6aff93e18115130d0ef36f11145))
+* **DialogListItem:** render title and summary as text instead of headings ([#1488](https://github.com/Altinn/altinn-components/issues/1488)) ([3feefdc](https://github.com/Altinn/altinn-components/commit/3feefdc192938a41e6d8b9c8aee43b75a3f8c715))
+* **GlobalMenu:** only reset scroll position when menu opens ([#1490](https://github.com/Altinn/altinn-components/issues/1490)) ([2e7b222](https://github.com/Altinn/altinn-components/commit/2e7b222ed464e59bd275bdb98af626bff8ca9f23))
+* **useAccountSelector:** change bokmål spelling of 'favoritter' in account selector ([#1484](https://github.com/Altinn/altinn-components/issues/1484)) ([e2b02cf](https://github.com/Altinn/altinn-components/commit/e2b02cff199804057ddd0aa4ce2daf010caa1aa4))
+
+
+### Miscellaneous Chores
+
+* remove unused description prop, dead ListItemHeader class and unused examples ([#1489](https://github.com/Altinn/altinn-components/issues/1489)) ([fdb0178](https://github.com/Altinn/altinn-components/commit/fdb017863005f0995ab5fbb76a5727e0f130b140))
+
+## [0.80.0](https://github.com/Altinn/altinn-components/compare/v0.79.2...v0.80.0) (2026-11-16)
+
+
+### Features
+
+* **Avatar:** Replace system user Avatar icon with RobotSmileIcon ([#1478](https://github.com/Altinn/altinn-components/issues/1478)) ([be4971b](https://github.com/Altinn/altinn-components/commit/be4971b43107925d8f95db88cc97860b645d37e5))
+
+
+### Bug Fixes
+
+* **AuthEvidence:** icon from screen readers ([#1483](https://github.com/Altinn/altinn-components/issues/1483)) ([38150fa](https://github.com/Altinn/altinn-components/commit/38150fa8664592b560647a82a1df5be21eb30320))
+* **BulkHeader:** use visible text as accessible name for dismiss button ([#1479](https://github.com/Altinn/altinn-components/issues/1479)) ([98ae34d](https://github.com/Altinn/altinn-components/commit/98ae34dabb25033330a9a6c9aa5671a772ea4113))
+* **SkyraSurvey:** point at skyra-survey.js captured 2026-11-01 ([#1454](https://github.com/Altinn/altinn-components/issues/1454)) ([d6a4a45](https://github.com/Altinn/altinn-components/commit/d6a4a45e459f2f0741a090fcd5cf013e0909244b))
+
+
+### Miscellaneous Chores
+
+* add VS Code settings to format with Biome ([#1476](https://github.com/Altinn/altinn-components/issues/1476)) ([d68a913](https://github.com/Altinn/altinn-components/commit/d68a9136156f6a9fb2b8d77e45b4b5d895083466))
+* **storybook:** clean up overlapping and outdated stories ([#1475](https://github.com/Altinn/altinn-components/issues/1475)) ([38adc66](https://github.com/Altinn/altinn-components/commit/38adc66802779887eed7ea9acad125435f282e5c))
+
+## [0.79.2](https://github.com/Altinn/altinn-components/compare/v0.79.1...v0.79.2) (2026-11-03)
+
+
+### Bug Fixes
+
+* **Dropdown:** keep fixed dropdown attached to its trigger ([#1458](https://github.com/Altinn/altinn-components/issues/1458)) ([f096582](https://github.com/Altinn/altinn-components/commit/f096582de8875d0cc4233d857cf9b3601a8420dc))
+
+## [0.79.1](https://github.com/Altinn/altinn-components/compare/v0.79.0...v0.79.1) (2026-11-03)
+
+
+### Bug Fixes
+
+* **Avatar:** prevent browser translation of initials ([#1456](https://github.com/Altinn/altinn-components/issues/1456)) ([f34fb7e](https://github.com/Altinn/altinn-components/commit/f34fb7e160d5dcf7c0766fc9abcfd495c8f2d7df))
+
+## [0.79.0](https://github.com/Altinn/altinn-components/compare/v0.78.0...v0.79.0) (2026-10-30)
+
+
+### Features
+
+* **Menu:** use checkbox and radio icons for checkable menu items ([#1407](https://github.com/Altinn/altinn-components/issues/1407)) ([8d9d8ff](https://github.com/Altinn/altinn-components/commit/8d9d8ff05cfeb6f19ebed291812861617cd40d10))
+
+
+### Bug Fixes
+
+* **alert:** remove unneccessary padding ([#1452](https://github.com/Altinn/altinn-components/issues/1452)) ([372ae14](https://github.com/Altinn/altinn-components/commit/372ae141ae5c2b75e7b454016774829ec2662f2d))
+
+## [0.78.0](https://github.com/Altinn/altinn-components/compare/v0.77.2...v0.78.0) (2026-10-28)
+
+
+### Features
+
+* **Layout:** Display accountSelector as main content when forceOpenFullscreen is true ([#1430](https://github.com/Altinn/altinn-components/issues/1430)) ([42d940f](https://github.com/Altinn/altinn-components/commit/42d940f9615c5a133e3c48cdecd9d1e8eeaa98a9))
+
+## [0.77.2](https://github.com/Altinn/altinn-components/compare/v0.77.1...v0.77.2) (2026-10-28)
+
+
+### Bug Fixes
+
+* **attachmentLink:** add space between filename and underline ([#1447](https://github.com/Altinn/altinn-components/issues/1447)) ([c089b98](https://github.com/Altinn/altinn-components/commit/c089b98e591a706f83562ebc389d103b23d3f282))
+* **deps:** bump storybook, vite and vitest to resolve audit vulnerabilities ([#1448](https://github.com/Altinn/altinn-components/issues/1448)) ([a6bd816](https://github.com/Altinn/altinn-components/commit/a6bd816b57277133117ad1fa7f09be44709e132b))
+* **SkyraSurvey:** point at skyra-survey.js captured 2026-10-26 ([#1445](https://github.com/Altinn/altinn-components/issues/1445)) ([9d97502](https://github.com/Altinn/altinn-components/commit/9d975024ebc9716c6289284a97f82541872c4ef9))
+
+## [0.77.1](https://github.com/Altinn/altinn-components/compare/v0.77.0...v0.77.1) (2026-10-23)
+
+
+### Bug Fixes
+
+* **attachmentLink:** update restricted attachment links + story ([#1443](https://github.com/Altinn/altinn-components/issues/1443)) ([9d8d5a1](https://github.com/Altinn/altinn-components/commit/9d8d5a1b0a6f4f38fbd316d773b27116d70c3627))
+
+## [0.77.0](https://github.com/Altinn/altinn-components/compare/v0.76.6...v0.77.0) (2026-10-21)
+
+
+### Features
+
+* **ToolbarFilter:** add loading state and onOpenChange for lazy-loaded filters ([#1438](https://github.com/Altinn/altinn-components/issues/1438)) ([da2966a](https://github.com/Altinn/altinn-components/commit/da2966ad90d68c117b7815dd624f380311716df0))
+
+
+### Bug Fixes
+
+* add missing focus styling to some components ([#1437](https://github.com/Altinn/altinn-components/issues/1437)) ([18d7766](https://github.com/Altinn/altinn-components/commit/18d77664f17aa5e41bebb111ba623053e1dd4256))
+
+## [0.76.6](https://github.com/Altinn/altinn-components/compare/v0.76.5...v0.76.6) (2026-10-20)
+
+
+### Bug Fixes
+
+* **Footer:** don't let links break ([#1435](https://github.com/Altinn/altinn-components/issues/1435)) ([5d55b55](https://github.com/Altinn/altinn-components/commit/5d55b55acf718f920ee8f58af16fb39c3e22acbb))
+
+## [0.76.5](https://github.com/Altinn/altinn-components/compare/v0.76.4...v0.76.5) (2026-10-19)
+
+
+### Bug Fixes
+
+* **SkyraSurvey:** point at skyra-survey.js captured 2026-10-19 ([#1433](https://github.com/Altinn/altinn-components/issues/1433)) ([b725b85](https://github.com/Altinn/altinn-components/commit/b725b85b862fceb5271ace04afedf3819a18c607))
+
+## [0.76.4](https://github.com/Altinn/altinn-components/compare/v0.76.3...v0.76.4) (2026-10-16)
+
+
+### Bug Fixes
+
+* **DialogListItem:** keep seen-by avatars inset from the item corner ([#1431](https://github.com/Altinn/altinn-components/issues/1431)) ([12ffd73](https://github.com/Altinn/altinn-components/commit/12ffd7364b3bee862c3ff5aeacd2356394aa3942))
+
+## [0.76.3](https://github.com/Altinn/altinn-components/compare/v0.76.2...v0.76.3) (2026-10-15)
+
+
+### Bug Fixes
+
+* **SkyraSurvey:** point at skyra-survey.js captured 2026-10-15 ([#1428](https://github.com/Altinn/altinn-components/issues/1428)) ([d83d767](https://github.com/Altinn/altinn-components/commit/d83d7670cb5800e897233f36e77565f893e6f7c9))
+
+## [0.76.2](https://github.com/Altinn/altinn-components/compare/v0.76.1...v0.76.2) (2026-10-14)
+
+
+### Bug Fixes
+
+* **build:** keep component names readable in React DevTools ([#1423](https://github.com/Altinn/altinn-components/issues/1423)) ([08fd569](https://github.com/Altinn/altinn-components/commit/08fd569e6f6558e3bcd3ed531c028988224de636))
+
+## [0.76.1](https://github.com/Altinn/altinn-components/compare/v0.76.0...v0.76.1) (2026-10-13)
+
+
+### Bug Fixes
+
+* **Footer:** use Designsystemet focus style on footer links ([#1420](https://github.com/Altinn/altinn-components/issues/1420)) ([e3add88](https://github.com/Altinn/altinn-components/commit/e3add88cd6aa90c5a9773ab82c8f2eb587cae2d6))
+
+## [0.76.0](https://github.com/Altinn/altinn-components/compare/v0.75.3...v0.76.0) (2026-10-08)
+
+
+### Features
+
+* **DialogActions:** render all actions as buttons and remove ComboButton ([#1418](https://github.com/Altinn/altinn-components/issues/1418)) ([0c06e46](https://github.com/Altinn/altinn-components/commit/0c06e468d4a79fb6e85a43251f1ff067e04c7dd9))
+
+## [0.75.3](https://github.com/Altinn/altinn-components/compare/v0.75.2...v0.75.3) (2026-10-07)
+
+
+### Miscellaneous Chores
+
+* **deps:** resolve all pnpm audit findings ([#1416](https://github.com/Altinn/altinn-components/issues/1416)) ([100986e](https://github.com/Altinn/altinn-components/commit/100986edc5c9a4aa5ce00468dd337957dd2b5f17))
+
 ## [0.75.2](https://github.com/Altinn/altinn-components/compare/v0.75.1...v0.75.2) (2026-10-07)
 
 

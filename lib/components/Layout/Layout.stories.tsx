@@ -1,4 +1,5 @@
 import type { Meta } from '@storybook/react-vite';
+import { expect, userEvent, waitFor } from 'storybook/test';
 import { Badge, Flex, RootProvider } from '..';
 import type { LayoutProps } from '../';
 import { DialogList, Heading, Layout, List, type ListItemProps, PageBase, Toolbar } from '../';
@@ -6,10 +7,8 @@ import { inboxSection } from '../../../examples';
 import { footer, header, inboxMenu, skipLink, useAccountMenu, useGlobalMenu, useLayout } from '../../../examples';
 import type { AccountSelectorProps } from '../AccountSelector';
 
-// Add custom story args interface for easier testing
-interface LayoutStoryArgs extends LayoutProps {
-  forceOpenFullScreen?: boolean | undefined;
-}
+// Add custom story args type for easier testing
+type LayoutStoryArgs = LayoutProps;
 
 const meta = {
   title: 'Layout/Layout',
@@ -17,6 +16,8 @@ const meta = {
   //  tags: ["autodocs"],
   parameters: {
     layout: 'fullscreen',
+    // Show the story source: turning these large props into a JSX snippet freezes the browser
+    docs: { source: { type: 'code' } },
   },
   args: {
     theme: 'subtle',
@@ -42,11 +43,11 @@ const meta = {
       </Flex>
     ),
     color: 'company',
-    forceOpenFullScreen: undefined,
+    accountSelectionAsMain: undefined,
   },
   argTypes: {
     color: { control: 'select', options: ['company', 'neutral', 'person'] },
-    forceOpenFullScreen: {
+    accountSelectionAsMain: {
       control: 'select',
       options: [true, false, undefined],
     },
@@ -64,7 +65,6 @@ export const Preview = (args: LayoutStoryArgs) => {
   const globalMenu = useGlobalMenu({ accountId: 'diaspora' });
   const accountSelector: AccountSelectorProps = {
     accountMenu: accountMenu,
-    forceOpenFullScreen: args.forceOpenFullScreen,
   };
   return (
     <RootProvider>
@@ -83,6 +83,47 @@ export const Preview = (args: LayoutStoryArgs) => {
   );
 };
 
+/** On small screens the global menu covers the page. The header stays usable, the page behind does not. */
+export const MenuCoversPageOnSmallScreens = {
+  globals: {
+    viewport: { value: 'mobile1' },
+  },
+  // storycap captures after the viewport has been reset, so a baseline here would show the desktop rendering.
+  parameters: { screenshot: { skip: true } },
+  render: (args: LayoutStoryArgs) => <Preview {...args} />,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const doc = canvasElement.ownerDocument;
+    expect(window.innerWidth).toBeLessThan(1024);
+
+    const menuButton = doc.querySelector('#header-menu-root > button') as HTMLElement;
+    const main = doc.getElementById('main-content') as HTMLElement;
+    const header = doc.querySelector('header') as HTMLElement;
+    expect(main.closest('[inert]')).toBeNull();
+
+    await userEvent.click(menuButton);
+    await waitFor(() => expect(menuButton).toHaveAttribute('aria-expanded', 'true'));
+
+    expect(main.closest('[inert]')).not.toBeNull();
+    expect(header.parentElement?.querySelector(':scope > footer')?.closest('[inert]')).not.toBeNull();
+    expect(header.closest('[inert]')).toBeNull();
+    expect(doc.getElementById('header-menu-panel')).not.toHaveAttribute('aria-modal');
+
+    await userEvent.click(menuButton);
+    await waitFor(() => expect(menuButton).toHaveAttribute('aria-expanded', 'false'));
+    expect(doc.querySelectorAll('[inert]')).toHaveLength(0);
+
+    const accountButton = doc.querySelector('button[aria-haspopup="dialog"]') as HTMLElement;
+    await userEvent.click(accountButton);
+    await waitFor(() => expect(accountButton).toHaveAttribute('aria-expanded', 'true'));
+    expect(main.closest('[inert]')).not.toBeNull();
+    expect(header.closest('[inert]')).toBeNull();
+    expect(doc.getElementById('header-account')?.closest('[inert]')).toBeNull();
+
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(main.closest('[inert]')).toBeNull());
+  },
+};
+
 export const LogInView = (args: LayoutStoryArgs) => {
   const layout = useLayout(args);
   const accountMenu = {
@@ -97,7 +138,6 @@ export const LogInView = (args: LayoutStoryArgs) => {
   const globalMenu = useGlobalMenu({ accountId: 'diaspora' });
   const accountSelector: AccountSelectorProps = {
     accountMenu: accountMenuNotLoggedIn,
-    forceOpenFullScreen: args.forceOpenFullScreen,
   };
   const onLoginClick = () => {
     alert('Login clicked');
@@ -114,6 +154,66 @@ export const LogInView = (args: LayoutStoryArgs) => {
           accountSelector: accountSelector,
           globalMenu: globalMenu,
           onLoginClick: onLoginClick,
+        }}
+      >
+        {args.children}
+      </Layout>
+    </RootProvider>
+  );
+};
+
+export const AccountSelectionAsMain = (args: LayoutStoryArgs) => {
+  const layout = useLayout(args);
+  const accountMenu = {
+    ...useAccountMenu({ accountId: 'diaspora' }),
+    virtualized: true,
+  };
+  const globalMenu = useGlobalMenu({ accountId: 'diaspora' });
+  const accountSelector: AccountSelectorProps = {
+    accountMenu,
+  };
+  return (
+    <RootProvider>
+      <Layout
+        {...args}
+        {...layout}
+        accountSelectionAsMain
+        header={{
+          ...layout.header,
+          accountSelector,
+          globalMenu,
+        }}
+      >
+        {args.children}
+      </Layout>
+    </RootProvider>
+  );
+};
+
+export const AccountSelectionAsMainWithCookieBanner = (args: LayoutStoryArgs) => {
+  const layout = useLayout(args);
+  const accountMenu = {
+    ...useAccountMenu({ accountId: 'diaspora' }),
+    virtualized: true,
+  };
+  const globalMenu = useGlobalMenu({ accountId: 'diaspora' });
+  const accountSelector: AccountSelectorProps = {
+    accountMenu,
+  };
+  return (
+    <RootProvider>
+      <Layout
+        {...args}
+        {...layout}
+        accountSelectionAsMain
+        cookieBanner={{
+          onAccept: () => console.log('Consent granted'),
+          onReject: () => console.log('Consent denied'),
+        }}
+        header={{
+          ...layout.header,
+          accountSelector,
+          globalMenu,
         }}
       >
         {args.children}
@@ -370,7 +470,9 @@ export const InboxLayout = (args: LayoutStoryArgs) => {
     <RootProvider>
       <Layout {...args} {...layout} sidebar={sidebar} header={header} breadcrumbs={breadcrumbs}>
         <PageBase>
-          <Heading size="xl">Page title</Heading>
+          <Heading size="xl" as="h1">
+            Page title
+          </Heading>
           <Toolbar {...toolbar} />
           <DialogList {...inboxSection} />
         </PageBase>

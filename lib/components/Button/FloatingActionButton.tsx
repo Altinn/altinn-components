@@ -22,7 +22,7 @@ export const FloatingActionButton = ({
       onBlurCapture={onBlurCapture}
       aria-label={props['aria-label']}
     >
-      {props.children || <InformationSquareIcon />}
+      {props.children || <InformationSquareIcon aria-hidden="true" />}
     </Button>
   );
 };

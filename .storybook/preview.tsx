@@ -20,7 +20,6 @@ const enabledRules: Rule[] = getRules([...enabledTags]).map((ruleMetadata) => ({
 }));
 
 export const parameters = {
-  docs: { source: { type: "code" } },
   a11y: {
     context: "#story-in-story-decorator-root",
     config: { rules: enabledRules },
@@ -37,6 +36,8 @@ export const parameters = {
       order: [
         "Docs",
         "Layout",
+        "Components",
+        "Brand",
         "Account",
         "Search",
         "Menu",

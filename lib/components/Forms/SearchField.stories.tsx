@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useEffect, useState } from 'react';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { QueryLabel } from '../';
 import { SearchField, type SearchFieldProps } from './SearchField';
 
@@ -163,4 +164,34 @@ export const Autocomplete = (args: SearchFieldProps) => {
   return (
     <SearchField {...args} value={q} onChange={(e) => setQ(e.target.value)} onClear={() => setQ('')} menu={menu} />
   );
+};
+
+/** The field controls the list of suggestions, which has a name also when the app gives none. */
+export const AutocompleteIsLinked = {
+  parameters: { screenshot: { skip: true } },
+  render: (args: SearchFieldProps) => <Autocomplete {...args} id="linked-search" />,
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+    const canvas = within(canvasElement);
+    const doc = canvasElement.ownerDocument;
+    const combobox = canvas.getByRole('combobox');
+    expect(combobox).toHaveAttribute('aria-expanded', 'false');
+    expect(combobox).not.toHaveAttribute('aria-controls');
+
+    await userEvent.type(combobox, 's');
+    await waitFor(() => expect(combobox).toHaveAttribute('aria-expanded', 'true'));
+
+    const listbox = doc.getElementById(combobox.getAttribute('aria-controls') ?? '');
+    expect(listbox).toHaveAttribute('role', 'listbox');
+    expect(listbox).toBe(canvas.getByRole('listbox'));
+    expect(listbox).toHaveAccessibleName('Forslag');
+
+    await userEvent.keyboard('{ArrowDown}');
+    await waitFor(() => expect(combobox.getAttribute('aria-activedescendant')).toBeTruthy());
+    const active = doc.getElementById(combobox.getAttribute('aria-activedescendant') ?? '');
+    expect(active).toHaveAttribute('role', 'option');
+    expect(listbox?.contains(active ?? null)).toBe(true);
+
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(combobox).toHaveAttribute('aria-expanded', 'false'));
+  },
 };
