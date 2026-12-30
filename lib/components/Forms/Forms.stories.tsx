@@ -34,14 +34,14 @@ export const Sizes = () => {
               <Button>Button</Button>
               <Button size={size}>
                 <span>Button</span>
-                <XMarkIcon />
+                <XMarkIcon aria-hidden="true" />
               </Button>
               <Button>
-                <XMarkIcon />
+                <XMarkIcon aria-hidden="true" />
                 <span>Button</span>
               </Button>
-              <Button>
-                <XMarkIcon />
+              <Button aria-label="Close">
+                <XMarkIcon aria-hidden="true" />
               </Button>
             </div>
             <TextareaField label="Textarea" size={size} />

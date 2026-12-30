@@ -272,7 +272,7 @@ export const Search = ({
 
   const Controls = () => (
     <Button size="xs" variant="ghost" onClick={() => setBookmark(!bookmark)}>
-      {bookmark ? <BookmarkFillIcon /> : <BookmarkIcon />}
+      {bookmark ? <BookmarkFillIcon aria-hidden="true" /> : <BookmarkIcon aria-hidden="true" />}
       <span>{bookmark ? 'Lagret' : 'Lagre'}</span>
     </Button>
   );

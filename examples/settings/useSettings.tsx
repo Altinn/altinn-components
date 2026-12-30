@@ -100,7 +100,7 @@ export const useSettings = ({
       description: '071095 XXXXX.',
       controls: (
         <Button size="xs" variant="ghost">
-          <FilesIcon />
+          <FilesIcon aria-hidden="true" />
           <span>Kopier</span>
         </Button>
       ),
@@ -128,7 +128,7 @@ export const useSettings = ({
           <ButtonGroup size="md">
             <Button variant="outline">
               <span>Endre adresse</span>
-              <ExternalLinkIcon />
+              <ExternalLinkIcon aria-hidden="true" />
             </Button>
           </ButtonGroup>
         </>

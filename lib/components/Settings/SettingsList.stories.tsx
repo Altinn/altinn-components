@@ -637,7 +637,7 @@ const AccountSettingsControls = ({
           aria-label={favouriteLabel || 'Toggle favourite'}
           onClick={() => onToggleFavourite?.(id)}
         >
-          {favourite ? <HeartFillIcon /> : <HeartIcon />}
+          {favourite ? <HeartFillIcon aria-hidden="true" /> : <HeartIcon aria-hidden="true" />}
         </Button>
       )}
       {contextMenu && <ContextMenu {...(contextMenu as ContextMenuProps)} />}
@@ -723,7 +723,7 @@ const AccountSettingsDetails = ({
         icon: HashtagIcon,
         controls: (
           <Button variant="ghost" size="xs">
-            <FilesIcon />
+            <FilesIcon aria-hidden="true" />
             <span>Kopier</span>
           </Button>
         ),

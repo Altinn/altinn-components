@@ -465,7 +465,7 @@ export const ExternalModal = (args: ModalBaseProps) => {
           </Typography>
           <ButtonGroup size="md">
             <Button variant="outline">
-              <ExternalLinkIcon />
+              <ExternalLinkIcon aria-hidden="true" />
               <span>Samordnet registermelding</span>
             </Button>
           </ButtonGroup>

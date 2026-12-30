@@ -37,7 +37,7 @@ export const useAccountMenu = ({ accountId, accounts, includeGroups = false, com
       badge,
       controls: (
         <Button rounded variant="ghost" aria-label={'Favoritt'} onClick={onFavourite} size="xs">
-          {favourite ? <HeartFillIcon /> : <HeartIcon />}
+          {favourite ? <HeartFillIcon aria-hidden="true" /> : <HeartIcon aria-hidden="true" />}
         </Button>
       ),
     };

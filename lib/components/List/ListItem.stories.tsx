@@ -531,7 +531,7 @@ export const CustomControls = (args: ListItemProps) => {
         icon={TeddyBearIcon}
         controls={
           <Button size="xs" variant="outline" onClick={() => alert('Button clicked')}>
-            <PencilIcon />
+            <PencilIcon aria-hidden="true" />
             <span>Rediger</span>
           </Button>
         }
@@ -546,7 +546,7 @@ export const CustomControls = (args: ListItemProps) => {
         icon={TeddyBearIcon}
         controls={
           <Button size="xs" variant="outline" onClick={() => alert('Button clicked')}>
-            <PencilIcon />
+            <PencilIcon aria-hidden="true" />
             <span>Rediger</span>
           </Button>
         }
@@ -563,15 +563,15 @@ export const CustomControls = (args: ListItemProps) => {
         controls={
           <>
             <Button size="xs" variant="outline" onClick={() => alert('Button 1')}>
-              <PencilIcon />
+              <PencilIcon aria-hidden="true" />
               <span>1</span>
             </Button>
             <Button size="xs" variant="outline" onClick={() => alert('Button 2')}>
-              <PencilIcon />
+              <PencilIcon aria-hidden="true" />
               <span>2</span>
             </Button>
             <Button size="xs" variant="outline" onClick={() => alert('Button 3')}>
-              <PencilIcon />
+              <PencilIcon aria-hidden="true" />
               <span>3</span>
             </Button>
           </>
@@ -625,7 +625,7 @@ export const InteractiveWithControls = (args: ListItemProps) => {
           onClick={handleListItemClick}
           controls={
             <Button size="xs" variant="outline" onClick={handleButtonClick}>
-              <PencilIcon />
+              <PencilIcon aria-hidden="true" />
               <span>Edit</span>
             </Button>
           }
@@ -698,7 +698,7 @@ export const KeyboardNavigation = (args: ListItemProps) => {
           onKeyPress={handleKeyPress}
           controls={
             <Button size="xs" variant="outline" onClick={handleButtonClick}>
-              <PencilIcon />
+              <PencilIcon aria-hidden="true" />
               <span>Edit</span>
             </Button>
           }

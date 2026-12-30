@@ -117,7 +117,7 @@ export const ContactProfileModal = ({
           <ButtonGroup size="md">
             <Button variant="outline">
               <span>Endre kontaktinformasjon</span>
-              <ExternalLinkIcon />
+              <ExternalLinkIcon aria-hidden="true" />
             </Button>
           </ButtonGroup>
         </>
@@ -191,7 +191,7 @@ export const AddressSettingsModal = (args: SettingsModalProps) => {
       <ButtonGroup size="md">
         <Button variant="outline">
           <span>Endre adresse</span>
-          <ExternalLinkIcon />
+          <ExternalLinkIcon aria-hidden="true" />
         </Button>
       </ButtonGroup>
     </SettingsModal>
@@ -285,7 +285,7 @@ export const AccountAlertsModal = ({
               <ButtonGroup size="md">
                 <Button variant="outline">
                   <span>Endre varslingsadresser</span>
-                  <ExternalLinkIcon />
+                  <ExternalLinkIcon aria-hidden="true" />
                 </Button>
               </ButtonGroup>
             </>
@@ -419,7 +419,7 @@ export const AccountGroupsModal = ({
         })}
       </List>
       <Button variant="outline">
-        <PlusIcon />
+        <PlusIcon aria-hidden="true" />
         <span>Ny gruppe</span>
       </Button>
     </SettingsModal>
@@ -461,7 +461,7 @@ export const CompanyAlertsModal = ({
         })}
       </Fieldset>
       <Button size="sm" variant="outline" onClick={() => onAdd('')}>
-        <PlusIcon />
+        <PlusIcon aria-hidden="true" />
         <span>Legg til</span>
       </Button>
 
@@ -506,7 +506,7 @@ export const CompanyInfoModal = (args: SettingsModalProps) => {
       <ButtonGroup size="md">
         <Button variant="outline">
           <span>Samordnet registermelding</span>
-          <ExternalLinkIcon />
+          <ExternalLinkIcon aria-hidden="true" />
         </Button>
       </ButtonGroup>
     </SettingsModal>
