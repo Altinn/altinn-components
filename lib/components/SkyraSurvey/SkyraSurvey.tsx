@@ -7,8 +7,8 @@ import type { SkyraCapture, SkyraWindow } from './skyraWindow';
 
 // Owned by .github/workflows/skyra-check-upstream.yml. Do not edit by hand.
 const SKYRA_SRC =
-  'https://cdn.jsdelivr.net/gh/altinn/altinn-components@main/vendor/skyra/releases/2026-12-01/skyra-survey.js';
-const SKYRA_INTEGRITY = 'sha384-AARFO+QyKfvpm/km/ZAr5YyulcAq68ZhZKVrTSEywiG4I4xvoB+bPh/1vB4aGOfw';
+  'https://cdn.jsdelivr.net/gh/altinn/altinn-components@main/vendor/skyra/releases/2027-01-01/skyra-survey.js';
+const SKYRA_INTEGRITY = 'sha384-efUIHOWhZwAGmv7Hs8mII+qxBelCFoxCRozyeTBBSx7rPdLUHE7xDuZb3iee2uH+';
 const SKYRA_ORG = 'digitaliseringsdirektoratet';
 
 const SKYRA_SCRIPT: SkyraScript = { org: SKYRA_ORG, src: SKYRA_SRC, integrity: SKYRA_INTEGRITY };
